@@ -124,6 +124,14 @@ function show(){
    main.innerHTML=`<article class="lesson"><div class="tag">教材学习 · ${esc(id)}</div><h1>${esc(section.title)}</h1><p class="note">教材印刷页 ${section.print_start}–${section.print_end} · 网页校订节选</p><div class="lesson-links"><a href="#kb/${id}">知识库</a> · <a href="#quiz/${id}">相关练习</a>${local.length?` · <a href="#read/${id}">对照原书</a>`:''}</div>${lessons[id](lab,`<section class="experiment" data-intermediate><h3>实验 · 在连续图像上寻找介值</h3><p>固定 f(x)=x² 和区间 [0,1]，移动目标高度。</p>${num('目标高度 μ',.01,.99,.45,.01)}<div class="plot"></div><output aria-live="polite"></output></section>`)}</article>`;
    main.querySelectorAll('[data-lab]').forEach(initLab);
    const intermediate=main.querySelector('[data-intermediate]');if(intermediate)initIntermediate(intermediate);
+   const sets=main.querySelector('[data-sets]');
+   if(sets){
+    const op=sets.querySelector('select'),out=sets.querySelector('output');
+    const left=[1,2,3],right=[3,4],universe=[1,2,3,4,5];
+    const results=[[...new Set([...left,...right])],left.filter(x=>right.includes(x)),left.filter(x=>!right.includes(x)),universe.filter(x=>!left.includes(x))];
+    const update=()=>out.textContent='{'+results[op.selectedIndex].join(', ')+'}';
+    op.onchange=update;update();
+   }
    window.scrollTo(0,0);return;
   }
   const proposals=visuals.filter(v=>v.section_id===id);
