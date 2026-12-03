@@ -66,6 +66,9 @@ if not args.public:
             page.close()
     # Each rectangle uses fractions of the rendered source page.
     figures = {
+        'appendix-1-1': (341, (.328, .188, .718, .329)),
+        'appendix-1-4': (343, (.664, .081, .926, .254)),
+        'appendix-1-5': (343, (.662, .787, .924, .941)),
         '1-1': (26, (.19, .069, .747, .212)),
         '1-2': (27, (.77, .08, .94, .236)),
         '1-3': (27, (.67, .781, .944, .889)),
