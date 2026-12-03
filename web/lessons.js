@@ -87,11 +87,22 @@ ${originalFigure('appendix-1-5','两个对称环在原点相接，第一象限�
 <h2>例 1.4 · 将极坐标圆转回直角坐标</h2><p>设 a&gt;0，ρ=2a cos θ，且 −π/2≤θ≤π/2。乘以 ρ 后使用 ρcos θ=x，得 x²+y²=2ax，即 (x−a)²+y²=a²。原点由参数区间的两个端点取到。</p>`,
 'A.2':()=>`<h2>由方程识别曲线</h2><p>保留参数区间并检查对称性，是使用原书曲线图谱的关键。极坐标中，关于极轴对称可用 θ↦−θ 检查。关于极点对称可用 θ↦θ+π 检查，但要同时顾及所用的极径约定。</p><h2>常用示例</h2><p>心形线可写成 ρ=a(1+cos θ)。阿基米德螺线用极径与极角成正比表示。四叶玫瑰线的常见形式是 ρ=a cos 2θ 或 ρ=a sin 2θ。用带符号极径描图时，负极径表示沿反方向取点。按本书非负极径的基本约定读单个点时，应先改写成等价坐标。</p><p>原书图谱还有其他曲线与参数范围，可从对照原书入口核对具体图号。</p>`,
 'A.3':()=>`<h2>积化和差与和差化积</h2><p>由正弦的和角与差角公式相加，得到 2 sin α cos β=sin(α+β)+sin(α−β)。两式相减则得 2 cos α sin β=sin(α+β)−sin(α−β)。余弦的和角与差角公式同样给出 2 cos α cos β=cos(α+β)+cos(α−β)，及 −2 sin α sin β=cos(α+β)−cos(α−β)。</p><p>逆向应用时，令 α=(u+v)/2、β=(u−v)/2。例如 sin u−sin v=2 cos((u+v)/2) sin((u−v)/2)。</p>
-<h2>倍角与降幂</h2><p>sin 2x=2 sin x cos x。cos 2x=cos²x−sin²x=1−2sin²x=2cos²x−1。移项即可把 sin²x 和 cos²x 改写成含 cos 2x 的一次表达式。</p>`,
+<p>令 u=(α+β)/2、v=(α−β)/2，四条和差化积公式分别为</p>
+${exerciseList(['sin α+sin β=2 sin u cos v','sin α−sin β=2 cos u sin v','cos α+cos β=2 cos u cos v','cos α−cos β=−2 sin u sin v'])}
+<h2>倍角与半角</h2><p>由余弦倍角公式得到 sin²α=(1−cos 2α)/2，cos²α=(1+cos 2α)/2。</p><p>令 t=tan(α/2)，在半角正切有定义的区间内，从倍角公式可得</p>
+${m(i('sin')+i('α')+eq+f(n(2)+i('t'),n(1)+o('+')+power(i('t'),n(2))),true)}
+${m(i('cos')+i('α')+eq+f(n(1)+o('−')+power(i('t'),n(2)),n(1)+o('+')+power(i('t'),n(2))),true)}
+<p>这两式把正弦和余弦改写为 t 的有理式，可用于换元积分。跨过半角正切的无定义点时，须分区间使用。</p>`,
 'A.4':()=>`<h2>主值对应原函数的限制区间</h2><table><thead><tr><th scope="col">函数</th><th scope="col">定义域</th><th scope="col">主值范围</th></tr></thead><tbody>
 <tr><th scope="row">arcsin</th><td>[−1,1]</td><td>[−π/2,π/2]</td></tr><tr><th scope="row">arccos</th><td>[−1,1]</td><td>[0,π]</td></tr><tr><th scope="row">arctan</th><td>ℝ</td><td>(−π/2,π/2)</td></tr><tr><th scope="row">arccot</th><td>ℝ</td><td>(0,π)</td></tr><tr><th scope="row">arcsec</th><td>|x|≥1</td><td>[0,π] ∖ {π/2}</td></tr><tr><th scope="row">arccsc</th><td>|x|≥1</td><td>[−π/2,π/2] ∖ {0}</td></tr></tbody></table>
 <p>图像由相应的限制后原函数图像关于 y=x 对称得到。按上述主值，arcsin x+arccos x=π/2，arctan x+arccot x=π/2，arcsec x+arccsc x=π/2，各在两函数的共同定义域成立。</p>`,
-'A.5':()=>`<h2>代数、三角与指数表示</h2><p>设 z=x+iy，i²=−1。它的共轭为 x−iy，模为 √(x²+y²)。非零复数可写成 r(cos θ+i sin θ)，其中 r=|z|，辐角 θ 可相差 2π 的整数倍。</p>${theorem('Euler 公式',m(power(i('e'),i('i')+i('θ'))+eq+i('cos')+i('θ')+o('+')+i('i')+i('sin')+i('θ'),true))}<p>于是 z=r exp(iθ)。非零复数相乘时模相乘、辐角相加。作商时模相除、辐角相减。零复数没有指定的辐角。</p>`,
+'A.5':()=>`<h2>实部、虚部与代数运算</h2><p>虚数单位 i 满足 i²=−1。复数 z=x+iy 的实部是 x，虚部是 y，两个复数相等当且仅当对应实部和虚部相等。</p>
+<p>复数加减分别对实部和虚部进行。相乘时展开括号并代入 i²=−1，得到实部 x₁x₂−y₁y₂、虚部 x₁y₂+x₂y₁。除以非零复数 z₂ 时，分子与分母同乘 z₂ 的共轭，分母便是 x₂²+y₂²。商的实部为 (x₁x₂+y₁y₂)/(x₂²+y₂²)，虚部为 (x₂y₁−x₁y₂)/(x₂²+y₂²)。</p>
+<h2>共轭与模</h2><p>z 的共轭 z̄ 为 x−iy。共轭与加、减、乘交换，在分母非零时也与除交换。zz̄=x²+y²=|z|²，z+z̄=2x，z−z̄=2iy。</p>
+<h2>代数、三角与指数表示</h2><p>非零复数可写成 r(cos θ+i sin θ)，其中 r=|z|，辐角 θ 可相差 2π 的整数倍。</p>
+${originalFigure('appendix-5-1','复平面上的点 P 对应复数 x+iy，向量 OP 的长度是模，与正实轴的夹角是辐角','附录图 5.1 · 同一个点可用实部和虚部表示，也可用模和辐角表示。')}
+${theorem('Euler 公式',m(power(i('e'),i('i')+i('θ'))+eq+i('cos')+i('θ')+o('+')+i('i')+i('sin')+i('θ'),true))}
+<p>将 θ 换成 −θ 后，与原式相加或相减，分别得到 cos θ=[exp(iθ)+exp(−iθ)]/2，sin θ=[exp(iθ)−exp(−iθ)]/(2i)。非零复数相乘时模相乘、辐角相加。作商时模相除、辐角相减。零复数没有指定的辐角。</p>`,
 'A.6':()=>`<h2>积分表的用法</h2><p>先识别结构并核对参数条件，再把公式用于一段连通定义区间。线性因子、二次式、根式和三角项往往各有不同的代换。对所得结果求导，可检查系数、符号和分支。</p><table><thead><tr><th scope="col">被积函数</th><th scope="col">原函数（另加常数）</th><th scope="col">条件</th></tr></thead><tbody>
 <tr><td>(a+bx)ⁿ</td><td>(a+bx)ⁿ⁺¹/[b(n+1)]</td><td>b≠0、n≠−1，幂在所选区间有定义</td></tr>
 <tr><td>1/(a+bx)</td><td>ln|a+bx|/b</td><td>b≠0、a+bx≠0</td></tr>
