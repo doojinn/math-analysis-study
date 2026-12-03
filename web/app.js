@@ -97,6 +97,27 @@ function initDelta(box){
  }
  box.oninput=draw;draw();
 }
+function initJump(box){
+ const select=box.querySelector('select'),out=box.querySelector('output');
+ function draw(){
+  const jump=select.value==='jump',fixed=select.value==='fixed',right=jump?65:115;
+  box.querySelector('.plot').innerHTML=svg(`<path d="M50 195H480 M260 30V210" stroke="#8293a6" stroke-dasharray="5 4"/><path d="M60 169L260 115 M260 ${right}L460 ${right-54}" fill="none" stroke="#195389" stroke-width="3"/><circle cx="260" cy="115" r="6" fill="${fixed?'#087f70':'white'}" stroke="#087f70" stroke-width="2"/>${jump?'<circle cx="260" cy="65" r="6" fill="white" stroke="#087f70" stroke-width="2"/>':''}<text x="275" y="200">x = 0</text>`);
+  out.textContent=jump?'左右极限不同，任何点值都无法使函数连续。':fixed?'补上共同极限作为点值后，函数连续。':'左右极限相同，中心处暂未定义。';
+ }
+ select.onchange=draw;draw();
+}
+function initUniform(box){
+ const slider=box.querySelector('input'), out=box.querySelector('output');
+ const x=v=>45+v*96,y=v=>205-v*7;
+ const path=(fn)=>Array.from({length:51},(_,j)=>`${x(j/10)},${y(fn(j/10))}`).join(' ');
+ function draw(){
+  const a=Number(slider.value)/10,b=a+.5;
+  const marks=(fn,color)=>[a,b].map(v=>`<path d="M${x(v)} 205V${y(fn(v))}" stroke="${color}" stroke-dasharray="3 2"/><circle cx="${x(v)}" cy="${y(fn(v))}" r="5" fill="${color}"/>`).join('');
+  box.querySelector('.plot').innerHTML=svg(`<path d="M45 25V205H525" fill="none" stroke="#8293a6"/><polyline points="${path(v=>v)}" fill="none" stroke="#087f70" stroke-width="2"/><polyline points="${path(v=>v*v)}" fill="none" stroke="#195389" stroke-width="2"/>${marks(v=>v,'#087f70')}${marks(v=>v*v,'#195389')}<text x="55" y="25">蓝色 x² · 绿色 x</text>`);
+  out.textContent=`两点距离始终为 0.5。直线输出差为 0.5，平方函数输出差为 ${(b*b-a*a).toFixed(2)}。`;
+ }
+ slider.oninput=draw;draw();
+}
 function parseNumber(s){const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*\/\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/.exec(s.trim().replaceAll('−','-'));return m?Number(m[1])/Number(m[2]??1):NaN;}
 try {
 const response=await fetch('data.json');if(!response.ok)throw Error();
@@ -145,6 +166,8 @@ function show(){
    main.querySelectorAll('[data-lab]').forEach(initLab);
    const intermediate=main.querySelector('[data-intermediate]');if(intermediate)initIntermediate(intermediate);
    const delta=main.querySelector('[data-delta]');if(delta)initDelta(delta);
+   const jump=main.querySelector('[data-jump]');if(jump)initJump(jump);
+   const uniform=main.querySelector('[data-uniform]');if(uniform)initUniform(uniform);
    const sets=main.querySelector('[data-sets]');
    if(sets){
     const op=sets.querySelector('select'),out=sets.querySelector('output');
