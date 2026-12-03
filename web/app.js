@@ -1,4 +1,5 @@
 import {extra} from './questions.js';
+import {lessons} from './lessons.js';
 const main=document.querySelector('#main'),side=document.querySelector('#side');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chapters=['绪论','函数、极限、连续','一元函数微分学及其应用','一元函数积分学及其应用','常微分方程','附录'];
@@ -58,6 +59,23 @@ function initLab(box){
   box.querySelector('.plot').innerHTML=svg(pic);box.querySelector('.result').textContent=message;
  }
  box.addEventListener('input',draw);box.querySelector('button').onclick=()=>{controls.forEach((x,j)=>x.value=initial[j]);draw();};draw();
+ if(i===1||i===3){
+  const slider=controls[i===1?1:0], play=document.createElement('button');
+  play.type='button';play.textContent='播放演示';box.querySelector('.controls').append(play);
+  let timer;
+  function stop(){clearInterval(timer);timer=undefined;play.textContent='播放演示';}
+  play.onclick=()=>{if(timer){stop();return;}slider.value=slider.min;draw();play.textContent='暂停';timer=setInterval(()=>{if(!box.isConnected||Number(slider.value)>=Number(slider.max)){stop();return;}slider.value=Number(slider.value)+1;draw();},160);};
+  box.querySelector('button').addEventListener('click',stop);
+ }
+}
+function initIntermediate(box){
+ const slider=box.querySelector('input');
+ function draw(){
+  const target=Number(slider.value), y=205-target*170, cx=40+440*Math.sqrt(target);
+  const curve=Array.from({length:81},(_,j)=>`${40+440*j/80},${205-170*(j/80)**2}`).join(' ');
+  box.querySelector('.plot').innerHTML=svg(`<path d="M40 25V205H480" fill="none" stroke="#64748b"/><polyline points="${curve}" fill="none" stroke="#194f86" stroke-width="3"/><path d="M40 ${y}H480 M${cx} ${y}V205" fill="none" stroke="#087f70" stroke-dasharray="5 4"/><circle cx="${cx}" cy="${y}" r="5" fill="#a65021"/>`);
+  box.querySelector('output').textContent=`目标值 μ = ${target.toFixed(2)}，交点横坐标 c ≈ ${Math.sqrt(target).toFixed(3)}。`;
+ } slider.oninput=draw;draw();
 }
 function parseNumber(s){const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*\/\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/.exec(s.trim().replaceAll('−','-'));return m?Number(m[1])/Number(m[2]??1):NaN;}
 try {
@@ -70,6 +88,11 @@ function show(){
  const tab=['kb','quiz','ai'].includes(view)?view:'text';
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const section=sections.find(s=>s.id===id);
+ side.querySelectorAll('a').forEach(link=>{
+  const selected=!!section&&link.hash==='#text/'+section.id;
+  if(selected){link.setAttribute('aria-current','location');link.closest('details').open=true;}
+  else link.removeAttribute('aria-current');
+ });
  if(tab==='kb'){
   main.innerHTML=hero('知识库','按名称查找概念、定理、公式与解题方法。')+'<label>搜索 <input type="search" id="query" placeholder="例如 中值定理"></label> <label>类型 <select id="type"><option value="">全部</option>'+[...new Set(knowledge.map(k=>k.type))].map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label><p id="count"></p><div class="grid" id="cards"></div>';
   const query=main.querySelector('#query'),type=main.querySelector('#type');
@@ -93,12 +116,20 @@ function show(){
   }
   chapter.onchange=()=>updateTopics();topic.onchange=mode.onchange=drawQuestions;updateTopics(id);
  }else if(tab==='ai'){main.innerHTML=hero('AI 助教','后续接入讲解、提示、出题与批改。')+'<article>当前可通过教材、交互演示和练习解析学习。</article>';}
- else if(!section){main.innerHTML=hero('把数学分析动起来','沿教材目录阅读，用参数、图形和反例探索抽象概念。')+'<div class="grid">'+labs.map((l,i)=>`<div class="card"><h3>${l[0]}</h3><p>${l[1]}</p><a href="#text/${l[2]}">开始探索</a></div>`).join('')+'</div>';}
+ else if(!section){main.innerHTML=hero('把数学分析动起来','沿教材目录阅读，用参数、图形和反例探索抽象概念。')+'<div class="grid"><div class="card"><h3>闭区间上连续函数的性质</h3><p>阅读定理和证明，拖动目标值查看介值定理。</p><a href="#text/1.5.3">阅读教材</a></div>'+labs.map((l,i)=>`<div class="card"><h3>${l[0]}</h3><p>${l[1]}</p><a href="#text/${l[2]}">开始探索</a></div>`).join('')+'</div>';}
  else{
   const local=pages.filter(p=>p.pdf_page>=section.pdf_start&&p.pdf_page<=section.pdf_end);
+  const formatted=Object.hasOwn(lessons,id), read=view==='read';
+  if(formatted&&!read){
+   main.innerHTML=`<article class="lesson"><div class="tag">教材学习 · ${esc(id)}</div><h1>${esc(section.title)}</h1><p class="note">教材印刷页 ${section.print_start}–${section.print_end} · 网页校订节选</p><div class="lesson-links"><a href="#kb/${id}">知识库</a> · <a href="#quiz/${id}">相关练习</a>${local.length?` · <a href="#read/${id}">对照原书</a>`:''}</div>${lessons[id](lab,`<section class="experiment" data-intermediate><h3>实验 · 在连续图像上寻找介值</h3><p>固定 f(x)=x² 和区间 [0,1]，移动目标高度。</p>${num('目标高度 μ',.01,.99,.45,.01)}<div class="plot"></div><output aria-live="polite"></output></section>`)}</article>`;
+   main.querySelectorAll('[data-lab]').forEach(initLab);
+   const intermediate=main.querySelector('[data-intermediate]');if(intermediate)initIntermediate(intermediate);
+   window.scrollTo(0,0);return;
+  }
   const proposals=visuals.filter(v=>v.section_id===id);
   main.innerHTML=hero(esc(section.title),`印刷页 ${section.print_start}–${section.print_end} · 教材小节 ${section.id}`)+`<p><a href="#kb/${id}">查看相关知识</a> ${Q.some(q=>q[0]===id)?` · <a href="#quiz/${id}">做相关练习</a>`:''} · <a href="#read/${id}">按 PDF 页码读全书</a></p>`+labs.map((l,i)=>l[2]===id?lab(i):'').join('')+(proposals.length?`<article><details><summary>本节交互设计清单</summary><ul>${proposals.map(v=>'<li>'+esc(v.title)+'</li>').join('')}</ul></details></article>`:'')+
   (local.length?`<article class="reader"><h2>教材阅读</h2><div class="controls"><button id="prev">上一页</button><label>PDF 页码 <input id="page" type="number" min="${view==='read'?1:section.pdf_start}" max="${view==='read'?pages.length:section.pdf_end}" value="${section.pdf_start}"></label><button id="next">下一页</button><label><input id="large" type="checkbox"> 放大原页</label></div><div class="book-paper" id="pageImage"></div><details><summary>查看可复制文字和 OCR 校对提示</summary><p class="note">文字识别可能错读符号或打乱行序。公式和插图以原书页为准。</p><div id="pageText" class="ocr"></div></details></article>`:'<article>教材原页可在本地阅读。</article>');
+  if(formatted&&read){const link=document.createElement('a');link.href='#text/'+id;link.textContent='返回网页正文';main.querySelector('.hero').after(link);}
   const p=main.querySelector('#page');if(p){
    const low=Number(p.min),high=Number(p.max),paper=main.querySelector('#pageImage');
    const display=()=>{const n=Number(p.value),record=Number.isInteger(n)&&n>=low&&n<=high?pages[n-1]:null;paper.innerHTML=record?`<img src="book/${n}.jpg" alt="教材原书 PDF 第 ${n} 页，含原始图文和公式">`:'<p role="status">请输入当前阅读范围内的页码。</p>';main.querySelector('#pageText').textContent=record?.text??'';main.querySelector('#prev').disabled=n<=low;main.querySelector('#next').disabled=n>=high;};
