@@ -64,5 +64,17 @@ if not args.public:
                 bitmap.to_pil().convert('RGB').save(target, quality=89, optimize=True)
                 bitmap.close()
             page.close()
+    # Each rectangle uses fractions of the rendered source page.
+    figures = {
+        '1-12': (45, (.55, .86, .95, .95)),
+        '2-1': (109, (.63, .258, .94, .315)),
+        '2-2': (110, (.58, .087, .88, .254)),
+    }
+    from PIL import Image
+    for name, (page_number, rectangle) in figures.items():
+        with Image.open(images / f'{page_number}.jpg') as page_image:
+            width, height = page_image.size
+            box = tuple(round(value * size) for value, size in zip(rectangle, (width, height, width, height)))
+            page_image.crop(box).save(images / f'figure-{name}.jpg', quality=95)
 elif (dist/'book').exists():
     shutil.rmtree(dist/'book')

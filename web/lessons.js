@@ -9,6 +9,7 @@ const abs=s=>o('|')+s+o('|');
 const quant=o('∀')+e+o('>')+n(0)+o(',')+o('∃')+N+o('∈')+sub(i('ℕ'),o('+'))+o(',')+o('∀')+nn+o('>')+N+o(',')+abs(an+o('−')+i('L'))+o('<')+e;
 const theorem=(name,body)=>`<section class="statement"><h3>${name}</h3>${body}</section>`;
 const proof=(body)=>`<section class="proof"><h3>证明</h3>${body}</section>`;
+const originalFigure=(id, alt, label)=>`<figure class="original-figure" data-original-figure><img src="book/figure-${id}.jpg" alt="${alt}" loading="lazy"><figcaption>${label}</figcaption></figure>`;
 const at0=sub(x,n(0)),h=i('h');
 const call=(name,arg)=>i(name)+o('(')+arg+o(')');
 const difference=(name,point,step)=>f(call(name,point+o('+')+step)+o('−')+call(name,point),step);
@@ -187,9 +188,9 @@ ${proof('<p>严格单调保证不同的 x 对应不同的 y。反函数连续，
 '2.1.1':()=>`<h2>从平均速度到瞬时速度</h2><p>设 s(t) 为位置。时刻 t₀ 至 t₀+h 的平均速度是位移增量与时间增量之比。当 h 趋于零，若这个比值有有限极限，该值就是瞬时速度。以下沿用原书公式编号，以 h 表示增量。</p>
 ${m(call('v',sub(i('t'),n(0)))+eq+zeroLimit+difference('s',sub(i('t'),n(0)),h),true)}<p class="note">式 (1.1)</p>
 <h2>例 1.1 · 非均匀细棒的线密度</h2><p>若长为 ℓ 的细棒质量均匀分布，线密度为总质量除以 ℓ。对非均匀细棒，记起点至 x 的累积质量为 m(x)。用小段质量除以小段长度得到平均线密度，再取极限得到该点的线密度。内部点可用双侧极限，端点用区间内一侧的极限。</p>
-${m(call('ρ',at0)+eq+zeroLimit+difference('m',at0,h),true)}<p class="note">式 (1.2) · 原书图 2.1 示意了用于计算平均线密度的小段。</p>
+${m(call('ρ',at0)+eq+zeroLimit+difference('m',at0,h),true)}<p class="note">式 (1.2)</p>${originalFigure('2-1','细棒沿横轴放置，标出从起点附近的 x₀ 到 x₀ 加增量的小段','图 2.1 · 非均匀细棒的平均线密度取自标出的小段。')}
 <h2>例 1.2 · 割线斜率趋于切线斜率</h2><p>固定曲线上的点 A，把另一点 B 沿曲线移向 A。若割线有极限位置，该直线就是 A 处的切线。当差商趋于有限值时，该值就是切线斜率。用交点数量定义一般曲线的切线会失效，例如 y=x³ 在原点的切线穿过曲线。</p>
-${m(i('tan')+i('α')+eq+zeroLimit+slope,true)}<p class="note">式 (1.3) · 对应原书图 2.2。</p>
+${m(i('tan')+i('α')+eq+zeroLimit+slope,true)}<p class="note">式 (1.3)</p>${originalFigure('2-2','曲线上固定点 A 与移动点 B 确定一条割线，经过 A 的切线斜率是割线斜率的极限','图 2.2 · 割线和切线。')}
 <section class="experiment" data-secant><h3>实验 · 让割线趋近切线</h3><p>曲线为 y=x²，固定 A=(1,1)。改变步长并选择从哪一侧趋近。</p><label>步长 <input type="range" min="1" max="80" value="60"></label> <label>方向 <select><option value="1">从右侧趋近</option><option value="-1">从左侧趋近</option></select></label> <button type="button">播放趋近</button><div class="plot"></div><output aria-live="polite"></output></section>
 ${theorem('定义 1.1 · 导数',`<p>设 f 定义在 x₀ 的某个邻域内。当 h≠0 时考察差商。若其有限极限存在，则 f 在 x₀ 处可导，极限称为该点的导数。</p>${m(i('f')+o('′')+o('(')+at0+o(')')+eq+zeroLimit+slope,true)}<p class="note">式 (1.4)。也可令 x=x₀+h，把分母写成 x−x₀。若差商发散或趋于无穷，有限导数不存在。</p>`)}
 <h2>单侧导数与导函数</h2><p>让 h 分别从正、负两侧趋零，得到右导数和左导数，对应式 (1.5)。在内点可导当且仅当两个单侧导数都存在且相等。</p>
@@ -287,7 +288,7 @@ ${lab(1)}
 <h2>例 2.1 · 验证 (n−1)/n 趋于 1</h2><p>误差正好为 1/n。取正整数 N≥1/ε，则每个 n&gt;N 都有</p>${m(abs(f(nn+o('−')+n(1),nn)+o('−')+n(1))+eq+f(n(1),nn)+o('<')+e,true)}<p>这也解释了上面的倒数数列演示为什么只需检查首个尾项。</p>
 <h2>例 2.2 · 等比数列</h2><p>若 |q|&lt;1，则 qⁿ→0。q=0 时立即成立。若 0&lt;|q|&lt;1，可先把误差缩小到小于 1。取对数后，只需满足下式。分母 ln|q| 为负，除过去时不等号改变方向。</p>${m(nn+o('>')+f(i('ln')+e,i('ln')+abs(i('q'))),true)}<p>取任何达到该阈值的正整数 N，则每个 n&gt;N 都满足要求。</p>
 <h2>例 2.3 · 用上界选择阈值</h2><p>对 n≥1，有 n&lt;2ⁿ。于是</p>${m(n(0)+o('<')+f(nn,power(n(3),nn))+o('<')+power(o('(')+f(n(2),n(3))+o(')'),nn),true)}<p>右端是例 2.2 中的等比数列。给定 ε，用右端取到的阈值就可以保证左边的误差小于 ε。</p>
-<h2>用邻域表示极限</h2><p>L 的 ε 邻域是开区间 (L−ε,L+ε)。去心邻域再去掉中心点，但数列极限的表述用普通邻域，因为 aₙ 可以等于 L。原书图 1.12 表明，无论开区间多窄，只要它以 L 为中心，收敛数列最终会一直留在其中。因此改变有限项不会改变收敛性或极限。</p>`,
+<h2>用邻域表示极限</h2><p>L 的 ε 邻域是开区间 (L−ε,L+ε)。去心邻域再去掉中心点，但数列极限的表述用普通邻域，因为 aₙ 可以等于 L。原书图 1.12 表明，无论开区间多窄，只要它以 L 为中心，收敛数列最终会一直留在其中。因此改变有限项不会改变收敛性或极限。</p>${originalFigure('1-12','数轴上以 a 为中心标出 ε 邻域，所有下标大于 N 的数列项都位于开区间内','图 1.12 · 末尾所有项落在极限的 ε 邻域内。原图用 a 表示正文中的 L。')}`,
 '1.5.3': (lab,iv)=>`<h2>闭区间上连续函数的整体性质</h2><p>一点的连续性描述局部行为。把连续性和闭区间结合，就能得到关于整个值域的结论。</p>
 ${theorem('定理 5.4 · 有界性','<p>在闭区间 [a,b] 上连续的函数，在该区间上有界。</p>')}
 ${proof('<p>反设函数无界。对每个正整数 n 选取一点，使这一点的函数值绝对值大于 n。由 Weierstrass 定理，该点列有收敛子列，其极限仍在闭区间中。连续性要求对应的函数值子列收敛，产生矛盾。</p>')}
