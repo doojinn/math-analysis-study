@@ -106,6 +106,21 @@ function initJump(box){
  }
  select.onchange=draw;draw();
 }
+function initSecant(box){
+ const slider=box.querySelector('input'),direction=box.querySelector('select'),button=box.querySelector('button');
+ const X=x=>45+210*x,Y=y=>205-45*y;
+ const curve=Array.from({length:101},(_,i)=>`${X(i/50)},${Y((i/50)**2)}`).join(' ');
+ let timer;
+ function draw(){
+  const h=Number(slider.value)*Number(direction.value)/100,b=1+h;
+  const guide=(s,c,dash='')=>`<path d="M${X(.1)} ${Y(1-.9*s)} L${X(1.9)} ${Y(1+.9*s)}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+  box.querySelector('.plot').innerHTML=svg(`<path d="M45 20V205H465" fill="none" stroke="#8293a6"/><polyline points="${curve}" fill="none" stroke="#195389" stroke-width="3"/>${guide(2,'#087f70','5 4')}${guide(2+h,'#a65021')}<circle cx="${X(1)}" cy="${Y(1)}" r="5" fill="#087f70"/><circle cx="${X(b)}" cy="${Y(b*b)}" r="5" fill="#a65021"/><text x="55" y="28">橙色：割线 · 绿色虚线：切线</text>`);
+  box.querySelector('output').textContent=`h = ${h.toFixed(2)}，割线斜率 = ${(2+h).toFixed(2)}，距切线斜率 2 还差 ${Math.abs(h).toFixed(2)}。`;
+ }
+ function stop(){clearInterval(timer);timer=undefined;button.textContent='播放趋近';}
+ button.onclick=()=>{if(timer){stop();return;}if(Number(slider.value)===1)slider.value=60;draw();button.textContent='暂停';timer=setInterval(()=>{if(!box.isConnected||Number(slider.value)<=1){stop();return;}slider.value=Math.max(1,Math.floor(Number(slider.value)*.82));draw();},180);};
+ box.oninput=()=>{stop();draw();};draw();
+}
 function initUniform(box){
  const slider=box.querySelector('input'), out=box.querySelector('output');
  const x=v=>45+v*96,y=v=>205-v*7;
@@ -187,6 +202,7 @@ function show(){
    const intermediate=main.querySelector('[data-intermediate]');if(intermediate)initIntermediate(intermediate);
    const delta=main.querySelector('[data-delta]');if(delta)initDelta(delta);
    const jump=main.querySelector('[data-jump]');if(jump)initJump(jump);
+   const secant=main.querySelector('[data-secant]');if(secant)initSecant(secant);
    const uniform=main.querySelector('[data-uniform]');if(uniform)initUniform(uniform);
    const sets=main.querySelector('[data-sets]');
    if(sets){

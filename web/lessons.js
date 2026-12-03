@@ -9,10 +9,35 @@ const abs=s=>o('|')+s+o('|');
 const quant=o('∀')+e+o('>')+n(0)+o(',')+o('∃')+N+o('∈')+i('ℕ')+o(',')+nn+o('>')+N+o('⇒')+abs(an+o('−')+i('L'))+o('<')+e;
 const theorem=(name,body)=>`<section class="statement"><h3>${name}</h3>${body}</section>`;
 const proof=(body)=>`<section class="proof"><h3>证明</h3>${body}</section>`;
+const at0=sub(x,n(0)),h=i('h');
+const call=(name,arg)=>i(name)+o('(')+arg+o(')');
+const difference=(name,point,step)=>f(call(name,point+o('+')+step)+o('−')+call(name,point),step);
+const slope=difference('f',at0,h);
+const zeroLimit=lim(h+o('→')+n(0));
+const power=(base,exponent)=>`<msup><mrow>${base}</mrow><mrow>${exponent}</mrow></msup>`;
+const derivative=(expression)=>o('(')+expression+o(')')+o('′');
 export const lessons={
-'2.1.1':()=>`<h2>从平均变化率到瞬时变化率</h2><p>在时刻 t₀ 至 t₀+h 内，位移增量除以时间增量是平均速度。若将时间间隔缩小后差商趋于一个有限值，该值就是时刻 t₀ 的瞬时速度。</p>
-${theorem('定义 · 导数',m(i('f')+o('′')+o('(')+sub(x,n(0))+o(')')+eq+lim(i('h')+o('→')+n(0))+f(fn(sub(x,n(0))+o('+')+i('h'))+o('−')+fn(sub(x,n(0))),i('h')),true)+'<p>差商的有限极限存在时，称函数在该点可导。只从正增量或负增量趋近，分别得到右导数和左导数。</p>')}
-<h2>例 · 平方函数</h2><p>函数 f(x)=x² 的差商可约为 2x₀+h。因此在 x₀ 处的导数为 2x₀。</p>`,
+'2.1.1':()=>`<h2>从平均速度到瞬时速度</h2><p>设 s(t) 为位置。时刻 t₀ 至 t₀+h 的平均速度是位移增量与时间增量之比。当 h 趋于零，若这个比值有有限极限，该值就是瞬时速度。以下沿用原书公式编号，以 h 表示增量。</p>
+${m(call('v',sub(i('t'),n(0)))+eq+zeroLimit+difference('s',sub(i('t'),n(0)),h),true)}<p class="note">式 (1.1)</p>
+<h2>例 1.1 · 非均匀细棒的线密度</h2><p>若长为 ℓ 的细棒质量均匀分布，线密度为总质量除以 ℓ。对非均匀细棒，记起点至 x 的累积质量为 m(x)。用小段质量除以小段长度得到平均线密度，再取极限得到该点的线密度。内部点可用双侧极限，端点用区间内一侧的极限。</p>
+${m(call('ρ',at0)+eq+zeroLimit+difference('m',at0,h),true)}<p class="note">式 (1.2) · 原书图 2.1 示意了用于计算平均线密度的小段。</p>
+<h2>例 1.2 · 割线斜率趋于切线斜率</h2><p>固定曲线上的点 A，把另一点 B 沿曲线移向 A。若割线有极限位置，该直线就是 A 处的切线。当差商趋于有限值时，该值就是切线斜率。用交点数量定义一般曲线的切线会失效，例如 y=x³ 在原点的切线穿过曲线。</p>
+${m(i('tan')+i('α')+eq+zeroLimit+slope,true)}<p class="note">式 (1.3) · 对应原书图 2.2。</p>
+<section class="experiment" data-secant><h3>实验 · 让割线趋近切线</h3><p>曲线为 y=x²，固定 A=(1,1)。改变步长并选择从哪一侧趋近。</p><label>步长 <input type="range" min="1" max="80" value="60"></label> <label>方向 <select><option value="1">从右侧趋近</option><option value="-1">从左侧趋近</option></select></label> <button type="button">播放趋近</button><div class="plot"></div><output aria-live="polite"></output></section>
+${theorem('定义 1.1 · 导数',`<p>设 f 定义在 x₀ 的某个邻域内。当 h≠0 时考察差商。若其有限极限存在，则 f 在 x₀ 处可导，极限称为该点的导数。</p>${m(i('f')+o('′')+o('(')+at0+o(')')+eq+zeroLimit+slope,true)}<p class="note">式 (1.4)。也可令 x=x₀+h，把分母写成 x−x₀。若差商发散或趋于无穷，有限导数不存在。</p>`)}
+<h2>单侧导数与导函数</h2><p>让 h 分别从正、负两侧趋零，得到右导数和左导数，对应式 (1.5)。在内点可导当且仅当两个单侧导数都存在且相等。</p>
+${theorem('定义 1.2 · 导函数','<p>如果 f 在区间 I 的每一点均可导，便可将每点的导数组成一个新函数 f′，也记作 dy/dx。若包含端点，左端用右导数，右端用左导数。</p>')}
+<h2>例 1.3 · 基本导数公式</h2>
+${[
+ [i('C'),n(0)], [power(i('e'),x),power(i('e'),x)], [power(a,x),power(a,x)+i('ln')+a],
+ [power(x,i('α')),i('α')+power(x,i('α')+o('−')+n(1))],
+ [i('sin')+x,i('cos')+x],[i('cos')+x,o('−')+i('sin')+x],
+].map(([lhs,rhs])=>m(derivative(lhs)+eq+rhs,true)).join('')}
+<p>C 为常数。指数底数 a&gt;0 且 a≠1。实指数幂公式按 x&gt;0 陈述。常数的差商恒为零。推导 aˣ 的公式时，先提出 aˣ，再令 t=aʰ−1，利用 ln(1+t)∼t。</p>
+<h2>例 1.4、1.5 · 连续仍可能不可导</h2><p>|x| 在原点的左右导数分别为 −1 和 1，所以不可导。对 x≠0 时取 x sin(1/x)、原点取 0 的函数，夹逼准则给出原点连续。但原点处差商等于 sin(1/h)，它没有极限，因此也不可导。</p>
+<h2>选读例 1.6 · 从一点可导推广到整个区间</h2><p>设 f 在正实数上定义，在 1 处可导，且 f(xy)=yf(x)+xf(y)。取 x=y=1 得 f(1)=0。固定 x&gt;0，令 u=h/x。在差商中使用原等式，可得</p>
+${m(slope+eq+f(fn(x),x)+o('+')+f(fn(n(1)+o('+')+i('u'))+o('−')+fn(n(1)),i('u')),true).replaceAll('<msub><mi>x</mi><mn>0</mn></msub>','<mi>x</mi>')}
+<p>当 h→0 时 u→0，从而 f′(x)=f(x)/x+f′(1)。由此得到正实数区间上处处可导。</p>`,
 '2.1.2':()=>`<h2>割线与切线</h2><p>割线连接曲线上两个不同的点。若第一点固定、第二点趋近第一点，且差商有有限极限，则切线斜率就是该极限。</p>${theorem('切线方程',m(i('y')+o('−')+fn(sub(x,n(0)))+eq+i('f')+o('′')+o('(')+sub(x,n(0))+o(')')+o('(')+x+o('−')+sub(x,n(0))+o(')'),true))}<p>几何上可能出现竖直切线，那时有限导数不存在。判断可导仍以差商的有限极限为准。</p>`,
 '2.1.3':()=>`<h2>可导蕴含连续</h2>${theorem('可导与连续的关系','<p>若 f 在 x₀ 可导，则 f 在 x₀ 连续。</p>')}${proof('<p>对 h ≠ 0，把函数增量写为差商乘 h。差商趋于有限导数，h 趋于零，因而函数增量趋于零。</p>')}<h2>反例 · 绝对值函数</h2><p>|x| 在原点连续，但左差商为 −1，右差商为 1，因此在原点不可导。</p>`,
 '2.1.4':()=>`<h2>导数作为变化率</h2><p>如果 s(t) 表示位置，则速度是 s′(t)，加速度在相应导数存在时是 s″(t)。速度为负表示运动方向与正方向相反。速率是速度的绝对值。</p><h2>例 · 由运动方程求瞬时速度</h2><p>若位置 s(t)=t²，以米和秒计，则 t=3 时的速度是 6 米每秒。计算前先确定谁是自变量、谁是因变量，以及变化率的单位。</p>`,
