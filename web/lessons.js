@@ -17,6 +17,22 @@ const zeroLimit=lim(h+o('→')+n(0));
 const power=(base,exponent)=>`<msup><mrow>${base}</mrow><mrow>${exponent}</mrow></msup>`;
 const derivative=(expression)=>o('(')+expression+o(')')+o('′');
 export const lessons={
+'2.5.1':()=>`<h2>用多项式匹配函数及其导数</h2><p>在展开点 a，让多项式与 f 的函数值和前 n 阶导数逐项相等，可唯一确定次数不超过 n 的 Taylor 多项式。第 k 次幂的系数为 f⁽ᵏ⁾(a)/k!。</p>
+${theorem('定理 5.1 · Peano 余项',`<p>若 f 在 a 处 n 阶可微，则 x 趋于 a 时有</p>${m(fn(x)+eq+`<munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover>`+f(power(i('f'),o('(')+i('k')+o(')'))+o('(')+a+o(')'),i('k')+o('!'))+power(o('(')+x+o('−')+a+o(')'),i('k'))+o('+')+call('o',power(o('(')+x+o('−')+a+o(')'),nn)),true)}<p>余项除以 (x−a)ⁿ 后趋于零，适合比较趋近时不同项的阶。</p>`)}
+${theorem('定理 5.2 · Lagrange 余项',`<p>若 f 在区间内 n+1 阶可导，且 a、x 属于该区间，则对于 x≠a，存在介于 a 和 x 之间的 ξ，使余项为</p>${m(i('R')+o('(')+x+o(')')+eq+f(power(i('f'),o('(')+nn+o('+')+n(1)+o(')'))+o('(')+i('ξ')+o(')'),o('(')+nn+o('+')+n(1)+o(')')+o('!'))+power(o('(')+x+o('−')+a+o(')'),nn+o('+')+n(1)),true)}<p>若线段上第 n+1 阶导数的绝对值有上界 M，便可用 M|x−a|ⁿ⁺¹/(n+1)! 估计误差。取 n=0 即得到 Lagrange 中值公式。</p>`)}
+<h2>两种余项的用途</h2><p>Peano 余项描述趋近展开点时的相对阶。Lagrange 余项还可以借助导数上界给出指定点的误差界。</p>`,
+'2.5.2':()=>`<h2>Maclaurin 公式</h2><p>把 Taylor 展开点取为零，就得到 Maclaurin 公式。以下列出教材各函数的前几项，余项均针对 x→0。</p>
+<table><thead><tr><th scope="col">函数</th><th scope="col">带 Peano 余项的展开</th></tr></thead><tbody>
+<tr><th scope="row">指数</th><td>eˣ = 1+x+x²/2!+x³/3!+o(x³)</td></tr>
+<tr><th scope="row">正弦</th><td>sin x = x−x³/3!+x⁵/5!+o(x⁵)</td></tr>
+<tr><th scope="row">余弦</th><td>cos x = 1−x²/2!+x⁴/4!+o(x⁴)</td></tr>
+<tr><th scope="row">对数</th><td>ln(1+x) = x−x²/2+x³/3+o(x³)</td></tr>
+<tr><th scope="row">实指数幂</th><td>(1+x)ᵅ = 1+αx+α(α−1)x²/2+o(x²)</td></tr></tbody></table>
+<p>求系数时先对函数反复求导，再在零点求值。奇函数的偶次项消失，偶函数的奇次项消失。对数和实指数幂的展开均在零附近讨论。</p>`,
+'2.5.3':()=>`<h2>近似计算与误差</h2><p>在 eˣ 的 Maclaurin 公式中取 x=1，得到 e≈∑ₖ₌₀ⁿ 1/k!。其 Lagrange 余项是 eᶿ/(n+1)!，其中 0&lt;θ&lt;1。可先由 e&lt;3 得到误差上界 3/(n+1)!，再选择阶数。</p>
+<h2>求极限时展开到首个未抵消的项</h2><p>例如 x−sin x 的一次项相消，三次项为 x³/6，余项为 o(x³)。因此</p>${m(lim(x+o('→')+n(0))+f(x+o('−')+i('sin')+x,power(x,n(3)))+eq+f(n(1),n(6)),true)}
+<h2>利用二阶余项判断符号</h2><p>若 f(0)=0、f′(0)=1，且从零到所考察的 x 之间始终有 f″&gt;0，则二阶余项给出 f(x)−x=f″(ξ)x²/2。由此可得 x≠0 时 f(x)&gt;x。</p>
+<h2>选读 · 小参数与近似根</h2><p>教材还以含小参数的方程说明摄动法。把根视作参数的函数，在已知根处展开，通过代回方程比较同阶项确定系数。使用前须检查所选展开点及根分支。</p>`,
 '2.3.1':()=>`<h2>微分是增量的线性主部</h2>${theorem('定义 3.1 · 微分',`<p>如果在 x₀ 固定时，存在与 h 无关的数 A，使函数增量满足</p>${m(fn(at0+o('+')+h)+o('−')+fn(at0)+eq+i('A')+h+o('+')+call('o',h),true)}<p>则 f 在 x₀ 可微，线性项 Ah 称为微分。即使 A=0，这个定义仍然适用。</p>`)}
 ${theorem('定理 3.1 · 可微与可导','<p>一元函数在一点可微当且仅当在该点可导。此时 A=f′(x₀)，记 dx=h，dy=f′(x₀)dx。</p>')}${proof('<p>从增量公式除以非零的 h，取极限可得导数 A。反过来，若差商趋于 f′(x₀)，将差商写成该导数加上趋零项，再乘回 h，便得到增量公式。</p>')}<p>几何上，微分是沿切线从横坐标 x₀ 移到 x₀+h 时纵坐标的改变量。曲线的实际改变量与它相差 o(h)。</p>`,
 '2.3.2':()=>`<h2>微分运算法则</h2><p>和、差、积、商的微分公式可由对应的导数公式乘 dx 得到。例如 d(uv)=u dv+v du，且 v≠0 时，</p>${m(i('d')+o('(')+f(i('u'),i('v'))+o(')')+eq+f(i('v')+i('du')+o('−')+i('u')+i('dv'),power(i('v'),n(2))),true)}
