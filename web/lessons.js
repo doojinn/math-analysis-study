@@ -141,7 +141,48 @@ ${integralRows(35,[
  ['s/x，σ=1','s−a ln((a+s)/|x|)'],
  ['s/x，σ=−1','s−a arccos(a/|x|)'],
  ['s/x²','−s/x+L'],
-])}<p class="note">第 17–50 式依据原书印刷页 341–343 校录。</p>`,
+])}<p class="note">第 17–50 式依据原书印刷页 341–343 校录。</p>
+<h2>第 51–56 式 · 根式与一般二次式</h2><p>第 51–52 式取 a&gt;0。第 53–56 式令 Q=a+bx+cx²、D=b²−4ac、v=2cx+b，取 c≠0。含 √Q 的公式在 Q&gt;0 的区间使用。记 J 为第 54 式的一个原函数。</p>
+${integralRows(51,[
+ ['1/[x√(x²+a²)]','ln(|x|/[a+√(x²+a²)])/a，x≠0'],
+ ['1/[x√(x²−a²)]','arccos(a/|x|)/a，|x|&gt;a'],
+ ['1/Q','D&lt;0：2 arctan(v/√(−D))/√(−D)。D&gt;0：ln|(√D−v)/(√D+v)|/√D。D=0：−2/v。须避开 Q=0。'],
+ ['1/√Q','c&gt;0：ln|v+2√(cQ)|/√c（对数真数须非零）。c&lt;0 且 D&gt;0：−arcsin(v/√D)/√(−c)。c&gt;0 且 D=0 时也可用 sgn(v)ln|v|/√c。'],
+ ['√Q','v√Q/(4c) + (4ac−b²)J/(8c)'],
+ ['x/√Q','√Q/c − bJ/(2c)'],
+])}<p class="note">第 55 式原书递推项的分母印为 8a，按求导校为 8c。</p>
+<h2>第 57–75 式 · 三角函数</h2><p>以下递推式的积分常数合并计入。含分母的参数须使分母非零，并在被积函数连续且所用公式有定义的区间使用。第 75 式的半角代换应在 tan(x/2) 有定义的区间内使用。</p>
+${integralRows(57,[
+ ['sin²(ax)','[ax−sin(ax)cos(ax)]/(2a)'],
+ ['cos²(ax)','[ax+sin(ax)cos(ax)]/(2a)'],
+ ['sinⁿ x','−sinⁿ⁻¹x cos x/n + (n−1)/n ∫sinⁿ⁻²x dx'],
+ ['cosⁿ x','cosⁿ⁻¹x sin x/n + (n−1)/n ∫cosⁿ⁻²x dx'],
+ ['tan x','−ln|cos x|'],['cot x','ln|sin x|'],
+ ['tanⁿ x','tanⁿ⁻¹x/(n−1)−∫tanⁿ⁻²x dx'],
+ ['cotⁿ x','−cotⁿ⁻¹x/(n−1)−∫cotⁿ⁻²x dx'],
+ ['sec x','ln|sec x+tan x|'],['csc x','−ln|csc x+cot x|'],
+ ['secⁿ x','tan x secⁿ⁻²x/(n−1)+(n−2)/(n−1) ∫secⁿ⁻²x dx'],
+ ['cscⁿ x','−cot x cscⁿ⁻²x/(n−1)+(n−2)/(n−1) ∫cscⁿ⁻²x dx'],
+ ['sec x tan x','sec x'],['csc x cot x','−csc x'],
+ ['sin(ax)sin(bx)','−sin((a+b)x)/[2(a+b)]+sin((a−b)x)/[2(a−b)]'],
+ ['sin(ax)cos(bx)','−cos((a+b)x)/[2(a+b)]−cos((a−b)x)/[2(a−b)]'],
+ ['cos(ax)cos(bx)','sin((a+b)x)/[2(a+b)]+sin((a−b)x)/[2(a−b)]'],
+ ['sinᵐx cosⁿx','sinᵐ⁺¹x cosⁿ⁻¹x/(m+n)+(n−1)/(m+n) ∫sinᵐx cosⁿ⁻²x dx；也可写为 −sinᵐ⁻¹x cosⁿ⁺¹x/(m+n)+(m−1)/(m+n) ∫sinᵐ⁻²x cosⁿx dx'],
+ ['1/(a+b cos x)','a²&gt;b²：2 sgn(a) arctan(√[(a−b)/(a+b)] tan(x/2))/√(a²−b²)。a²&lt;b²：ln|(b+a cos x+√(b²−a²)sin x)/(a+b cos x)|/√(b²−a²)。'],
+])}<p class="note">第 75 式的反正切分支补入 sgn(a)，以覆盖 a&lt;−|b|。当 a=±b≠0 时，可以直接用半角恒等式积分。</p>
+<h2>第 76–89 式 · 指数、对数与反三角函数</h2><p>含 ln x 时取 x&gt;0。含反正弦的原函数在 −1&lt;x&lt;1 内应用。第 79 式当 n=−1 时另得 (ln x)²/2。第 84–85 式要求 a、b 不同时为零，第 88–89 式要求 n≠−1。</p>
+${integralRows(76,[
+ ['x exp(x)','exp(x)(x−1)'],['xⁿ exp(x)','xⁿ exp(x)−n∫xⁿ⁻¹ exp(x) dx'],
+ ['ln x','x(ln x−1)'],['xⁿ ln x','xⁿ⁺¹[(n+1)ln x−1]/(n+1)²'],
+ ['x sin x','sin x−x cos x'],['x cos x','cos x+x sin x'],
+ ['xⁿ sin x','−xⁿ cos x+n∫xⁿ⁻¹ cos x dx'],
+ ['xⁿ cos x','xⁿ sin x−n∫xⁿ⁻¹ sin x dx'],
+ ['exp(ax)sin(bx)','exp(ax)[a sin(bx)−b cos(bx)]/(a²+b²)'],
+ ['exp(ax)cos(bx)','exp(ax)[a cos(bx)+b sin(bx)]/(a²+b²)'],
+ ['arcsin x','x arcsin x+√(1−x²)'],['arctan x','x arctan x−ln(1+x²)/2'],
+ ['xⁿ arcsin x','[xⁿ⁺¹ arcsin x−∫xⁿ⁺¹/√(1−x²) dx]/(n+1)'],
+ ['xⁿ arctan x','[xⁿ⁺¹ arctan x−∫xⁿ⁺¹/(1+x²) dx]/(n+1)'],
+])}<p class="note">第 51–89 式依据原书印刷页 344–346 校录。</p>`,
 '4.3.1':()=>`<h2>用向量记一阶方程组</h2><p>把 n 个未知函数排成列向量 x(t)，把系数排成矩阵 A(t)，把外力或输入排成向量 b(t)。一阶线性微分方程组可写为</p>${m(i('x′')+eq+call('A',i('t'))+call('x',i('t'))+o('+')+call('b',i('t')),true)}<p>右端的输入向量恒为零时是齐次方程组。矩阵函数逐项求导，并满足保持矩阵乘法顺序的乘积法则。</p><h2>将高阶方程改写为系统</h2><p>可依次把 y、y′、…、y⁽ⁿ⁻¹⁾ 作为状态分量。前 n−1 条方程只说明每个分量的导数等于下一分量，最后一条由原高阶方程给出。初值也按同一顺序排列。在系数和输入连续的区间，给定一点的整个状态向量便唯一确定解。</p>`,
 '4.3.2':()=>`<h2>从初值空间得到解空间</h2>${theorem('定理 3.1 与 3.2 · 线性无关与通解','<p>对连续系数的 n 维齐次系统，解组在某一时刻的取值向量线性无关，当且仅当解组在区间上线性无关。对每个标准单位向量解一个初值问题，得到基本解组。任意解都是这 n 个基本解的常系数线性组合。</p>')}
 ${proof('<p>若某线性组合在一个时刻等于零，它本身也是齐次解。由零初值解的唯一性，这个组合在整个区间恒为零。于是可把解组的线性关系放到任一时刻检查。给定任意初值，再表示为单位向量的组合，就得到通解结构。</p>')}
