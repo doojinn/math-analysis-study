@@ -95,7 +95,21 @@ ${m(i('cos')+i('α')+eq+f(n(1)+o('−')+power(i('t'),n(2)),n(1)+o('+')+power(i('
 <p>这两式把正弦和余弦改写为 t 的有理式，可用于换元积分。跨过半角正切的无定义点时，须分区间使用。</p>`,
 'A.4':()=>`<h2>主值对应原函数的限制区间</h2><table><thead><tr><th scope="col">函数</th><th scope="col">定义域</th><th scope="col">主值范围</th></tr></thead><tbody>
 <tr><th scope="row">arcsin</th><td>[−1,1]</td><td>[−π/2,π/2]</td></tr><tr><th scope="row">arccos</th><td>[−1,1]</td><td>[0,π]</td></tr><tr><th scope="row">arctan</th><td>ℝ</td><td>(−π/2,π/2)</td></tr><tr><th scope="row">arccot</th><td>ℝ</td><td>(0,π)</td></tr><tr><th scope="row">arcsec</th><td>|x|≥1</td><td>[0,π] ∖ {π/2}</td></tr><tr><th scope="row">arccsc</th><td>|x|≥1</td><td>[−π/2,π/2] ∖ {0}</td></tr></tbody></table>
-<p>图像由相应的限制后原函数图像关于 y=x 对称得到。按上述主值，arcsin x+arccos x=π/2，arctan x+arccot x=π/2，arcsec x+arccsc x=π/2，各在两函数的共同定义域成立。</p>`,
+<p>图像由相应的限制后原函数图像关于 y=x 对称得到。按上述主值，arcsin x+arccos x=π/2，arctan x+arccot x=π/2，arcsec x+arccsc x=π/2，各在两函数的共同定义域成立。</p>
+${originalFigure('appendix-4-1-to-2','反正弦与限制后的正弦、反余弦与限制后的余弦各自关于对角线对称','附录图 4.1–4.2 · 原函数先限制到对应主值区间，再作镜像。')}
+${originalFigure('appendix-4-3-to-4','反正切递增，渐近线为正负 π/2。反余切递减，渐近线为零和 π','附录图 4.3–4.4 · 两个函数的值相加为 π/2。')}
+${originalFigure('appendix-4-5','反正割与反余割的图像都具有左右两支，横坐标绝对值不小于一','附录图 4.5 · 黑色是反正割，蓝色是反余割。')}
+<h2>负自变量</h2><p>arcsin、arctan、arccsc 为奇函数。对 arccos、arccot、arcsec，输入从 x 改为 −x 时，主值从 y 变为 π−y。各式须在相应函数的定义域内使用。</p>
+<h2>倒数关系与主值修正</h2><p>当 |x|≥1 时，arcsec x=arccos(1/x)，arccsc x=arcsin(1/x)。反向写为 arcsec(1/x)=arccos x、arccsc(1/x)=arcsin x 时，要求 0&lt;|x|≤1。</p>
+<p>x&gt;0 时，arctan(1/x)=arccot x，arccot(1/x)=arctan x。x&lt;0 时，arctan(1/x)=arccot x−π，arccot(1/x)=arctan x+π。差一个 π 的原因是要把所得角度移回相应主值区间。</p>
+<h2>不同反三角函数之间的转化</h2>
+${exerciseList([
+ 'arccos x=arcsin(√(1−x²))，0≤x≤1。',
+ 'arctan x=arcsin(x/√(1+x²))，x∈ℝ。',
+ 'arcsin x=2 arctan(x/[1+√(1−x²)])，−1≤x≤1。',
+ 'arccos x=2 arctan(√(1−x²)/(1+x))，−1&lt;x≤1。x=−1 时直接用 arccos(−1)=π。',
+ 'arctan x=2 arctan(x/[1+√(1+x²)])，x∈ℝ。',
+])}<p>验证这些等式时，应同时核对三角函数值和角度是否落在主值范围内。</p>`,
 'A.5':()=>`<h2>实部、虚部与代数运算</h2><p>虚数单位 i 满足 i²=−1。复数 z=x+iy 的实部是 x，虚部是 y，两个复数相等当且仅当对应实部和虚部相等。</p>
 <p>复数加减分别对实部和虚部进行。相乘时展开括号并代入 i²=−1，得到实部 x₁x₂−y₁y₂、虚部 x₁y₂+x₂y₁。除以非零复数 z₂ 时，分子与分母同乘 z₂ 的共轭，分母便是 x₂²+y₂²。商的实部为 (x₁x₂+y₁y₂)/(x₂²+y₂²)，虚部为 (x₂y₁−x₁y₂)/(x₂²+y₂²)。</p>
 <h2>共轭与模</h2><p>z 的共轭 z̄ 为 x−iy。共轭与加、减、乘交换，在分母非零时也与除交换。zz̄=x²+y²=|z|²，z+z̄=2x，z−z̄=2iy。</p>
