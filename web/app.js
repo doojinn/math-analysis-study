@@ -122,6 +122,23 @@ function parseNumber(s){const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*\/\s*([+-]
 try {
 const response=await fetch('data.json');if(!response.ok)throw Error();
 const {sections,knowledge,visuals,pages,sourceQuestions=[]}=await response.json();
+let draftsPromise;
+function openDraft(section, whole=false){
+ main.innerHTML=hero(whole?'全书文字校对稿':esc(section.title),'扫描初稿。数学公式、术语和插图请同时对照原页。')+`<article class="lesson"><p><a href="#text/${section.id}">返回教材</a> · <a href="#read/${section.id}">对照原页</a></p><div class="controls"><button id="draftPrev">上一页</button><label>PDF 页码 <input id="draftPage" type="number" min="${whole?1:section.pdf_start}" max="${whole?pages.length:section.pdf_end}" value="${section.pdf_start}"></label><button id="draftNext">下一页</button></div><div id="draftBody">正在读取…</div></article>`;
+ const input=main.querySelector('#draftPage'),body=main.querySelector('#draftBody');
+ const low=Number(input.min),high=Number(input.max);
+ draftsPromise??=fetch('drafts.json').then(r=>{if(!r.ok)throw Error();return r.json();}).catch(e=>{draftsPromise=undefined;throw e;});
+ async function render(){
+  try{
+   const list=await draftsPromise,n=Number(input.value);
+   const record=Number.isInteger(n)&&n>=low&&n<=high?list[n-1]:null;
+   body.innerHTML=record?record.blocks.map(b=>b.kind==='heading'?'<h2>'+esc(b.text)+'</h2>':b.kind==='source-line'?'<div class="draft-line">'+esc(b.text)+'</div>':'<p>'+esc(b.text)+'</p>').join(''):'<p>请选择阅读范围内的页码。</p>';
+  }catch{body.textContent='文字校对稿加载失败。';}
+ }
+ input.oninput=render;
+ main.querySelector('#draftPrev').onclick=()=>{input.value=Math.max(low,(Number(input.value)||low)-1);render();};
+ main.querySelector('#draftNext').onclick=()=>{input.value=Math.min(high,(Number(input.value)||low)+1);render();};render();
+}
 Q.push(...sourceQuestions);
 side.innerHTML='<h2>教材目录</h2>'+chapters.map((name,i)=>`<details><summary>${esc(name)}</summary>${sections.filter(s=>s.id.split('.')[0]===(i===5?'A':String(i))).map(s=>`<a href="#text/${s.id}">${esc(s.title)}</a>`).join('')}</details>`).join('');
 function show(){
@@ -129,6 +146,7 @@ function show(){
  const tab=['kb','quiz','ai'].includes(view)?view:'text';
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const section=sections.find(s=>s.id===id);
+ if(pages.length&&(view==='draft'||view==='full')){openDraft(section??sections[0],view==='full');return;}
  side.querySelectorAll('a').forEach(link=>{
   const selected=!!section&&link.hash==='#text/'+section.id;
   if(selected){link.setAttribute('aria-current','location');link.closest('details').open=true;}
@@ -161,8 +179,10 @@ function show(){
  else{
   const local=pages.filter(p=>p.pdf_page>=section.pdf_start&&p.pdf_page<=section.pdf_end);
   const formatted=Object.hasOwn(lessons,id), read=view==='read';
+  if(!formatted&&!read&&local.length){openDraft(section);return;}
   if(formatted&&!read){
    main.innerHTML=`<article class="lesson"><div class="tag">教材学习 · ${esc(id)}</div><h1>${esc(section.title)}</h1><p class="note">教材印刷页 ${section.print_start}–${section.print_end} · 网页校订节选</p><div class="lesson-links"><a href="#kb/${id}">知识库</a> · <a href="#quiz/${id}">相关练习</a>${local.length?` · <a href="#read/${id}">对照原书</a>`:''}</div>${lessons[id](lab,`<section class="experiment" data-intermediate><h3>实验 · 在连续图像上寻找介值</h3><p>固定 f(x)=x² 和区间 [0,1]，移动目标高度。</p>${num('目标高度 μ',.01,.99,.45,.01)}<div class="plot"></div><output aria-live="polite"></output></section>`)}</article>`;
+   if(local.length){const link=document.createElement('a');link.href='#draft/'+id;link.textContent='查看本节扫描初稿';main.querySelector('.lesson-links').append(' · ',link);}
    main.querySelectorAll('[data-lab]').forEach(initLab);
    const intermediate=main.querySelector('[data-intermediate]');if(intermediate)initIntermediate(intermediate);
    const delta=main.querySelector('[data-delta]');if(delta)initDelta(delta);
@@ -189,6 +209,7 @@ function show(){
   }
  }
  main.querySelectorAll('[data-lab]').forEach(initLab);
+ if(!section&&tab==='text'&&pages.length){const link=document.createElement('a');link.href='#full';link.textContent='浏览全书文字校对稿（含附录、习题与答案）';main.append(link);}
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);show();

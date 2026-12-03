@@ -1,5 +1,6 @@
 from pathlib import Path
 import argparse, json, shutil
+import re
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
 parser.add_argument('--public', action='store_true')
@@ -25,6 +26,32 @@ catalog['pages'] = [] if args.public else [
     for row in map(json.loads, (source/'pages.jsonl').read_text(encoding='utf-8').splitlines())
 ]
 (dist/'data.json').write_text(json.dumps(catalog,ensure_ascii=False),encoding='utf-8')
+def reading_blocks(text):
+    blocks = []
+    paragraph = []
+    def flush():
+        if paragraph:
+            blocks.append({'kind':'text','text':' '.join(paragraph)})
+            paragraph.clear()
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            flush()
+        elif re.match(r'^(第[一二三四五六七八九十]+[章节]|定义\s*\d|定理\s*\d|例\s*\d|习题|附录|部分习题答案|参考文献)',line):
+            flush()
+            blocks.append({'kind':'heading','text':line})
+        elif len(line) < 20 or re.search(r'[=∫∑→√∞]',line):
+            flush()
+            blocks.append({'kind':'source-line','text':line})
+        else:
+            paragraph.append(line)
+            if line.endswith(('。','？','！','：')):
+                flush()
+    flush()
+    return blocks
+
+drafts = [{'page':p['pdf_page'],'blocks':reading_blocks(p['text'])} for p in catalog['pages']]
+(dist/'drafts.json').write_text(json.dumps(drafts,ensure_ascii=False),encoding='utf-8')
 if not args.public:
     import pypdfium2
     images = dist / 'book'
