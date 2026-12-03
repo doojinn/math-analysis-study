@@ -51,7 +51,16 @@ function initLab(box){
   let pic='',message='';
   const [a,b]=controls.map(x=>Number(x.value));
   if(i===0){const values=controls.map(x=>x.value);pic=values.map((x,j)=>line(125,55+j*65,395,55+'abc'.indexOf(x)*65)).join('');for(let j=0;j<3;j++)pic+=label(90,60+65*j,j+1)+label(415,60+65*j,'abc'[j]);message=new Set(values).size===3?'这是双射。':'两个输入共享同一个像，且有目标未被覆盖。';}
-  if(i===1){const y=n=>120-90*n;pic=`<rect x="36" y="${y(a)}" width="450" height="${180*a}" fill="#d6f1e8"/>`+line(36,120,486,120)+line(36+b*10,25,36+b*10,210,'#ac6632');for(let n=1;n<=44;n++)pic+=dot(36+n*10,y(1/n),n>b&&1/n>=a?'#b83737':'#194f86'); message=`ε=${a.toFixed(2)}，N=${b}。首个尾项 1/(${b}+1)${(100<Math.round(a*100)*(b+1))?' 小于 ':' 大于或等于 '}ε。${(100<Math.round(a*100)*(b+1))?'后续项更小，整个尾项通过。':'首个尾项即为反例。'}`;}
+  if(i===1){
+   const y=t=>120-90*t, cutoff=36+b*10, first=b+1;
+   const passes=100<Math.round(a*100)*first;
+   pic=`<rect x="${cutoff}" y="25" width="${486-cutoff}" height="174" fill="#e7eef8"/><rect x="36" y="${y(a)}" width="450" height="${180*a}" fill="#bde9db" fill-opacity=".8"/>`
+    +line(36,120,486,120,'#687b90')+line(cutoff,25,cutoff,199,'#ac6632')
+    +label(38,22,'误差带 |aₙ| < ε')+label(Math.min(448,cutoff+8),194,'尾项')+label(Math.min(455,cutoff+5),219,`N=${b}`)+label(495,126,'n');
+   for(let n=1;n<=44;n++)pic+=dot(36+n*10,y(1/n),n<=b?'#8698ac':100>=Math.round(a*100)*n?'#b83737':'#087f70');
+   pic+=`<circle cx="${36+first*10}" cy="${y(1/first)}" r="8" fill="none" stroke="${passes?'#087f70':'#b83737'}" stroke-width="2"/>`;
+   message=`ε=${a.toFixed(2)}，N=${b}。首个尾项 1/${first} ${passes?'小于':'大于或等于'} ε。${passes?'其后的项更小，整个尾项满足条件。':'圈出的项就是反例。'}`;
+  }
   if(i>=2){const x=t=>38+t*220,y=t=>207-t*44;pic=line(38,207,490,207,'#657a91')+line(38,207,38,20,'#657a91');pic+=`<polyline points="${Array.from({length:81},(_,j)=>x(j/40)+','+y((j/40)**2)).join(' ')}" fill="none" stroke="#194f86" stroke-width="3"/>`;
    if(i===2){if(a>=b){message='请选择左端点小于右端点。';}else{const c=(a+b)/2,m=a+b;pic+=line(x(a),y(a*a),x(b),y(b*b),'#a65021')+line(x(c-.2),y(c*c-.2*m),x(c+.2),y(c*c+.2*m))+dot(x(c),y(c*c));message=`c=${c.toFixed(2)}，割线和切线的斜率均为 ${m.toFixed(2)}。`;}}
    else{let sum=0;for(let j=0;j<a;j++){const height=((j+b)/a)**2;sum+=height/a;pic+=`<rect x="${x(j/a)}" y="${y(height)}" width="${220/a}" height="${44*height}" fill="#75cdb4" fill-opacity=".55" stroke="#087f70"/>`;}message=`在 [0,1] 上，矩形和为 ${sum.toFixed(5)}，积分为 1/3。`;}
@@ -76,6 +85,17 @@ function initIntermediate(box){
   box.querySelector('.plot').innerHTML=svg(`<path d="M40 25V205H480" fill="none" stroke="#64748b"/><polyline points="${curve}" fill="none" stroke="#194f86" stroke-width="3"/><path d="M40 ${y}H480 M${cx} ${y}V205" fill="none" stroke="#087f70" stroke-dasharray="5 4"/><circle cx="${cx}" cy="${y}" r="5" fill="#a65021"/>`);
   box.querySelector('output').textContent=`目标值 μ = ${target.toFixed(2)}，交点横坐标 c ≈ ${Math.sqrt(target).toFixed(3)}。`;
  } slider.oninput=draw;draw();
+}
+function initDelta(box){
+ const epsilon=box.querySelector('[name=epsilon]'),delta=box.querySelector('[name=delta]');
+ const sx=x=>260+185*x,sy=y=>120-76*y;
+ function draw(){
+  const e=Number(epsilon.value)/100,d=Number(delta.value)/100,valid=2*Number(delta.value)<=Number(epsilon.value);
+  const color=valid?'#087f70':'#b83737';
+  box.querySelector('.plot').innerHTML=svg(`<rect x="68" y="${sy(e)}" width="384" height="${152*e}" fill="#c8eee2"/><rect x="${sx(-d)}" y="20" width="${370*d}" height="190" fill="#d7e5fb" fill-opacity=".62"/><path d="M68 120H452 M260 20V210" stroke="#70869c" stroke-dasharray="5 4"/><path d="M${sx(-.65)} ${sy(-1.3)} L${sx(.65)} ${sy(1.3)}" stroke="#245584" stroke-width="2"/><path d="M${sx(-d)} ${sy(-2*d)} L${sx(d)} ${sy(2*d)}" stroke="${color}" stroke-width="4"/><circle cx="260" cy="120" r="5" fill="white" stroke="${color}"/><text x="74" y="38" fill="#14253a">输出误差带 ε</text><text x="320" y="229" fill="#14253a">输入去心邻域 δ</text>`);
+  box.querySelector('output').textContent=`ε=${e.toFixed(2)}，δ=${d.toFixed(2)}。邻域边界的输出距离为 ${(2*d).toFixed(2)}。${valid?'边界不包含在邻域内，所有内部点均满足严格不等式。':'绿色误差带包不住红色线段，存在越界点。'}`;
+ }
+ box.oninput=draw;draw();
 }
 function parseNumber(s){const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*\/\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/.exec(s.trim().replaceAll('−','-'));return m?Number(m[1])/Number(m[2]??1):NaN;}
 try {
@@ -124,6 +144,7 @@ function show(){
    main.innerHTML=`<article class="lesson"><div class="tag">教材学习 · ${esc(id)}</div><h1>${esc(section.title)}</h1><p class="note">教材印刷页 ${section.print_start}–${section.print_end} · 网页校订节选</p><div class="lesson-links"><a href="#kb/${id}">知识库</a> · <a href="#quiz/${id}">相关练习</a>${local.length?` · <a href="#read/${id}">对照原书</a>`:''}</div>${lessons[id](lab,`<section class="experiment" data-intermediate><h3>实验 · 在连续图像上寻找介值</h3><p>固定 f(x)=x² 和区间 [0,1]，移动目标高度。</p>${num('目标高度 μ',.01,.99,.45,.01)}<div class="plot"></div><output aria-live="polite"></output></section>`)}</article>`;
    main.querySelectorAll('[data-lab]').forEach(initLab);
    const intermediate=main.querySelector('[data-intermediate]');if(intermediate)initIntermediate(intermediate);
+   const delta=main.querySelector('[data-delta]');if(delta)initDelta(delta);
    const sets=main.querySelector('[data-sets]');
    if(sets){
     const op=sets.querySelector('select'),out=sets.querySelector('output');
