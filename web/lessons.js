@@ -18,6 +18,7 @@ const zeroLimit=lim(h+o('→')+n(0));
 const power=(base,exponent)=>`<msup><mrow>${base}</mrow><mrow>${exponent}</mrow></msup>`;
 const derivative=(expression)=>o('(')+expression+o(')')+o('′');
 const exerciseList=(items,answers=[])=>`<ol>${items.map((item,index)=>`<li>${item}${answers[index]?`<details class="exercise-answer"><summary>查看答案或提示</summary>${answers[index]}</details>`:''}</li>`).join('')}</ol>`;
+const integralRows=(start,rows)=>`<table><thead><tr><th scope="col">原书编号</th><th scope="col">被积函数</th><th scope="col">原函数（另加常数）</th></tr></thead><tbody>${rows.map(([lhs,rhs],index)=>`<tr><th scope="row">${start+index}</th><td>${lhs}</td><td>${rhs}</td></tr>`).join('')}</tbody></table>`;
 const derivativeAnswersA=[
  '（1）−sin x；（2）1/x（x&gt;0）；（3）0；（4）0。',
  '（1）−f′(x₀)；（2）2f′(x₀)；（3）f′(x₀)；（4）x₀f′(x₀)−f(x₀)。',
@@ -89,7 +90,29 @@ ${m(call('v',sub(i('t'),n(0)))+eq+zeroLimit+difference('s',sub(i('t'),n(0)),h),t
 <tr><td>(a+bx)ⁿ</td><td>(a+bx)ⁿ⁺¹/[b(n+1)]</td><td>b≠0、n≠−1，幂在所选区间有定义</td></tr>
 <tr><td>1/(a+bx)</td><td>ln|a+bx|/b</td><td>b≠0、a+bx≠0</td></tr>
 <tr><td>1/(a²+x²)</td><td>arctan(x/a)/a</td><td>a&gt;0</td></tr>
-<tr><td>1/√(a²−x²)</td><td>arcsin(x/a)</td><td>a&gt;0、|x|&lt;a</td></tr></tbody></table><p>上表是已整理的常用条目；原书积分表的其余编号仍可从原页对照。</p>`,
+<tr><td>1/√(a²−x²)</td><td>arcsin(x/a)</td><td>a&gt;0、|x|&lt;a</td></tr></tbody></table>
+<h2>原书第 1–8 式 · 含有线性因子</h2><p>下表用 u=a+bx 简写。凡分母出现 a、b、x 或 u，对应量须非零。实数幂公式应在所用幂有定义且可求导的区间使用。</p>
+${integralRows(1,[
+ ['uⁿ','n≠−1 时为 uⁿ⁺¹/[b(n+1)]；n=−1 时为 ln|u|/b。'],
+ ['x/u','x/b − (a/b²) ln|u|'],
+ ['x²/u','[u²/2 − 2au + a² ln|u|]/b³'],
+ ['x/u²','[a/u + ln|u|]/b²'],
+ ['x²/u²','x/b² − a²/(b³u) − (2a/b³) ln|u|'],
+ ['1/(xu)','ln|x/u|/a'],
+ ['1/(x²u)','−1/(ax) + (b/a²) ln|u/x|'],
+ ['1/(xu²)','1/(au) − ln|u/x|/a²'],
+])}
+<h2>原书第 9–16 式 · 含有线性根式</h2><p>取 u&gt;0。含 x 的分母要求 x≠0，出现 b 或 a 的分母也要求相应参数非零。记 J 为第 13 式的积分，递推式中的积分常数统一并入最后的常数。</p>
+${integralRows(9,[
+ ['x√u','2(3bx−2a)u³ᐟ²/(15b²)'],
+ ['x²√u','2(15b²x²−12abx+8a²)u³ᐟ²/(105b³)'],
+ ['x/√u','2(bx−2a)√u/(3b²)'],
+ ['x²/√u','2(3b²x²−4abx+8a²)√u/(15b³)'],
+ ['1/(x√u)','a&gt;0：ln|(√u−√a)/(√u+√a)|/√a。a&lt;0：2 arctan(√(u/(−a)))/√(−a)。'],
+ ['1/(x²√u)','−√u/(ax) − bJ/(2a)'],
+ ['√u/x','2√u + aJ'],
+ ['√u/x²','−√u/x + bJ/2'],
+])}<p class="note">第 9–16 式据印刷页 341 整理。第 13 式沿用原表列出的 a&gt;0 与 a&lt;0 两种情形。</p>`,
 '4.3.1':()=>`<h2>用向量记一阶方程组</h2><p>把 n 个未知函数排成列向量 x(t)，把系数排成矩阵 A(t)，把外力或输入排成向量 b(t)。一阶线性微分方程组可写为</p>${m(i('x′')+eq+call('A',i('t'))+call('x',i('t'))+o('+')+call('b',i('t')),true)}<p>右端的输入向量恒为零时是齐次方程组。矩阵函数逐项求导，并满足保持矩阵乘法顺序的乘积法则。</p><h2>将高阶方程改写为系统</h2><p>可依次把 y、y′、…、y⁽ⁿ⁻¹⁾ 作为状态分量。前 n−1 条方程只说明每个分量的导数等于下一分量，最后一条由原高阶方程给出。初值也按同一顺序排列。在系数和输入连续的区间，给定一点的整个状态向量便唯一确定解。</p>`,
 '4.3.2':()=>`<h2>从初值空间得到解空间</h2>${theorem('定理 3.1 与 3.2 · 线性无关与通解','<p>对连续系数的 n 维齐次系统，解组在某一时刻的取值向量线性无关，当且仅当解组在区间上线性无关。对每个标准单位向量解一个初值问题，得到基本解组。任意解都是这 n 个基本解的常系数线性组合。</p>')}
 ${proof('<p>若某线性组合在一个时刻等于零，它本身也是齐次解。由零初值解的唯一性，这个组合在整个区间恒为零。于是可把解组的线性关系放到任一时刻检查。给定任意初值，再表示为单位向量的组合，就得到通解结构。</p>')}
