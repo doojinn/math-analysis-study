@@ -17,7 +17,30 @@ const slope=difference('f',at0,h);
 const zeroLimit=lim(h+o('→')+n(0));
 const power=(base,exponent)=>`<msup><mrow>${base}</mrow><mrow>${exponent}</mrow></msup>`;
 const derivative=(expression)=>o('(')+expression+o(')')+o('′');
-const exerciseList=(items)=>`<ol>${items.map(item=>'<li>'+item+'</li>').join('')}</ol>`;
+const exerciseList=(items,answers=[])=>`<ol>${items.map((item,index)=>`<li>${item}${answers[index]?`<details class="exercise-answer"><summary>查看答案或提示</summary>${answers[index]}</details>`:''}</li>`).join('')}</ol>`;
+const derivativeAnswersA=[
+ '（1）−sin x；（2）1/x（x&gt;0）；（3）0；（4）0。',
+ '（1）−f′(x₀)；（2）2f′(x₀)；（3）f′(x₀)；（4）x₀f′(x₀)−f(x₀)。',
+ '（1）−2x⁻⁵ᐟ³/3，指定点为 −1/48；（2）8ˣ ln 8，指定点为 ln 8；（3）1/(x ln 3)，指定点为 1/ln 3；（4）两者均为 0；（5）10 exp(10x)，指定点为 10。',
+ '（1）令 X=x−π/6、Y=y−√3/2，切线为 Y=−X/2，法线为 Y=2X。（2）切线为 y−1=(x−e)/e，法线为 y−1=e(e−x)。',
+ '点为 (4,8)。',
+ '<p>图 (a) 的导函数分三段，为常值且符号依次为正、负、正。折角处不可导。图 (b) 的导函数在原图的两个驻点取零，符号依次为负、正、负。</p>'+originalFigure('answer-2-1-6','折线的导函数为三个水平段；光滑曲线的导函数在两个点穿过横轴','原书答案图 · 印刷页 353。'),
+ '提示：用导数定义比较两侧差商。偶性会令两侧差商互为相反数。',
+ '当 φ(a)=0 时 g 在 a 可导且导数为零。φ(a)≠0 时两侧差商的极限分别为 φ(a) 和 −φ(a)，所以不可导。',
+ '相应一侧可导蕴含该侧连续，反向不成立。',
+ 'x&lt;0 时导数为 cos x；x≥0 时为 1。',
+ 'a=2，b=−1。',
+ '右导数为 0，左导数为 −1，故 f′(0) 不存在。',
+ 'θ′(t₀)。','f′(t₀)。','N′(x₀)。',null,'不成立。','极限为 1。',
+];
+const derivativeAnswersB=[
+ '提示：先利用连续性和题设极限有限推出 f(0)=0。',
+ '提示：令 y=0 得 f(0)=1。随后在任意点用函数方程把差商化成 f(x) 和原点差商的乘积。',
+ `极限为 ${m(power(i('e'),f(i('f′')+o('(')+a+o(')'),fn(a))))}。`,
+ '极限为 √2。',
+ 'n≥1 时在原点连续；n≥2 时在原点可导；n≥3 时导函数在原点连续。',
+ '若两个单侧导数均为正，则在 a 的右侧可找到函数值为正的点，在 b 的左侧可找到函数值为负的点。若两个单侧导数均为负，符号相反。两种情形均可用介值定理。',
+];
 const derivativeExercises=()=>`<section class="statement" id="exercise-2-1"><h2>原书习题 2.1</h2><p>教材印刷页 102–104。A、B 两组分别沿用原题号。</p><h3>A 组</h3>
 ${exerciseList([
 '用导数定义求导：（1）f(x)=cos x；（2）f(x)=ln x；（3）f(x)=x²sin(1/x)（x≠0），f(0)=0，求 f′(0)；（4）f(x)=x|x|，求 f′(0)。',
@@ -38,14 +61,14 @@ ${exerciseList([
 '证明双曲线 xy=1 的任一点处切线与两坐标轴所围三角形的面积恒为 2。',
 '若可导函数 f、g 在 (a,b) 上满足 f(x)≤g(x)，能否推出同一区间 f′(x)≤g′(x)？',
 `已知 f(0)=0、f′(0)=2，求 ${m(lim(x+o('→')+n(0))+f(fn(x),i('sin')+n(2)+x))}。`,
-])}<h3>B 组</h3>${exerciseList([
+],derivativeAnswersA)}<h3>B 组</h3>${exerciseList([
 `若 f 在 0 连续且 ${m(lim(x+o('→')+n(0))+f(fn(x),x))} 存在，证明 f 在 0 可导。`,
 '设 f 在 ℝ 上定义且处处非零，f′(0)=1，并对任意实数 x、y 满足 f(x+y)=f(x)f(y)。证明 f 在 ℝ 上可导且 f′=f。',
 `设 f 在 a 可导且 f(a)≠0，求 ${m(lim(nn+o('→')+o('∞'))+power(o('[')+f(fn(a+o('+')+f(n(1),nn)),fn(a))+o(']'),nn))}。`,
 `曲线 y=f(x) 与 y=sin x 在原点相切，求 ${m(lim(nn+o('→')+o('∞'))+power(nn,f(n(1),n(2)))+`<msqrt>${fn(f(n(2),nn))}</msqrt>`)}。`,
 '设 n 为正整数。令 x≠0 时 f(x)=xⁿ sin(1/x)，而 f(0)=0。讨论 f 在 0 的连续性和可导性，以及 f′ 在 0 的连续性。',
 '设 f 在 [a,b] 连续、f(a)=f(b)=0，且右导数 f′₊(a) 与左导数 f′₋(b) 的乘积为正。证明至少有一点 ξ∈(a,b) 满足 f(ξ)=0。',
-])}</section>`;
+],derivativeAnswersB)}<p class="note">答案与提示依据原书印刷页 353–354 整理。A 组第 16 题原书未列答案。</p></section>`;
 export const lessons={
 '0':()=>`<h2>微积分研究什么</h2><p>绪论从变量和运动出发。用坐标与函数，可以把位移、时间、曲线等对象连到同一数学描述中。微分学用极限刻画局部变化率，积分学用极限刻画累积量。</p>
 <h2>例 1 · 已知位移求瞬时速度</h2><p>设 s(t) 是有向位置。在时刻 t₀ 附近，先用两时刻的位移差除以时间差得到平均速度，再令时间增量趋于零。若有限极限存在，就定义为瞬时速度。</p>

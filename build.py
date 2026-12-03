@@ -70,6 +70,7 @@ if not args.public:
         '2-1': (109, (.63, .258, .94, .315)),
         '2-2': (110, (.58, .087, .88, .254)),
         'exercise-2-1-6': (119, (.248, .738, .834, .884)),
+        'answer-2-1-6': (370, (.072, .647, .557, .78)),
     }
     from PIL import Image
     for name, (page_number, rectangle) in figures.items():
