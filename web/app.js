@@ -1,0 +1,95 @@
+const main=document.querySelector('#main'),side=document.querySelector('#side');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chapters=['绪论','函数、极限、连续','一元函数微分学及其应用','一元函数积分学及其应用','常微分方程','附录'];
+const notes={
+ '映射':'定义域的每个元素在陪域中恰有一个对应元素。判断满射时要检查陪域的每个元素是否都有原像。',
+ '单射':'若两个输入的像相同，则这两个输入相同。',
+ '满射':'陪域中的每个元素至少有一个原像。',
+ '双射':'同时是单射和满射。陪域中每个元素恰好有一个原像。',
+ 'ε-N定义':'对每个 ε>0，都存在 N，使每个 n>N 都满足 |aₙ−L|<ε。证明时先给定 ε，再构造满足要求的 N。',
+ 'Lagrange中值定理':'若 f 在 [a,b] 上连续，在 (a,b) 上可导，则存在 c∈(a,b)，使 f′(c)=(f(b)−f(a))/(b−a)。',
+ 'Riemann和':'在每个小区间选一点，把该点函数值乘以区间长度后求和。',
+ '分割细度':'取所有子区间长度的最大值。子区间数量增加时，最大长度未必变小。',
+ '一元可导与可微等价':'一元函数在某点可微当且仅当它在该点可导。微分为 f′(x)dx。',
+ '分离变量法':'将一阶方程中的变量分到等式两侧并积分。除以可能为零的表达式前，先检查对应的常数解。'
+};
+const labs=[
+['映射箭头编辑器','选择三个输入各自的像，观察单射与满射。','1.1.3'],
+['ε–N 数列极限','改变 ε 与 N，检验数列 1/n 的全部尾项。','1.2.1'],
+['拉格朗日中值定理','改变区间端点，比较割线与中值点处的切线。','2.4.2'],
+['黎曼和','改变分割数和取样点，观察矩形和逼近积分。','3.1.2']];
+const Q=[
+['1.1.3','映射 f 从 {1,2,3} 到 {a,b,c}，分别取像 a,a,c。它具有哪种性质？',['仅单射','仅满射','既非单射也非满射'],2,'输入 1 和 2 具有同一个像，且 b 没有原像。'],
+['1.2.1','数列 aₙ=1/n 的极限是多少？',null,'0','对每个 ε>0，取 N≥1/ε，则 n>N 时有 1/n<ε。'],
+['1.2.3','以下哪项单独足以保证实数列收敛？',['有界','单调','单调且有界'],2,'单调有界收敛准则同时需要这两项条件。'],
+['1.5.1','连续性要求某点处的极限等于什么？',['左侧某个函数值','该点的函数值','导数'],1,'一点连续要求双侧极限存在且等于该点函数值。'],
+['2.4.2','对 f(x)=x² 在 [0,2] 应用拉格朗日中值定理，求 c。',null,'1','割线斜率是 2，因此 2c=2。'],
+['2.1.3','函数 |x| 在原点是否可导？',['可导','不可导'],1,'左导数是 −1，右导数是 1。'],
+['3.1.2','常数函数 f(x)=2 在 [0,3] 上的定积分是多少？',null,'6','矩形面积为 2×3=6。'],
+['3.1.3','闭区间上的连续函数是否一定黎曼可积？',['是','否'],0,'这是闭区间连续函数的可积性定理。'],
+['4.1.1','方程 y″+y=0 的阶数是多少？',null,'2','方程中最高阶导数是二阶。']];
+const hero=(t,d='')=>`<div class="hero"><span class="tag">工科数学分析基础 · 上册</span><h1>${t}</h1><p>${d}</p></div>`;
+const lab=(i)=>`<article><h2>${labs[i][0]}</h2><p>${labs[i][1]}</p><div data-lab="${i}"></div></article>`;
+const num=(name,min,max,value,step=1)=>`<label>${name} <input type="range" min="${min}" max="${max}" value="${value}" step="${step}"></label>`;
+const svg=(content)=>`<svg viewBox="0 0 520 240" role="img" aria-label="交互数学图">${content}</svg>`;
+function initLab(box){
+ const i=Number(box.dataset.lab);
+ box.innerHTML=`<div class="controls">${[
+  ['输入 1','输入 2','输入 3'].map((x,j)=>`<label>${x} <select>${['a','b','c'].map((y,k)=>`<option ${j===k?'selected':''}>${y}</option>`).join('')}</select></label>`).join(''),
+  num('ε',.03,.5,.15,.01)+num('N',0,40,7),
+  num('左端点',0,1.9,.3,.1)+num('右端点',.1,2,1.8,.1),
+  num('分割数',1,40,8)+'<label>取样 <select><option value="0">左端</option><option value=".5">中点</option><option value="1">右端</option></select></label>'
+ ][i]} <button type="button">重置</button></div><div class="plot"></div><p class="result" aria-live="polite"></p>`;
+ const controls=[...box.querySelectorAll('input,select')], initial=controls.map(x=>x.value);
+ const line=(x,y,u,v,c='#087f70')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="2"/>`;
+ const dot=(x,y,c='#194f86')=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`;
+ const label=(x,y,t)=>`<text x="${x}" y="${y}" fill="#14253a">${t}</text>`;
+ function draw(){
+  let pic='',message='';
+  const [a,b]=controls.map(x=>Number(x.value));
+  if(i===0){const values=controls.map(x=>x.value);pic=values.map((x,j)=>line(125,55+j*65,395,55+'abc'.indexOf(x)*65)).join('');for(let j=0;j<3;j++)pic+=label(90,60+65*j,j+1)+label(415,60+65*j,'abc'[j]);message=new Set(values).size===3?'这是双射。':'两个输入共享同一个像，且有目标未被覆盖。';}
+  if(i===1){const y=n=>120-90*n;pic=`<rect x="36" y="${y(a)}" width="450" height="${180*a}" fill="#d6f1e8"/>`+line(36,120,486,120)+line(36+b*10,25,36+b*10,210,'#ac6632');for(let n=1;n<=44;n++)pic+=dot(36+n*10,y(1/n),n>b&&1/n>=a?'#b83737':'#194f86'); message=`ε=${a.toFixed(2)}，N=${b}。首个尾项 1/(${b}+1)${(100<Math.round(a*100)*(b+1))?' 小于 ':' 大于或等于 '}ε。${(100<Math.round(a*100)*(b+1))?'后续项更小，整个尾项通过。':'首个尾项即为反例。'}`;}
+  if(i>=2){const x=t=>38+t*220,y=t=>207-t*44;pic=line(38,207,490,207,'#657a91')+line(38,207,38,20,'#657a91');pic+=`<polyline points="${Array.from({length:81},(_,j)=>x(j/40)+','+y((j/40)**2)).join(' ')}" fill="none" stroke="#194f86" stroke-width="3"/>`;
+   if(i===2){if(a>=b){message='请选择左端点小于右端点。';}else{const c=(a+b)/2,m=a+b;pic+=line(x(a),y(a*a),x(b),y(b*b),'#a65021')+line(x(c-.2),y(c*c-.2*m),x(c+.2),y(c*c+.2*m))+dot(x(c),y(c*c));message=`c=${c.toFixed(2)}，割线和切线的斜率均为 ${m.toFixed(2)}。`;}}
+   else{let sum=0;for(let j=0;j<a;j++){const height=((j+b)/a)**2;sum+=height/a;pic+=`<rect x="${x(j/a)}" y="${y(height)}" width="${220/a}" height="${44*height}" fill="#75cdb4" fill-opacity=".55" stroke="#087f70"/>`;}message=`在 [0,1] 上，矩形和为 ${sum.toFixed(5)}，积分为 1/3。`;}
+  }
+  box.querySelector('.plot').innerHTML=svg(pic);box.querySelector('.result').textContent=message;
+ }
+ box.addEventListener('input',draw);box.querySelector('button').onclick=()=>{controls.forEach((x,j)=>x.value=initial[j]);draw();};draw();
+}
+function parseNumber(s){const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*\/\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/.exec(s.trim().replaceAll('−','-'));return m?Number(m[1])/Number(m[2]??1):NaN;}
+try {
+const response=await fetch('data.json');if(!response.ok)throw Error();
+const {sections,knowledge,visuals,pages}=await response.json();
+side.innerHTML='<h2>教材目录</h2>'+chapters.map((name,i)=>`<details><summary>${esc(name)}</summary>${sections.filter(s=>s.id.split('.')[0]===(i===5?'A':String(i))).map(s=>`<a href="#text/${s.id}">${esc(s.title)}</a>`).join('')}</details>`).join('');
+function show(){
+ const [view,id]=location.hash.slice(1).split('/');
+ const tab=['kb','quiz','ai'].includes(view)?view:'text';
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const section=sections.find(s=>s.id===id);
+ if(tab==='kb'){
+  main.innerHTML=hero('知识库','按名称查找概念、定理、公式与解题方法。')+'<label>搜索 <input type="search" id="query" placeholder="例如 中值定理"></label> <label>类型 <select id="type"><option value="">全部</option>'+[...new Set(knowledge.map(k=>k.type))].map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label><p id="count"></p><div class="grid" id="cards"></div>';
+  const query=main.querySelector('#query'),type=main.querySelector('#type');
+  const filter=()=>{const found=knowledge.filter(k=>(!section||section.id===k.section_id)&&(!type.value||k.type===type.value)&&[k.title,k.section_title,k.id,notes[k.title]].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()));main.querySelector('#count').textContent=found.length+' 项';main.querySelector('#cards').innerHTML=found.map(k=>`<div class="card"><div class="tag">${esc(k.type)}</div><h3>${esc(k.title)}</h3>${Object.hasOwn(notes,k.title)?'<p>'+esc(notes[k.title])+'</p>':''}<p>印刷页 ${k.print_start}–${k.print_end}</p><a href="#text/${k.section_id}">查看教材</a></div>`).join('');};
+  query.oninput=type.onchange=filter;filter();
+ }else if(tab==='quiz'){
+  main.innerHTML=hero('练习题库','从基础填空与单选开始。以下为首版自编题。')+`<label>知识点 <select id="topic"><option value="">全部</option>${[...new Set(Q.map(q=>q[0]))].map(s=>`<option value="${s}">${esc(sections.find(x=>x.id===s)?.title||s)}</option>`).join('')}</select></label><div id="questions"></div>`;
+  const topic=main.querySelector('#topic');topic.value=Q.some(q=>q[0]===id)?id:'';
+  function drawQuestions(){main.querySelector('#questions').innerHTML=Q.map(([s,stem,choices],j)=>topic.value&&topic.value!==s?'':`<article><form data-q="${j}"><h3>${esc(stem)}</h3>${choices?choices.map((c,k)=>`<label><input type="radio" name="answer" value="${k}" required> ${esc(c)}</label><br>`).join(''):'<label>答案 <input name="answer" required inputmode="decimal" placeholder="数字或分数"></label>'}<p><button>提交答案</button> <button type="reset">重答</button></p><p class="result" aria-live="polite"></p></form></article>`).join('');
+   main.querySelectorAll('form').forEach(form=>{form.onsubmit=e=>{e.preventDefault();const q=Q[Number(form.dataset.q)],v=new FormData(form).get('answer');const value=q[2]?Number(v):parseNumber(v);form.querySelector('.result').textContent=!Number.isFinite(value)?'请输入有效的数字或分数。':(value===Number(q[3])?'正确。':'答案有误。')+q[4];};form.onreset=()=>form.querySelector('.result').textContent='';});}
+  topic.onchange=drawQuestions;drawQuestions();
+ }else if(tab==='ai'){main.innerHTML=hero('AI 助教','后续接入讲解、提示、出题与批改。')+'<article>当前可通过教材、交互演示和练习解析学习。</article>';}
+ else if(!section){main.innerHTML=hero('把数学分析动起来','沿教材目录阅读，用参数、图形和反例探索抽象概念。')+'<div class="grid">'+labs.map((l,i)=>`<div class="card"><h3>${l[0]}</h3><p>${l[1]}</p><a href="#text/${l[2]}">开始探索</a></div>`).join('')+'</div>';}
+ else{
+  const local=pages.filter(p=>p.pdf_page>=section.pdf_start&&p.pdf_page<=section.pdf_end);
+  const proposals=visuals.filter(v=>v.section_id===id);
+  main.innerHTML=hero(esc(section.title),`印刷页 ${section.print_start}–${section.print_end} · 教材小节 ${section.id}`)+`<p><a href="#kb/${id}">查看相关知识</a> ${Q.some(q=>q[0]===id)?` · <a href="#quiz/${id}">做相关练习</a>`:''} · <a href="#read/${id}">按 PDF 页码读全书</a></p>`+labs.map((l,i)=>l[2]===id?lab(i):'').join('')+(proposals.length?`<article><details><summary>本节交互设计清单</summary><ul>${proposals.map(v=>'<li>'+esc(v.title)+'</li>').join('')}</ul></details></article>`:'')+
+  (view==='read'&&pages.length?`<article><label>PDF 页码 <input id="page" type="number" min="1" max="${pages.length}" value="${section.pdf_start}"></label> <button id="prev">上一页</button> <button id="next">下一页</button><div id="pageText" class="ocr"></div></article>`:`<article><h2>教材正文</h2><p class="note">${local.length?'本地 OCR 校对稿。公式、上下标和跨页顺序仍需核对。':'正文可在本地完整扫描预览中查看。'}</p>${local.map(p=>`<details ${p===local[0]?'open':''}><summary>PDF 第 ${p.pdf_page} 页</summary><p class="ocr">${esc(p.text)}</p></details>`).join('')}</article>`);
+  const p=main.querySelector('#page');if(p){const display=()=>{const record=pages.find(x=>x.pdf_page===Number(p.value));main.querySelector('#pageText').textContent=record?.text??'请输入有效页码。';};p.oninput=display;main.querySelector('#prev').onclick=()=>{p.value=Math.max(1,Number(p.value)-1);display();};main.querySelector('#next').onclick=()=>{p.value=Math.min(pages.length,Number(p.value)+1);display();};display();}
+ }
+ main.querySelectorAll('[data-lab]').forEach(initLab);
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+}catch(e){console.error(e);main.textContent='课程数据加载失败。请通过本地 HTTP 服务打开网页。';}
+

@@ -1,0 +1,5099 @@
+{
+  "sections": [
+    {
+      "id": "0",
+      "title": "绪论",
+      "print_start": 1,
+      "print_end": 7,
+      "pdf_start": 18,
+      "pdf_end": 24
+    },
+    {
+      "id": "1.1.1",
+      "title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10,
+      "pdf_start": 24,
+      "pdf_end": 27
+    },
+    {
+      "id": "1.1.2",
+      "title": "实数集的完备性与确界存在定理",
+      "print_start": 10,
+      "print_end": 12,
+      "pdf_start": 27,
+      "pdf_end": 29
+    },
+    {
+      "id": "1.1.3",
+      "title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16,
+      "pdf_start": 29,
+      "pdf_end": 33
+    },
+    {
+      "id": "1.1.4",
+      "title": "线性函数的基本属性",
+      "print_start": 16,
+      "print_end": 18,
+      "pdf_start": 33,
+      "pdf_end": 35
+    },
+    {
+      "id": "1.1.5",
+      "title": "复合映射与复合函数",
+      "print_start": 18,
+      "print_end": 19,
+      "pdf_start": 35,
+      "pdf_end": 36
+    },
+    {
+      "id": "1.1.6",
+      "title": "逆映射与反函数",
+      "print_start": 19,
+      "print_end": 20,
+      "pdf_start": 36,
+      "pdf_end": 37
+    },
+    {
+      "id": "1.1.7",
+      "title": "初等函数与双曲函数",
+      "print_start": 20,
+      "print_end": 21,
+      "pdf_start": 37,
+      "pdf_end": 38
+    },
+    {
+      "id": "1.2.1",
+      "title": "数列极限的概念",
+      "print_start": 24,
+      "print_end": 29,
+      "pdf_start": 41,
+      "pdf_end": 46
+    },
+    {
+      "id": "1.2.2",
+      "title": "收敛数列的性质",
+      "print_start": 29,
+      "print_end": 33,
+      "pdf_start": 46,
+      "pdf_end": 50
+    },
+    {
+      "id": "1.2.3",
+      "title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41,
+      "pdf_start": 50,
+      "pdf_end": 58
+    },
+    {
+      "id": "1.3.1",
+      "title": "函数极限的概念",
+      "print_start": 43,
+      "print_end": 49,
+      "pdf_start": 60,
+      "pdf_end": 66
+    },
+    {
+      "id": "1.3.2",
+      "title": "函数极限的性质",
+      "print_start": 49,
+      "print_end": 53,
+      "pdf_start": 66,
+      "pdf_end": 70
+    },
+    {
+      "id": "1.3.3",
+      "title": "两个重要极限",
+      "print_start": 53,
+      "print_end": 56,
+      "pdf_start": 70,
+      "pdf_end": 73
+    },
+    {
+      "id": "1.3.4",
+      "title": "函数极限的存在准则",
+      "print_start": 56,
+      "print_end": 58,
+      "pdf_start": 73,
+      "pdf_end": 75
+    },
+    {
+      "id": "1.4.1",
+      "title": "无穷小量的概念与性质",
+      "print_start": 60,
+      "print_end": 62,
+      "pdf_start": 77,
+      "pdf_end": 79
+    },
+    {
+      "id": "1.4.2",
+      "title": "无穷小的比较",
+      "print_start": 62,
+      "print_end": 65,
+      "pdf_start": 79,
+      "pdf_end": 82
+    },
+    {
+      "id": "1.4.3",
+      "title": "无穷小的等价代换",
+      "print_start": 65,
+      "print_end": 66,
+      "pdf_start": 82,
+      "pdf_end": 83
+    },
+    {
+      "id": "1.4.4",
+      "title": "无穷大量",
+      "print_start": 66,
+      "print_end": 68,
+      "pdf_start": 83,
+      "pdf_end": 85
+    },
+    {
+      "id": "1.5.1",
+      "title": "函数的连续性概念与间断点的分类",
+      "print_start": 69,
+      "print_end": 73,
+      "pdf_start": 86,
+      "pdf_end": 90
+    },
+    {
+      "id": "1.5.2",
+      "title": "连续函数的运算性质与初等函数的连续性",
+      "print_start": 73,
+      "print_end": 77,
+      "pdf_start": 90,
+      "pdf_end": 94
+    },
+    {
+      "id": "1.5.3",
+      "title": "闭区间上连续函数的性质",
+      "print_start": 77,
+      "print_end": 81,
+      "pdf_start": 94,
+      "pdf_end": 98
+    },
+    {
+      "id": "1.5.4",
+      "title": "函数的一致连续性",
+      "print_start": 81,
+      "print_end": 84,
+      "pdf_start": 98,
+      "pdf_end": 101
+    },
+    {
+      "id": "1.5.5",
+      "title": "一维空间R上的压缩映射原理与迭代法",
+      "print_start": 84,
+      "print_end": 85,
+      "pdf_start": 101,
+      "pdf_end": 102
+    },
+    {
+      "id": "2.1.1",
+      "title": "导数的定义",
+      "print_start": 91,
+      "print_end": 96,
+      "pdf_start": 108,
+      "pdf_end": 113
+    },
+    {
+      "id": "2.1.2",
+      "title": "导数的几何意义",
+      "print_start": 96,
+      "print_end": 98,
+      "pdf_start": 113,
+      "pdf_end": 115
+    },
+    {
+      "id": "2.1.3",
+      "title": "可导与连续的关系",
+      "print_start": 98,
+      "print_end": 99,
+      "pdf_start": 115,
+      "pdf_end": 116
+    },
+    {
+      "id": "2.1.4",
+      "title": "导数在科学技术中的含义——变化率",
+      "print_start": 99,
+      "print_end": 102,
+      "pdf_start": 116,
+      "pdf_end": 119
+    },
+    {
+      "id": "2.2.1",
+      "title": "函数和差积商的求导法则",
+      "print_start": 104,
+      "print_end": 106,
+      "pdf_start": 121,
+      "pdf_end": 123
+    },
+    {
+      "id": "2.2.2",
+      "title": "复合函数的求导法则",
+      "print_start": 106,
+      "print_end": 108,
+      "pdf_start": 123,
+      "pdf_end": 125
+    },
+    {
+      "id": "2.2.3",
+      "title": "反函数的求导法则",
+      "print_start": 108,
+      "print_end": 110,
+      "pdf_start": 125,
+      "pdf_end": 127
+    },
+    {
+      "id": "2.2.4",
+      "title": "初等函数的求导问题",
+      "print_start": 110,
+      "print_end": 111,
+      "pdf_start": 127,
+      "pdf_end": 128
+    },
+    {
+      "id": "2.2.5",
+      "title": "高阶导数",
+      "print_start": 111,
+      "print_end": 113,
+      "pdf_start": 128,
+      "pdf_end": 130
+    },
+    {
+      "id": "2.2.6",
+      "title": "隐函数求导法",
+      "print_start": 113,
+      "print_end": 115,
+      "pdf_start": 130,
+      "pdf_end": 132
+    },
+    {
+      "id": "2.2.7",
+      "title": "由参数方程确定的函数的求导法则",
+      "print_start": 115,
+      "print_end": 117,
+      "pdf_start": 132,
+      "pdf_end": 134
+    },
+    {
+      "id": "2.2.8",
+      "title": "相关变化率问题",
+      "print_start": 117,
+      "print_end": 119,
+      "pdf_start": 134,
+      "pdf_end": 136
+    },
+    {
+      "id": "2.3.1",
+      "title": "微分的概念",
+      "print_start": 124,
+      "print_end": 126,
+      "pdf_start": 141,
+      "pdf_end": 143
+    },
+    {
+      "id": "2.3.2",
+      "title": "微分的运算法则",
+      "print_start": 126,
+      "print_end": 127,
+      "pdf_start": 143,
+      "pdf_end": 144
+    },
+    {
+      "id": "2.3.3",
+      "title": "高阶微分",
+      "print_start": 127,
+      "print_end": 127,
+      "pdf_start": 144,
+      "pdf_end": 144
+    },
+    {
+      "id": "2.3.4",
+      "title": "微分在近似计算中的应用",
+      "print_start": 127,
+      "print_end": 128,
+      "pdf_start": 144,
+      "pdf_end": 145
+    },
+    {
+      "id": "2.4.1",
+      "title": "函数的极值及其必要条件",
+      "print_start": 130,
+      "print_end": 131,
+      "pdf_start": 147,
+      "pdf_end": 148
+    },
+    {
+      "id": "2.4.2",
+      "title": "微分中值定理",
+      "print_start": 131,
+      "print_end": 137,
+      "pdf_start": 148,
+      "pdf_end": 154
+    },
+    {
+      "id": "2.4.3",
+      "title": "L'Hospital法则",
+      "print_start": 137,
+      "print_end": 142,
+      "pdf_start": 154,
+      "pdf_end": 159
+    },
+    {
+      "id": "2.5.1",
+      "title": "Taylor定理",
+      "print_start": 145,
+      "print_end": 148,
+      "pdf_start": 162,
+      "pdf_end": 165
+    },
+    {
+      "id": "2.5.2",
+      "title": "几个初等函数的Maclaurin公式",
+      "print_start": 148,
+      "print_end": 150,
+      "pdf_start": 165,
+      "pdf_end": 167
+    },
+    {
+      "id": "2.5.3",
+      "title": "Taylor公式的应用",
+      "print_start": 150,
+      "print_end": 153,
+      "pdf_start": 167,
+      "pdf_end": 170
+    },
+    {
+      "id": "2.6.1",
+      "title": "函数的单调性",
+      "print_start": 154,
+      "print_end": 156,
+      "pdf_start": 171,
+      "pdf_end": 173
+    },
+    {
+      "id": "2.6.2",
+      "title": "函数的极值",
+      "print_start": 156,
+      "print_end": 158,
+      "pdf_start": 173,
+      "pdf_end": 175
+    },
+    {
+      "id": "2.6.3",
+      "title": "函数的最大最小值",
+      "print_start": 158,
+      "print_end": 161,
+      "pdf_start": 175,
+      "pdf_end": 178
+    },
+    {
+      "id": "2.6.4",
+      "title": "函数图像的凹凸性与拐点",
+      "print_start": 161,
+      "print_end": 165,
+      "pdf_start": 178,
+      "pdf_end": 182
+    },
+    {
+      "id": "3.1.1",
+      "title": "定积分问题举例",
+      "print_start": 172,
+      "print_end": 175,
+      "pdf_start": 189,
+      "pdf_end": 192
+    },
+    {
+      "id": "3.1.2",
+      "title": "定积分的定义",
+      "print_start": 175,
+      "print_end": 178,
+      "pdf_start": 192,
+      "pdf_end": 195
+    },
+    {
+      "id": "3.1.3",
+      "title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180,
+      "pdf_start": 195,
+      "pdf_end": 197
+    },
+    {
+      "id": "3.1.4",
+      "title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184,
+      "pdf_start": 197,
+      "pdf_end": 201
+    },
+    {
+      "id": "3.2.1",
+      "title": "微积分基本公式",
+      "print_start": 186,
+      "print_end": 189,
+      "pdf_start": 203,
+      "pdf_end": 206
+    },
+    {
+      "id": "3.2.2",
+      "title": "微积分基本定理",
+      "print_start": 189,
+      "print_end": 192,
+      "pdf_start": 206,
+      "pdf_end": 209
+    },
+    {
+      "id": "3.2.3",
+      "title": "不定积分",
+      "print_start": 192,
+      "print_end": 194,
+      "pdf_start": 209,
+      "pdf_end": 211
+    },
+    {
+      "id": "3.3.1",
+      "title": "换元积分法",
+      "print_start": 197,
+      "print_end": 208,
+      "pdf_start": 214,
+      "pdf_end": 225
+    },
+    {
+      "id": "3.3.2",
+      "title": "分部积分法",
+      "print_start": 208,
+      "print_end": 213,
+      "pdf_start": 225,
+      "pdf_end": 230
+    },
+    {
+      "id": "3.3.3",
+      "title": "初等函数的积分问题",
+      "print_start": 213,
+      "print_end": 216,
+      "pdf_start": 230,
+      "pdf_end": 233
+    },
+    {
+      "id": "3.4.1",
+      "title": "建立积分表达式的微元法",
+      "print_start": 217,
+      "print_end": 218,
+      "pdf_start": 234,
+      "pdf_end": 235
+    },
+    {
+      "id": "3.4.2",
+      "title": "定积分在几何中的应用举例",
+      "print_start": 218,
+      "print_end": 222,
+      "pdf_start": 235,
+      "pdf_end": 239
+    },
+    {
+      "id": "3.4.3",
+      "title": "定积分在物理中的应用举例",
+      "print_start": 222,
+      "print_end": 225,
+      "pdf_start": 239,
+      "pdf_end": 242
+    },
+    {
+      "id": "3.5.1",
+      "title": "无穷区间上的积分",
+      "print_start": 227,
+      "print_end": 230,
+      "pdf_start": 244,
+      "pdf_end": 247
+    },
+    {
+      "id": "3.5.2",
+      "title": "无界函数的积分",
+      "print_start": 230,
+      "print_end": 233,
+      "pdf_start": 247,
+      "pdf_end": 250
+    },
+    {
+      "id": "3.5.3",
+      "title": "无穷区间上积分的审敛准则",
+      "print_start": 233,
+      "print_end": 236,
+      "pdf_start": 250,
+      "pdf_end": 253
+    },
+    {
+      "id": "3.5.4",
+      "title": "无界函数积分的审敛准则",
+      "print_start": 236,
+      "print_end": 238,
+      "pdf_start": 253,
+      "pdf_end": 255
+    },
+    {
+      "id": "3.5.5",
+      "title": "Γ函数",
+      "print_start": 238,
+      "print_end": 239,
+      "pdf_start": 255,
+      "pdf_end": 256
+    },
+    {
+      "id": "4.1.1",
+      "title": "几个基本概念",
+      "print_start": 246,
+      "print_end": 249,
+      "pdf_start": 263,
+      "pdf_end": 266
+    },
+    {
+      "id": "4.1.2",
+      "title": "可分离变量的一阶微分方程",
+      "print_start": 249,
+      "print_end": 250,
+      "pdf_start": 266,
+      "pdf_end": 267
+    },
+    {
+      "id": "4.1.3",
+      "title": "一阶线性微分方程",
+      "print_start": 250,
+      "print_end": 253,
+      "pdf_start": 267,
+      "pdf_end": 270
+    },
+    {
+      "id": "4.1.4",
+      "title": "可用变量代换法求解的一阶微分方程",
+      "print_start": 253,
+      "print_end": 257,
+      "pdf_start": 270,
+      "pdf_end": 274
+    },
+    {
+      "id": "4.1.5",
+      "title": "可降阶的高阶微分方程",
+      "print_start": 257,
+      "print_end": 260,
+      "pdf_start": 274,
+      "pdf_end": 277
+    },
+    {
+      "id": "4.1.6",
+      "title": "微分方程应用举例",
+      "print_start": 260,
+      "print_end": 265,
+      "pdf_start": 277,
+      "pdf_end": 282
+    },
+    {
+      "id": "4.2.1",
+      "title": "高阶线性微分方程举例",
+      "print_start": 267,
+      "print_end": 270,
+      "pdf_start": 284,
+      "pdf_end": 287
+    },
+    {
+      "id": "4.2.2",
+      "title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277,
+      "pdf_start": 287,
+      "pdf_end": 294
+    },
+    {
+      "id": "4.2.3",
+      "title": "高阶常系数线性齐次微分方程的解法",
+      "print_start": 277,
+      "print_end": 282,
+      "pdf_start": 294,
+      "pdf_end": 299
+    },
+    {
+      "id": "4.2.4",
+      "title": "高阶常系数线性非齐次微分方程的解法",
+      "print_start": 282,
+      "print_end": 290,
+      "pdf_start": 299,
+      "pdf_end": 307
+    },
+    {
+      "id": "4.2.5",
+      "title": "高阶变系数线性微分方程的求解问题",
+      "print_start": 290,
+      "print_end": 291,
+      "pdf_start": 307,
+      "pdf_end": 308
+    },
+    {
+      "id": "4.3.1",
+      "title": "线性微分方程组的基本概念",
+      "print_start": 293,
+      "print_end": 295,
+      "pdf_start": 310,
+      "pdf_end": 312
+    },
+    {
+      "id": "4.3.2",
+      "title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302,
+      "pdf_start": 312,
+      "pdf_end": 319
+    },
+    {
+      "id": "4.3.3",
+      "title": "常系数线性齐次微分方程组的求解方法",
+      "print_start": 302,
+      "print_end": 312,
+      "pdf_start": 319,
+      "pdf_end": 329
+    },
+    {
+      "id": "4.3.4",
+      "title": "常系数线性非齐次微分方程组的求解",
+      "print_start": 312,
+      "print_end": 313,
+      "pdf_start": 329,
+      "pdf_end": 330
+    },
+    {
+      "id": "4.3.5",
+      "title": "微分方程组应用举例",
+      "print_start": 313,
+      "print_end": 318,
+      "pdf_start": 330,
+      "pdf_end": 335
+    },
+    {
+      "id": "A.1",
+      "title": "函数的参数表示与极坐标表示",
+      "print_start": 323,
+      "print_end": 327,
+      "pdf_start": 340,
+      "pdf_end": 344
+    },
+    {
+      "id": "A.2",
+      "title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334,
+      "pdf_start": 344,
+      "pdf_end": 351
+    },
+    {
+      "id": "A.3",
+      "title": "常用的三角函数公式",
+      "print_start": 334,
+      "print_end": 335,
+      "pdf_start": 351,
+      "pdf_end": 352
+    },
+    {
+      "id": "A.4",
+      "title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338,
+      "pdf_start": 352,
+      "pdf_end": 355
+    },
+    {
+      "id": "A.5",
+      "title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340,
+      "pdf_start": 355,
+      "pdf_end": 357
+    },
+    {
+      "id": "A.6",
+      "title": "简明积分表",
+      "print_start": 340,
+      "print_end": 346,
+      "pdf_start": 357,
+      "pdf_end": 363
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "KB-0-01",
+      "title": "变量与函数",
+      "type": "概念",
+      "section_id": "0",
+      "section_title": "绪论",
+      "print_start": 1,
+      "print_end": 7
+    },
+    {
+      "id": "KB-0-02",
+      "title": "极限思想",
+      "type": "概念",
+      "section_id": "0",
+      "section_title": "绪论",
+      "print_start": 1,
+      "print_end": 7
+    },
+    {
+      "id": "KB-0-03",
+      "title": "微积分建模思想",
+      "type": "方法",
+      "section_id": "0",
+      "section_title": "绪论",
+      "print_start": 1,
+      "print_end": 7
+    },
+    {
+      "id": "KB-1.1.1-01",
+      "title": "集合与元素",
+      "type": "概念",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-02",
+      "title": "子集与集合相等",
+      "type": "概念",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-03",
+      "title": "空集与全集",
+      "type": "概念",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-04",
+      "title": "并集",
+      "type": "概念",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-05",
+      "title": "交集",
+      "type": "概念",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-06",
+      "title": "差集与余集",
+      "type": "概念",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-07",
+      "title": "集合运算律",
+      "type": "性质",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-08",
+      "title": "集合对偶原理",
+      "type": "性质",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-09",
+      "title": "区间",
+      "type": "概念",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-10",
+      "title": "绝对值",
+      "type": "概念",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.1-11",
+      "title": "绝对值不等式",
+      "type": "性质",
+      "section_id": "1.1.1",
+      "section_title": "集合及其运算",
+      "print_start": 7,
+      "print_end": 10
+    },
+    {
+      "id": "KB-1.1.2-01",
+      "title": "有界集",
+      "type": "概念",
+      "section_id": "1.1.2",
+      "section_title": "实数集的完备性与确界存在定理",
+      "print_start": 10,
+      "print_end": 12
+    },
+    {
+      "id": "KB-1.1.2-02",
+      "title": "上界与下界",
+      "type": "概念",
+      "section_id": "1.1.2",
+      "section_title": "实数集的完备性与确界存在定理",
+      "print_start": 10,
+      "print_end": 12
+    },
+    {
+      "id": "KB-1.1.2-03",
+      "title": "上确界与下确界",
+      "type": "概念",
+      "section_id": "1.1.2",
+      "section_title": "实数集的完备性与确界存在定理",
+      "print_start": 10,
+      "print_end": 12
+    },
+    {
+      "id": "KB-1.1.2-04",
+      "title": "最大值与最小值",
+      "type": "概念",
+      "section_id": "1.1.2",
+      "section_title": "实数集的完备性与确界存在定理",
+      "print_start": 10,
+      "print_end": 12
+    },
+    {
+      "id": "KB-1.1.2-05",
+      "title": "实数完备性",
+      "type": "定理",
+      "section_id": "1.1.2",
+      "section_title": "实数集的完备性与确界存在定理",
+      "print_start": 10,
+      "print_end": 12
+    },
+    {
+      "id": "KB-1.1.2-06",
+      "title": "确界存在定理",
+      "type": "定理",
+      "section_id": "1.1.2",
+      "section_title": "实数集的完备性与确界存在定理",
+      "print_start": 10,
+      "print_end": 12
+    },
+    {
+      "id": "KB-1.1.2-07",
+      "title": "用确界定义证明确界",
+      "type": "方法",
+      "section_id": "1.1.2",
+      "section_title": "实数集的完备性与确界存在定理",
+      "print_start": 10,
+      "print_end": 12
+    },
+    {
+      "id": "KB-1.1.3-01",
+      "title": "映射",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-02",
+      "title": "定义域与值域",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-03",
+      "title": "像与原像",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-04",
+      "title": "单射",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-05",
+      "title": "满射",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-06",
+      "title": "双射",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-07",
+      "title": "函数",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-08",
+      "title": "函数相等",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-09",
+      "title": "分段函数",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-10",
+      "title": "取整函数",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-11",
+      "title": "符号函数",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-12",
+      "title": "Dirichlet函数",
+      "type": "例子与反例",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.3-13",
+      "title": "整标函数",
+      "type": "概念",
+      "section_id": "1.1.3",
+      "section_title": "映射与函数的概念",
+      "print_start": 12,
+      "print_end": 16
+    },
+    {
+      "id": "KB-1.1.4-01",
+      "title": "自变量改变量",
+      "type": "概念",
+      "section_id": "1.1.4",
+      "section_title": "线性函数的基本属性",
+      "print_start": 16,
+      "print_end": 18
+    },
+    {
+      "id": "KB-1.1.4-02",
+      "title": "函数改变量",
+      "type": "概念",
+      "section_id": "1.1.4",
+      "section_title": "线性函数的基本属性",
+      "print_start": 16,
+      "print_end": 18
+    },
+    {
+      "id": "KB-1.1.4-03",
+      "title": "平均变化率",
+      "type": "概念",
+      "section_id": "1.1.4",
+      "section_title": "线性函数的基本属性",
+      "print_start": 16,
+      "print_end": 18
+    },
+    {
+      "id": "KB-1.1.4-04",
+      "title": "线性函数",
+      "type": "概念",
+      "section_id": "1.1.4",
+      "section_title": "线性函数的基本属性",
+      "print_start": 16,
+      "print_end": 18
+    },
+    {
+      "id": "KB-1.1.4-05",
+      "title": "线性函数的均匀变化",
+      "type": "性质",
+      "section_id": "1.1.4",
+      "section_title": "线性函数的基本属性",
+      "print_start": 16,
+      "print_end": 18
+    },
+    {
+      "id": "KB-1.1.4-06",
+      "title": "线性与非线性变化",
+      "type": "概念",
+      "section_id": "1.1.4",
+      "section_title": "线性函数的基本属性",
+      "print_start": 16,
+      "print_end": 18
+    },
+    {
+      "id": "KB-1.1.5-01",
+      "title": "复合映射",
+      "type": "概念",
+      "section_id": "1.1.5",
+      "section_title": "复合映射与复合函数",
+      "print_start": 18,
+      "print_end": 19
+    },
+    {
+      "id": "KB-1.1.5-02",
+      "title": "复合函数",
+      "type": "概念",
+      "section_id": "1.1.5",
+      "section_title": "复合映射与复合函数",
+      "print_start": 18,
+      "print_end": 19
+    },
+    {
+      "id": "KB-1.1.5-03",
+      "title": "复合函数定义域判断",
+      "type": "方法",
+      "section_id": "1.1.5",
+      "section_title": "复合映射与复合函数",
+      "print_start": 18,
+      "print_end": 19
+    },
+    {
+      "id": "KB-1.1.6-01",
+      "title": "逆映射",
+      "type": "概念",
+      "section_id": "1.1.6",
+      "section_title": "逆映射与反函数",
+      "print_start": 19,
+      "print_end": 20
+    },
+    {
+      "id": "KB-1.1.6-02",
+      "title": "反函数",
+      "type": "概念",
+      "section_id": "1.1.6",
+      "section_title": "逆映射与反函数",
+      "print_start": 19,
+      "print_end": 20
+    },
+    {
+      "id": "KB-1.1.6-03",
+      "title": "单调与严格单调函数",
+      "type": "概念",
+      "section_id": "1.1.6",
+      "section_title": "逆映射与反函数",
+      "print_start": 19,
+      "print_end": 20
+    },
+    {
+      "id": "KB-1.1.6-04",
+      "title": "反函数图像对称性",
+      "type": "性质",
+      "section_id": "1.1.6",
+      "section_title": "逆映射与反函数",
+      "print_start": 19,
+      "print_end": 20
+    },
+    {
+      "id": "KB-1.1.6-05",
+      "title": "逆映射存在定理",
+      "type": "定理",
+      "section_id": "1.1.6",
+      "section_title": "逆映射与反函数",
+      "print_start": 19,
+      "print_end": 20
+    },
+    {
+      "id": "KB-1.1.6-06",
+      "title": "严格单调函数的反函数存在定理",
+      "type": "定理",
+      "section_id": "1.1.6",
+      "section_title": "逆映射与反函数",
+      "print_start": 19,
+      "print_end": 20
+    },
+    {
+      "id": "KB-1.1.7-01",
+      "title": "基本初等函数",
+      "type": "概念",
+      "section_id": "1.1.7",
+      "section_title": "初等函数与双曲函数",
+      "print_start": 20,
+      "print_end": 21
+    },
+    {
+      "id": "KB-1.1.7-02",
+      "title": "初等函数",
+      "type": "概念",
+      "section_id": "1.1.7",
+      "section_title": "初等函数与双曲函数",
+      "print_start": 20,
+      "print_end": 21
+    },
+    {
+      "id": "KB-1.1.7-03",
+      "title": "双曲正弦与双曲余弦",
+      "type": "概念",
+      "section_id": "1.1.7",
+      "section_title": "初等函数与双曲函数",
+      "print_start": 20,
+      "print_end": 21
+    },
+    {
+      "id": "KB-1.1.7-04",
+      "title": "双曲正切",
+      "type": "概念",
+      "section_id": "1.1.7",
+      "section_title": "初等函数与双曲函数",
+      "print_start": 20,
+      "print_end": 21
+    },
+    {
+      "id": "KB-1.1.7-05",
+      "title": "反双曲函数",
+      "type": "概念",
+      "section_id": "1.1.7",
+      "section_title": "初等函数与双曲函数",
+      "print_start": 20,
+      "print_end": 21
+    },
+    {
+      "id": "KB-1.1.7-06",
+      "title": "双曲函数恒等式",
+      "type": "公式",
+      "section_id": "1.1.7",
+      "section_title": "初等函数与双曲函数",
+      "print_start": 20,
+      "print_end": 21
+    },
+    {
+      "id": "KB-1.2.1-01",
+      "title": "数列",
+      "type": "概念",
+      "section_id": "1.2.1",
+      "section_title": "数列极限的概念",
+      "print_start": 24,
+      "print_end": 29
+    },
+    {
+      "id": "KB-1.2.1-02",
+      "title": "数列极限",
+      "type": "概念",
+      "section_id": "1.2.1",
+      "section_title": "数列极限的概念",
+      "print_start": 24,
+      "print_end": 29
+    },
+    {
+      "id": "KB-1.2.1-03",
+      "title": "数列收敛与发散",
+      "type": "概念",
+      "section_id": "1.2.1",
+      "section_title": "数列极限的概念",
+      "print_start": 24,
+      "print_end": 29
+    },
+    {
+      "id": "KB-1.2.1-04",
+      "title": "ε-N定义",
+      "type": "概念",
+      "section_id": "1.2.1",
+      "section_title": "数列极限的概念",
+      "print_start": 24,
+      "print_end": 29
+    },
+    {
+      "id": "KB-1.2.1-05",
+      "title": "邻域",
+      "type": "概念",
+      "section_id": "1.2.1",
+      "section_title": "数列极限的概念",
+      "print_start": 24,
+      "print_end": 29
+    },
+    {
+      "id": "KB-1.2.1-06",
+      "title": "用定义证明数列极限",
+      "type": "方法",
+      "section_id": "1.2.1",
+      "section_title": "数列极限的概念",
+      "print_start": 24,
+      "print_end": 29
+    },
+    {
+      "id": "KB-1.2.1-07",
+      "title": "数列不收敛的量词否定",
+      "type": "方法",
+      "section_id": "1.2.1",
+      "section_title": "数列极限的概念",
+      "print_start": 24,
+      "print_end": 29
+    },
+    {
+      "id": "KB-1.2.2-01",
+      "title": "极限唯一性",
+      "type": "定理",
+      "section_id": "1.2.2",
+      "section_title": "收敛数列的性质",
+      "print_start": 29,
+      "print_end": 33
+    },
+    {
+      "id": "KB-1.2.2-02",
+      "title": "收敛数列有界性",
+      "type": "定理",
+      "section_id": "1.2.2",
+      "section_title": "收敛数列的性质",
+      "print_start": 29,
+      "print_end": 33
+    },
+    {
+      "id": "KB-1.2.2-03",
+      "title": "收敛数列保号性",
+      "type": "定理",
+      "section_id": "1.2.2",
+      "section_title": "收敛数列的性质",
+      "print_start": 29,
+      "print_end": 33
+    },
+    {
+      "id": "KB-1.2.2-04",
+      "title": "极限保序性",
+      "type": "定理",
+      "section_id": "1.2.2",
+      "section_title": "收敛数列的性质",
+      "print_start": 29,
+      "print_end": 33
+    },
+    {
+      "id": "KB-1.2.2-05",
+      "title": "极限四则运算法则",
+      "type": "定理",
+      "section_id": "1.2.2",
+      "section_title": "收敛数列的性质",
+      "print_start": 29,
+      "print_end": 33
+    },
+    {
+      "id": "KB-1.2.2-06",
+      "title": "收敛数列与子列的关系",
+      "type": "性质",
+      "section_id": "1.2.2",
+      "section_title": "收敛数列的性质",
+      "print_start": 29,
+      "print_end": 33
+    },
+    {
+      "id": "KB-1.2.3-01",
+      "title": "夹逼准则",
+      "type": "定理",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-02",
+      "title": "单调有界收敛准则",
+      "type": "定理",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-03",
+      "title": "子列",
+      "type": "概念",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-04",
+      "title": "数列极限归并原理",
+      "type": "定理",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-05",
+      "title": "数列的极限点",
+      "type": "概念",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-06",
+      "title": "闭区间套定理",
+      "type": "定理",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-07",
+      "title": "Weierstrass定理",
+      "type": "定理",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-08",
+      "title": "Cauchy数列",
+      "type": "概念",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-09",
+      "title": "Cauchy收敛准则",
+      "type": "定理",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-10",
+      "title": "实数完备性基本定理的逻辑关系",
+      "type": "性质",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-11",
+      "title": "递推数列极限",
+      "type": "方法",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.2.3-12",
+      "title": "子列法证明发散",
+      "type": "方法",
+      "section_id": "1.2.3",
+      "section_title": "数列收敛性的判别准则",
+      "print_start": 33,
+      "print_end": 41
+    },
+    {
+      "id": "KB-1.3.1-01",
+      "title": "函数在一点的极限",
+      "type": "概念",
+      "section_id": "1.3.1",
+      "section_title": "函数极限的概念",
+      "print_start": 43,
+      "print_end": 49
+    },
+    {
+      "id": "KB-1.3.1-02",
+      "title": "ε-δ定义",
+      "type": "概念",
+      "section_id": "1.3.1",
+      "section_title": "函数极限的概念",
+      "print_start": 43,
+      "print_end": 49
+    },
+    {
+      "id": "KB-1.3.1-03",
+      "title": "去心邻域",
+      "type": "概念",
+      "section_id": "1.3.1",
+      "section_title": "函数极限的概念",
+      "print_start": 43,
+      "print_end": 49
+    },
+    {
+      "id": "KB-1.3.1-04",
+      "title": "左极限与右极限",
+      "type": "概念",
+      "section_id": "1.3.1",
+      "section_title": "函数极限的概念",
+      "print_start": 43,
+      "print_end": 49
+    },
+    {
+      "id": "KB-1.3.1-05",
+      "title": "自变量趋于无穷时的极限",
+      "type": "概念",
+      "section_id": "1.3.1",
+      "section_title": "函数极限的概念",
+      "print_start": 43,
+      "print_end": 49
+    },
+    {
+      "id": "KB-1.3.1-06",
+      "title": "函数极限的量词否定",
+      "type": "方法",
+      "section_id": "1.3.1",
+      "section_title": "函数极限的概念",
+      "print_start": 43,
+      "print_end": 49
+    },
+    {
+      "id": "KB-1.3.2-01",
+      "title": "函数极限唯一性",
+      "type": "定理",
+      "section_id": "1.3.2",
+      "section_title": "函数极限的性质",
+      "print_start": 49,
+      "print_end": 53
+    },
+    {
+      "id": "KB-1.3.2-02",
+      "title": "函数极限局部有界性",
+      "type": "定理",
+      "section_id": "1.3.2",
+      "section_title": "函数极限的性质",
+      "print_start": 49,
+      "print_end": 53
+    },
+    {
+      "id": "KB-1.3.2-03",
+      "title": "函数极限保号性",
+      "type": "定理",
+      "section_id": "1.3.2",
+      "section_title": "函数极限的性质",
+      "print_start": 49,
+      "print_end": 53
+    },
+    {
+      "id": "KB-1.3.2-04",
+      "title": "函数极限保序性",
+      "type": "定理",
+      "section_id": "1.3.2",
+      "section_title": "函数极限的性质",
+      "print_start": 49,
+      "print_end": 53
+    },
+    {
+      "id": "KB-1.3.2-05",
+      "title": "函数极限四则运算",
+      "type": "定理",
+      "section_id": "1.3.2",
+      "section_title": "函数极限的性质",
+      "print_start": 49,
+      "print_end": 53
+    },
+    {
+      "id": "KB-1.3.2-06",
+      "title": "复合函数极限法则",
+      "type": "定理",
+      "section_id": "1.3.2",
+      "section_title": "函数极限的性质",
+      "print_start": 49,
+      "print_end": 53
+    },
+    {
+      "id": "KB-1.3.3-01",
+      "title": "sin(x)/x的重要极限",
+      "type": "公式",
+      "section_id": "1.3.3",
+      "section_title": "两个重要极限",
+      "print_start": 53,
+      "print_end": 56
+    },
+    {
+      "id": "KB-1.3.3-02",
+      "title": "(1+x)^(1/x)的重要极限",
+      "type": "公式",
+      "section_id": "1.3.3",
+      "section_title": "两个重要极限",
+      "print_start": 53,
+      "print_end": 56
+    },
+    {
+      "id": "KB-1.3.3-03",
+      "title": "重要极限的变量代换",
+      "type": "方法",
+      "section_id": "1.3.3",
+      "section_title": "两个重要极限",
+      "print_start": 53,
+      "print_end": 56
+    },
+    {
+      "id": "KB-1.3.4-01",
+      "title": "函数极限夹逼准则",
+      "type": "定理",
+      "section_id": "1.3.4",
+      "section_title": "函数极限的存在准则",
+      "print_start": 56,
+      "print_end": 58
+    },
+    {
+      "id": "KB-1.3.4-02",
+      "title": "函数极限的单调有界准则",
+      "type": "定理",
+      "section_id": "1.3.4",
+      "section_title": "函数极限的存在准则",
+      "print_start": 56,
+      "print_end": 58
+    },
+    {
+      "id": "KB-1.3.4-03",
+      "title": "Heine归结原则",
+      "type": "定理",
+      "section_id": "1.3.4",
+      "section_title": "函数极限的存在准则",
+      "print_start": 56,
+      "print_end": 58
+    },
+    {
+      "id": "KB-1.3.4-04",
+      "title": "函数极限的Cauchy准则",
+      "type": "定理",
+      "section_id": "1.3.4",
+      "section_title": "函数极限的存在准则",
+      "print_start": 56,
+      "print_end": 58
+    },
+    {
+      "id": "KB-1.4.1-01",
+      "title": "无穷小量",
+      "type": "概念",
+      "section_id": "1.4.1",
+      "section_title": "无穷小量的概念与性质",
+      "print_start": 60,
+      "print_end": 62
+    },
+    {
+      "id": "KB-1.4.1-02",
+      "title": "无穷小量与极限的关系",
+      "type": "性质",
+      "section_id": "1.4.1",
+      "section_title": "无穷小量的概念与性质",
+      "print_start": 60,
+      "print_end": 62
+    },
+    {
+      "id": "KB-1.4.1-03",
+      "title": "有限个无穷小的和与积",
+      "type": "性质",
+      "section_id": "1.4.1",
+      "section_title": "无穷小量的概念与性质",
+      "print_start": 60,
+      "print_end": 62
+    },
+    {
+      "id": "KB-1.4.1-04",
+      "title": "有界量与无穷小量的积",
+      "type": "性质",
+      "section_id": "1.4.1",
+      "section_title": "无穷小量的概念与性质",
+      "print_start": 60,
+      "print_end": 62
+    },
+    {
+      "id": "KB-1.4.2-01",
+      "title": "高阶无穷小",
+      "type": "概念",
+      "section_id": "1.4.2",
+      "section_title": "无穷小的比较",
+      "print_start": 62,
+      "print_end": 65
+    },
+    {
+      "id": "KB-1.4.2-02",
+      "title": "低阶无穷小",
+      "type": "概念",
+      "section_id": "1.4.2",
+      "section_title": "无穷小的比较",
+      "print_start": 62,
+      "print_end": 65
+    },
+    {
+      "id": "KB-1.4.2-03",
+      "title": "同阶无穷小",
+      "type": "概念",
+      "section_id": "1.4.2",
+      "section_title": "无穷小的比较",
+      "print_start": 62,
+      "print_end": 65
+    },
+    {
+      "id": "KB-1.4.2-04",
+      "title": "等价无穷小",
+      "type": "概念",
+      "section_id": "1.4.2",
+      "section_title": "无穷小的比较",
+      "print_start": 62,
+      "print_end": 65
+    },
+    {
+      "id": "KB-1.4.2-05",
+      "title": "小o记号",
+      "type": "概念",
+      "section_id": "1.4.2",
+      "section_title": "无穷小的比较",
+      "print_start": 62,
+      "print_end": 65
+    },
+    {
+      "id": "KB-1.4.2-06",
+      "title": "大O记号",
+      "type": "概念",
+      "section_id": "1.4.2",
+      "section_title": "无穷小的比较",
+      "print_start": 62,
+      "print_end": 65
+    },
+    {
+      "id": "KB-1.4.2-07",
+      "title": "无穷小阶的比较",
+      "type": "方法",
+      "section_id": "1.4.2",
+      "section_title": "无穷小的比较",
+      "print_start": 62,
+      "print_end": 65
+    },
+    {
+      "id": "KB-1.4.3-01",
+      "title": "等价无穷小替换法则",
+      "type": "定理",
+      "section_id": "1.4.3",
+      "section_title": "无穷小的等价代换",
+      "print_start": 65,
+      "print_end": 66
+    },
+    {
+      "id": "KB-1.4.3-02",
+      "title": "常用等价无穷小",
+      "type": "公式",
+      "section_id": "1.4.3",
+      "section_title": "无穷小的等价代换",
+      "print_start": 65,
+      "print_end": 66
+    },
+    {
+      "id": "KB-1.4.3-03",
+      "title": "乘除中的等价替换",
+      "type": "方法",
+      "section_id": "1.4.3",
+      "section_title": "无穷小的等价代换",
+      "print_start": 65,
+      "print_end": 66
+    },
+    {
+      "id": "KB-1.4.3-04",
+      "title": "加减中直接替换的错误",
+      "type": "例子与反例",
+      "section_id": "1.4.3",
+      "section_title": "无穷小的等价代换",
+      "print_start": 65,
+      "print_end": 66
+    },
+    {
+      "id": "KB-1.4.4-01",
+      "title": "无穷大量",
+      "type": "概念",
+      "section_id": "1.4.4",
+      "section_title": "无穷大量",
+      "print_start": 66,
+      "print_end": 68
+    },
+    {
+      "id": "KB-1.4.4-02",
+      "title": "正无穷与负无穷",
+      "type": "概念",
+      "section_id": "1.4.4",
+      "section_title": "无穷大量",
+      "print_start": 66,
+      "print_end": 68
+    },
+    {
+      "id": "KB-1.4.4-03",
+      "title": "无穷大与无穷小的倒数关系",
+      "type": "性质",
+      "section_id": "1.4.4",
+      "section_title": "无穷大量",
+      "print_start": 66,
+      "print_end": 68
+    },
+    {
+      "id": "KB-1.4.4-04",
+      "title": "无界与趋于无穷的区别",
+      "type": "概念",
+      "section_id": "1.4.4",
+      "section_title": "无穷大量",
+      "print_start": 66,
+      "print_end": 68
+    },
+    {
+      "id": "KB-1.5.1-01",
+      "title": "一点连续",
+      "type": "概念",
+      "section_id": "1.5.1",
+      "section_title": "函数的连续性概念与间断点的分类",
+      "print_start": 69,
+      "print_end": 73
+    },
+    {
+      "id": "KB-1.5.1-02",
+      "title": "左连续与右连续",
+      "type": "概念",
+      "section_id": "1.5.1",
+      "section_title": "函数的连续性概念与间断点的分类",
+      "print_start": 69,
+      "print_end": 73
+    },
+    {
+      "id": "KB-1.5.1-03",
+      "title": "区间连续",
+      "type": "概念",
+      "section_id": "1.5.1",
+      "section_title": "函数的连续性概念与间断点的分类",
+      "print_start": 69,
+      "print_end": 73
+    },
+    {
+      "id": "KB-1.5.1-04",
+      "title": "可去间断点",
+      "type": "概念",
+      "section_id": "1.5.1",
+      "section_title": "函数的连续性概念与间断点的分类",
+      "print_start": 69,
+      "print_end": 73
+    },
+    {
+      "id": "KB-1.5.1-05",
+      "title": "跳跃间断点",
+      "type": "概念",
+      "section_id": "1.5.1",
+      "section_title": "函数的连续性概念与间断点的分类",
+      "print_start": 69,
+      "print_end": 73
+    },
+    {
+      "id": "KB-1.5.1-06",
+      "title": "第二类间断点",
+      "type": "概念",
+      "section_id": "1.5.1",
+      "section_title": "函数的连续性概念与间断点的分类",
+      "print_start": 69,
+      "print_end": 73
+    },
+    {
+      "id": "KB-1.5.2-01",
+      "title": "连续函数四则运算",
+      "type": "定理",
+      "section_id": "1.5.2",
+      "section_title": "连续函数的运算性质与初等函数的连续性",
+      "print_start": 73,
+      "print_end": 77
+    },
+    {
+      "id": "KB-1.5.2-02",
+      "title": "复合函数连续性",
+      "type": "定理",
+      "section_id": "1.5.2",
+      "section_title": "连续函数的运算性质与初等函数的连续性",
+      "print_start": 73,
+      "print_end": 77
+    },
+    {
+      "id": "KB-1.5.2-03",
+      "title": "反函数连续性",
+      "type": "定理",
+      "section_id": "1.5.2",
+      "section_title": "连续函数的运算性质与初等函数的连续性",
+      "print_start": 73,
+      "print_end": 77
+    },
+    {
+      "id": "KB-1.5.2-04",
+      "title": "初等函数在定义区间内连续",
+      "type": "定理",
+      "section_id": "1.5.2",
+      "section_title": "连续函数的运算性质与初等函数的连续性",
+      "print_start": 73,
+      "print_end": 77
+    },
+    {
+      "id": "KB-1.5.3-01",
+      "title": "闭区间连续函数有界性",
+      "type": "定理",
+      "section_id": "1.5.3",
+      "section_title": "闭区间上连续函数的性质",
+      "print_start": 77,
+      "print_end": 81
+    },
+    {
+      "id": "KB-1.5.3-02",
+      "title": "最值定理",
+      "type": "定理",
+      "section_id": "1.5.3",
+      "section_title": "闭区间上连续函数的性质",
+      "print_start": 77,
+      "print_end": 81
+    },
+    {
+      "id": "KB-1.5.3-03",
+      "title": "零点定理",
+      "type": "定理",
+      "section_id": "1.5.3",
+      "section_title": "闭区间上连续函数的性质",
+      "print_start": 77,
+      "print_end": 81
+    },
+    {
+      "id": "KB-1.5.3-04",
+      "title": "介值定理",
+      "type": "定理",
+      "section_id": "1.5.3",
+      "section_title": "闭区间上连续函数的性质",
+      "print_start": 77,
+      "print_end": 81
+    },
+    {
+      "id": "KB-1.5.3-05",
+      "title": "值域定理",
+      "type": "定理",
+      "section_id": "1.5.3",
+      "section_title": "闭区间上连续函数的性质",
+      "print_start": 77,
+      "print_end": 81
+    },
+    {
+      "id": "KB-1.5.3-06",
+      "title": "二分法定位零点",
+      "type": "方法",
+      "section_id": "1.5.3",
+      "section_title": "闭区间上连续函数的性质",
+      "print_start": 77,
+      "print_end": 81
+    },
+    {
+      "id": "KB-1.5.4-01",
+      "title": "一致连续",
+      "type": "概念",
+      "section_id": "1.5.4",
+      "section_title": "函数的一致连续性",
+      "print_start": 81,
+      "print_end": 84
+    },
+    {
+      "id": "KB-1.5.4-02",
+      "title": "连续与一致连续的量词差异",
+      "type": "概念",
+      "section_id": "1.5.4",
+      "section_title": "函数的一致连续性",
+      "print_start": 81,
+      "print_end": 84
+    },
+    {
+      "id": "KB-1.5.4-03",
+      "title": "Cantor一致连续定理",
+      "type": "定理",
+      "section_id": "1.5.4",
+      "section_title": "函数的一致连续性",
+      "print_start": 81,
+      "print_end": 84
+    },
+    {
+      "id": "KB-1.5.4-04",
+      "title": "一致连续的证明与否定",
+      "type": "方法",
+      "section_id": "1.5.4",
+      "section_title": "函数的一致连续性",
+      "print_start": 81,
+      "print_end": 84
+    },
+    {
+      "id": "KB-1.5.5-01",
+      "title": "压缩映射",
+      "type": "概念",
+      "section_id": "1.5.5",
+      "section_title": "一维空间R上的压缩映射原理与迭代法",
+      "print_start": 84,
+      "print_end": 85
+    },
+    {
+      "id": "KB-1.5.5-02",
+      "title": "不动点",
+      "type": "概念",
+      "section_id": "1.5.5",
+      "section_title": "一维空间R上的压缩映射原理与迭代法",
+      "print_start": 84,
+      "print_end": 85
+    },
+    {
+      "id": "KB-1.5.5-03",
+      "title": "压缩映射原理",
+      "type": "定理",
+      "section_id": "1.5.5",
+      "section_title": "一维空间R上的压缩映射原理与迭代法",
+      "print_start": 84,
+      "print_end": 85
+    },
+    {
+      "id": "KB-1.5.5-04",
+      "title": "不动点迭代",
+      "type": "方法",
+      "section_id": "1.5.5",
+      "section_title": "一维空间R上的压缩映射原理与迭代法",
+      "print_start": 84,
+      "print_end": 85
+    },
+    {
+      "id": "KB-1.5.5-05",
+      "title": "迭代误差估计",
+      "type": "性质",
+      "section_id": "1.5.5",
+      "section_title": "一维空间R上的压缩映射原理与迭代法",
+      "print_start": 84,
+      "print_end": 85
+    },
+    {
+      "id": "KB-2.1.1-01",
+      "title": "差商",
+      "type": "概念",
+      "section_id": "2.1.1",
+      "section_title": "导数的定义",
+      "print_start": 91,
+      "print_end": 96
+    },
+    {
+      "id": "KB-2.1.1-02",
+      "title": "导数",
+      "type": "概念",
+      "section_id": "2.1.1",
+      "section_title": "导数的定义",
+      "print_start": 91,
+      "print_end": 96
+    },
+    {
+      "id": "KB-2.1.1-03",
+      "title": "左导数与右导数",
+      "type": "概念",
+      "section_id": "2.1.1",
+      "section_title": "导数的定义",
+      "print_start": 91,
+      "print_end": 96
+    },
+    {
+      "id": "KB-2.1.1-04",
+      "title": "可导",
+      "type": "概念",
+      "section_id": "2.1.1",
+      "section_title": "导数的定义",
+      "print_start": 91,
+      "print_end": 96
+    },
+    {
+      "id": "KB-2.1.1-05",
+      "title": "定义法求导",
+      "type": "方法",
+      "section_id": "2.1.1",
+      "section_title": "导数的定义",
+      "print_start": 91,
+      "print_end": 96
+    },
+    {
+      "id": "KB-2.1.2-01",
+      "title": "切线",
+      "type": "概念",
+      "section_id": "2.1.2",
+      "section_title": "导数的几何意义",
+      "print_start": 96,
+      "print_end": 98
+    },
+    {
+      "id": "KB-2.1.2-02",
+      "title": "法线",
+      "type": "概念",
+      "section_id": "2.1.2",
+      "section_title": "导数的几何意义",
+      "print_start": 96,
+      "print_end": 98
+    },
+    {
+      "id": "KB-2.1.2-03",
+      "title": "切线方程",
+      "type": "公式",
+      "section_id": "2.1.2",
+      "section_title": "导数的几何意义",
+      "print_start": 96,
+      "print_end": 98
+    },
+    {
+      "id": "KB-2.1.2-04",
+      "title": "法线方程",
+      "type": "公式",
+      "section_id": "2.1.2",
+      "section_title": "导数的几何意义",
+      "print_start": 96,
+      "print_end": 98
+    },
+    {
+      "id": "KB-2.1.3-01",
+      "title": "可导必连续",
+      "type": "定理",
+      "section_id": "2.1.3",
+      "section_title": "可导与连续的关系",
+      "print_start": 98,
+      "print_end": 99
+    },
+    {
+      "id": "KB-2.1.3-02",
+      "title": "连续但不可导的函数",
+      "type": "例子与反例",
+      "section_id": "2.1.3",
+      "section_title": "可导与连续的关系",
+      "print_start": 98,
+      "print_end": 99
+    },
+    {
+      "id": "KB-2.1.3-03",
+      "title": "分段函数连接点可导性",
+      "type": "方法",
+      "section_id": "2.1.3",
+      "section_title": "可导与连续的关系",
+      "print_start": 98,
+      "print_end": 99
+    },
+    {
+      "id": "KB-2.1.4-01",
+      "title": "瞬时速度",
+      "type": "概念",
+      "section_id": "2.1.4",
+      "section_title": "导数在科学技术中的含义——变化率",
+      "print_start": 99,
+      "print_end": 102
+    },
+    {
+      "id": "KB-2.1.4-02",
+      "title": "瞬时变化率",
+      "type": "概念",
+      "section_id": "2.1.4",
+      "section_title": "导数在科学技术中的含义——变化率",
+      "print_start": 99,
+      "print_end": 102
+    },
+    {
+      "id": "KB-2.1.4-03",
+      "title": "变化率建模",
+      "type": "方法",
+      "section_id": "2.1.4",
+      "section_title": "导数在科学技术中的含义——变化率",
+      "print_start": 99,
+      "print_end": 102
+    },
+    {
+      "id": "KB-2.2.1-01",
+      "title": "和差求导",
+      "type": "公式",
+      "section_id": "2.2.1",
+      "section_title": "函数和差积商的求导法则",
+      "print_start": 104,
+      "print_end": 106
+    },
+    {
+      "id": "KB-2.2.1-02",
+      "title": "乘积求导",
+      "type": "公式",
+      "section_id": "2.2.1",
+      "section_title": "函数和差积商的求导法则",
+      "print_start": 104,
+      "print_end": 106
+    },
+    {
+      "id": "KB-2.2.1-03",
+      "title": "商求导",
+      "type": "公式",
+      "section_id": "2.2.1",
+      "section_title": "函数和差积商的求导法则",
+      "print_start": 104,
+      "print_end": 106
+    },
+    {
+      "id": "KB-2.2.2-01",
+      "title": "链式法则",
+      "type": "定理",
+      "section_id": "2.2.2",
+      "section_title": "复合函数的求导法则",
+      "print_start": 106,
+      "print_end": 108
+    },
+    {
+      "id": "KB-2.2.2-02",
+      "title": "复合结构分解",
+      "type": "方法",
+      "section_id": "2.2.2",
+      "section_title": "复合函数的求导法则",
+      "print_start": 106,
+      "print_end": 108
+    },
+    {
+      "id": "KB-2.2.3-01",
+      "title": "反函数求导法则",
+      "type": "定理",
+      "section_id": "2.2.3",
+      "section_title": "反函数的求导法则",
+      "print_start": 108,
+      "print_end": 110
+    },
+    {
+      "id": "KB-2.2.3-02",
+      "title": "反三角函数导数",
+      "type": "公式",
+      "section_id": "2.2.3",
+      "section_title": "反函数的求导法则",
+      "print_start": 108,
+      "print_end": 110
+    },
+    {
+      "id": "KB-2.2.4-01",
+      "title": "基本初等函数导数表",
+      "type": "公式",
+      "section_id": "2.2.4",
+      "section_title": "初等函数的求导问题",
+      "print_start": 110,
+      "print_end": 111
+    },
+    {
+      "id": "KB-2.2.4-02",
+      "title": "对数求导法",
+      "type": "方法",
+      "section_id": "2.2.4",
+      "section_title": "初等函数的求导问题",
+      "print_start": 110,
+      "print_end": 111
+    },
+    {
+      "id": "KB-2.2.4-03",
+      "title": "幂指函数求导",
+      "type": "方法",
+      "section_id": "2.2.4",
+      "section_title": "初等函数的求导问题",
+      "print_start": 110,
+      "print_end": 111
+    },
+    {
+      "id": "KB-2.2.5-01",
+      "title": "高阶导数",
+      "type": "概念",
+      "section_id": "2.2.5",
+      "section_title": "高阶导数",
+      "print_start": 111,
+      "print_end": 113
+    },
+    {
+      "id": "KB-2.2.5-02",
+      "title": "C(n)类函数",
+      "type": "概念",
+      "section_id": "2.2.5",
+      "section_title": "高阶导数",
+      "print_start": 111,
+      "print_end": 113
+    },
+    {
+      "id": "KB-2.2.5-03",
+      "title": "Leibniz高阶导数公式",
+      "type": "公式",
+      "section_id": "2.2.5",
+      "section_title": "高阶导数",
+      "print_start": 111,
+      "print_end": 113
+    },
+    {
+      "id": "KB-2.2.5-04",
+      "title": "高阶导数归纳法",
+      "type": "方法",
+      "section_id": "2.2.5",
+      "section_title": "高阶导数",
+      "print_start": 111,
+      "print_end": 113
+    },
+    {
+      "id": "KB-2.2.6-01",
+      "title": "隐函数",
+      "type": "概念",
+      "section_id": "2.2.6",
+      "section_title": "隐函数求导法",
+      "print_start": 113,
+      "print_end": 115
+    },
+    {
+      "id": "KB-2.2.6-02",
+      "title": "隐函数求导",
+      "type": "方法",
+      "section_id": "2.2.6",
+      "section_title": "隐函数求导法",
+      "print_start": 113,
+      "print_end": 115
+    },
+    {
+      "id": "KB-2.2.6-03",
+      "title": "隐函数二阶导数",
+      "type": "方法",
+      "section_id": "2.2.6",
+      "section_title": "隐函数求导法",
+      "print_start": 113,
+      "print_end": 115
+    },
+    {
+      "id": "KB-2.2.7-01",
+      "title": "参数方程",
+      "type": "概念",
+      "section_id": "2.2.7",
+      "section_title": "由参数方程确定的函数的求导法则",
+      "print_start": 115,
+      "print_end": 117
+    },
+    {
+      "id": "KB-2.2.7-02",
+      "title": "参数曲线一阶导数",
+      "type": "公式",
+      "section_id": "2.2.7",
+      "section_title": "由参数方程确定的函数的求导法则",
+      "print_start": 115,
+      "print_end": 117
+    },
+    {
+      "id": "KB-2.2.7-03",
+      "title": "参数曲线二阶导数",
+      "type": "公式",
+      "section_id": "2.2.7",
+      "section_title": "由参数方程确定的函数的求导法则",
+      "print_start": 115,
+      "print_end": 117
+    },
+    {
+      "id": "KB-2.2.7-04",
+      "title": "光滑曲线",
+      "type": "概念",
+      "section_id": "2.2.7",
+      "section_title": "由参数方程确定的函数的求导法则",
+      "print_start": 115,
+      "print_end": 117
+    },
+    {
+      "id": "KB-2.2.7-05",
+      "title": "分段光滑曲线",
+      "type": "概念",
+      "section_id": "2.2.7",
+      "section_title": "由参数方程确定的函数的求导法则",
+      "print_start": 115,
+      "print_end": 117
+    },
+    {
+      "id": "KB-2.2.8-01",
+      "title": "相关变化率方程建立",
+      "type": "方法",
+      "section_id": "2.2.8",
+      "section_title": "相关变化率问题",
+      "print_start": 117,
+      "print_end": 119
+    },
+    {
+      "id": "KB-2.2.8-02",
+      "title": "对时间求导",
+      "type": "方法",
+      "section_id": "2.2.8",
+      "section_title": "相关变化率问题",
+      "print_start": 117,
+      "print_end": 119
+    },
+    {
+      "id": "KB-2.3.1-01",
+      "title": "可微",
+      "type": "概念",
+      "section_id": "2.3.1",
+      "section_title": "微分的概念",
+      "print_start": 124,
+      "print_end": 126
+    },
+    {
+      "id": "KB-2.3.1-02",
+      "title": "微分",
+      "type": "概念",
+      "section_id": "2.3.1",
+      "section_title": "微分的概念",
+      "print_start": 124,
+      "print_end": 126
+    },
+    {
+      "id": "KB-2.3.1-03",
+      "title": "线性主部",
+      "type": "概念",
+      "section_id": "2.3.1",
+      "section_title": "微分的概念",
+      "print_start": 124,
+      "print_end": 126
+    },
+    {
+      "id": "KB-2.3.1-04",
+      "title": "微分与增量",
+      "type": "概念",
+      "section_id": "2.3.1",
+      "section_title": "微分的概念",
+      "print_start": 124,
+      "print_end": 126
+    },
+    {
+      "id": "KB-2.3.1-05",
+      "title": "一元可导与可微等价",
+      "type": "定理",
+      "section_id": "2.3.1",
+      "section_title": "微分的概念",
+      "print_start": 124,
+      "print_end": 126
+    },
+    {
+      "id": "KB-2.3.2-01",
+      "title": "微分四则运算",
+      "type": "公式",
+      "section_id": "2.3.2",
+      "section_title": "微分的运算法则",
+      "print_start": 126,
+      "print_end": 127
+    },
+    {
+      "id": "KB-2.3.2-02",
+      "title": "一阶微分形式不变性",
+      "type": "性质",
+      "section_id": "2.3.2",
+      "section_title": "微分的运算法则",
+      "print_start": 126,
+      "print_end": 127
+    },
+    {
+      "id": "KB-2.3.3-01",
+      "title": "高阶微分",
+      "type": "概念",
+      "section_id": "2.3.3",
+      "section_title": "高阶微分",
+      "print_start": 127,
+      "print_end": 127
+    },
+    {
+      "id": "KB-2.3.3-02",
+      "title": "高阶微分形式不变性的限制",
+      "type": "性质",
+      "section_id": "2.3.3",
+      "section_title": "高阶微分",
+      "print_start": 127,
+      "print_end": 127
+    },
+    {
+      "id": "KB-2.3.4-01",
+      "title": "微分近似",
+      "type": "方法",
+      "section_id": "2.3.4",
+      "section_title": "微分在近似计算中的应用",
+      "print_start": 127,
+      "print_end": 128
+    },
+    {
+      "id": "KB-2.3.4-02",
+      "title": "绝对误差与相对误差",
+      "type": "概念",
+      "section_id": "2.3.4",
+      "section_title": "微分在近似计算中的应用",
+      "print_start": 127,
+      "print_end": 128
+    },
+    {
+      "id": "KB-2.3.4-03",
+      "title": "误差传播估计",
+      "type": "方法",
+      "section_id": "2.3.4",
+      "section_title": "微分在近似计算中的应用",
+      "print_start": 127,
+      "print_end": 128
+    },
+    {
+      "id": "KB-2.4.1-01",
+      "title": "局部极大与局部极小",
+      "type": "概念",
+      "section_id": "2.4.1",
+      "section_title": "函数的极值及其必要条件",
+      "print_start": 130,
+      "print_end": 131
+    },
+    {
+      "id": "KB-2.4.1-02",
+      "title": "驻点",
+      "type": "概念",
+      "section_id": "2.4.1",
+      "section_title": "函数的极值及其必要条件",
+      "print_start": 130,
+      "print_end": 131
+    },
+    {
+      "id": "KB-2.4.1-03",
+      "title": "Fermat引理",
+      "type": "定理",
+      "section_id": "2.4.1",
+      "section_title": "函数的极值及其必要条件",
+      "print_start": 130,
+      "print_end": 131
+    },
+    {
+      "id": "KB-2.4.1-04",
+      "title": "极值必要条件",
+      "type": "性质",
+      "section_id": "2.4.1",
+      "section_title": "函数的极值及其必要条件",
+      "print_start": 130,
+      "print_end": 131
+    },
+    {
+      "id": "KB-2.4.2-01",
+      "title": "Rolle定理",
+      "type": "定理",
+      "section_id": "2.4.2",
+      "section_title": "微分中值定理",
+      "print_start": 131,
+      "print_end": 137
+    },
+    {
+      "id": "KB-2.4.2-02",
+      "title": "Lagrange中值定理",
+      "type": "定理",
+      "section_id": "2.4.2",
+      "section_title": "微分中值定理",
+      "print_start": 131,
+      "print_end": 137
+    },
+    {
+      "id": "KB-2.4.2-03",
+      "title": "Cauchy中值定理",
+      "type": "定理",
+      "section_id": "2.4.2",
+      "section_title": "微分中值定理",
+      "print_start": 131,
+      "print_end": 137
+    },
+    {
+      "id": "KB-2.4.2-04",
+      "title": "导数恒零与常数函数",
+      "type": "性质",
+      "section_id": "2.4.2",
+      "section_title": "微分中值定理",
+      "print_start": 131,
+      "print_end": 137
+    },
+    {
+      "id": "KB-2.4.2-05",
+      "title": "辅助函数法",
+      "type": "方法",
+      "section_id": "2.4.2",
+      "section_title": "微分中值定理",
+      "print_start": 131,
+      "print_end": 137
+    },
+    {
+      "id": "KB-2.4.2-06",
+      "title": "中值定理证明不等式",
+      "type": "方法",
+      "section_id": "2.4.2",
+      "section_title": "微分中值定理",
+      "print_start": 131,
+      "print_end": 137
+    },
+    {
+      "id": "KB-2.4.3-01",
+      "title": "L'Hospital法则",
+      "type": "定理",
+      "section_id": "2.4.3",
+      "section_title": "L'Hospital法则",
+      "print_start": 137,
+      "print_end": 142
+    },
+    {
+      "id": "KB-2.4.3-02",
+      "title": "未定式",
+      "type": "概念",
+      "section_id": "2.4.3",
+      "section_title": "L'Hospital法则",
+      "print_start": 137,
+      "print_end": 142
+    },
+    {
+      "id": "KB-2.4.3-03",
+      "title": "0/0与∞/∞型极限",
+      "type": "方法",
+      "section_id": "2.4.3",
+      "section_title": "L'Hospital法则",
+      "print_start": 137,
+      "print_end": 142
+    },
+    {
+      "id": "KB-2.4.3-04",
+      "title": "其他未定式变形",
+      "type": "方法",
+      "section_id": "2.4.3",
+      "section_title": "L'Hospital法则",
+      "print_start": 137,
+      "print_end": 142
+    },
+    {
+      "id": "KB-2.4.3-05",
+      "title": "洛必达法则误用",
+      "type": "例子与反例",
+      "section_id": "2.4.3",
+      "section_title": "L'Hospital法则",
+      "print_start": 137,
+      "print_end": 142
+    },
+    {
+      "id": "KB-2.5.1-01",
+      "title": "Taylor多项式",
+      "type": "概念",
+      "section_id": "2.5.1",
+      "section_title": "Taylor定理",
+      "print_start": 145,
+      "print_end": 148
+    },
+    {
+      "id": "KB-2.5.1-02",
+      "title": "带Peano余项的Taylor公式",
+      "type": "定理",
+      "section_id": "2.5.1",
+      "section_title": "Taylor定理",
+      "print_start": 145,
+      "print_end": 148
+    },
+    {
+      "id": "KB-2.5.1-03",
+      "title": "带Lagrange余项的Taylor公式",
+      "type": "定理",
+      "section_id": "2.5.1",
+      "section_title": "Taylor定理",
+      "print_start": 145,
+      "print_end": 148
+    },
+    {
+      "id": "KB-2.5.1-04",
+      "title": "余项与误差界",
+      "type": "概念",
+      "section_id": "2.5.1",
+      "section_title": "Taylor定理",
+      "print_start": 145,
+      "print_end": 148
+    },
+    {
+      "id": "KB-2.5.2-01",
+      "title": "指数函数Maclaurin公式",
+      "type": "公式",
+      "section_id": "2.5.2",
+      "section_title": "几个初等函数的Maclaurin公式",
+      "print_start": 148,
+      "print_end": 150
+    },
+    {
+      "id": "KB-2.5.2-02",
+      "title": "正弦余弦Maclaurin公式",
+      "type": "公式",
+      "section_id": "2.5.2",
+      "section_title": "几个初等函数的Maclaurin公式",
+      "print_start": 148,
+      "print_end": 150
+    },
+    {
+      "id": "KB-2.5.2-03",
+      "title": "对数函数Maclaurin公式",
+      "type": "公式",
+      "section_id": "2.5.2",
+      "section_title": "几个初等函数的Maclaurin公式",
+      "print_start": 148,
+      "print_end": 150
+    },
+    {
+      "id": "KB-2.5.2-04",
+      "title": "幂函数Maclaurin公式",
+      "type": "公式",
+      "section_id": "2.5.2",
+      "section_title": "几个初等函数的Maclaurin公式",
+      "print_start": 148,
+      "print_end": 150
+    },
+    {
+      "id": "KB-2.5.3-01",
+      "title": "Taylor公式求极限",
+      "type": "方法",
+      "section_id": "2.5.3",
+      "section_title": "Taylor公式的应用",
+      "print_start": 150,
+      "print_end": 153
+    },
+    {
+      "id": "KB-2.5.3-02",
+      "title": "Taylor近似与误差控制",
+      "type": "方法",
+      "section_id": "2.5.3",
+      "section_title": "Taylor公式的应用",
+      "print_start": 150,
+      "print_end": 153
+    },
+    {
+      "id": "KB-2.5.3-03",
+      "title": "Taylor公式证明不等式",
+      "type": "方法",
+      "section_id": "2.5.3",
+      "section_title": "Taylor公式的应用",
+      "print_start": 150,
+      "print_end": 153
+    },
+    {
+      "id": "KB-2.6.1-01",
+      "title": "导数符号与单调性",
+      "type": "定理",
+      "section_id": "2.6.1",
+      "section_title": "函数的单调性",
+      "print_start": 154,
+      "print_end": 156
+    },
+    {
+      "id": "KB-2.6.1-02",
+      "title": "用导数证明不等式",
+      "type": "方法",
+      "section_id": "2.6.1",
+      "section_title": "函数的单调性",
+      "print_start": 154,
+      "print_end": 156
+    },
+    {
+      "id": "KB-2.6.2-01",
+      "title": "极值第一充分条件",
+      "type": "定理",
+      "section_id": "2.6.2",
+      "section_title": "函数的极值",
+      "print_start": 156,
+      "print_end": 158
+    },
+    {
+      "id": "KB-2.6.2-02",
+      "title": "极值第二充分条件",
+      "type": "定理",
+      "section_id": "2.6.2",
+      "section_title": "函数的极值",
+      "print_start": 156,
+      "print_end": 158
+    },
+    {
+      "id": "KB-2.6.2-03",
+      "title": "极值判别",
+      "type": "方法",
+      "section_id": "2.6.2",
+      "section_title": "函数的极值",
+      "print_start": 156,
+      "print_end": 158
+    },
+    {
+      "id": "KB-2.6.3-01",
+      "title": "闭区间最值计算",
+      "type": "方法",
+      "section_id": "2.6.3",
+      "section_title": "函数的最大最小值",
+      "print_start": 158,
+      "print_end": 161
+    },
+    {
+      "id": "KB-2.6.3-02",
+      "title": "实际问题最优化",
+      "type": "方法",
+      "section_id": "2.6.3",
+      "section_title": "函数的最大最小值",
+      "print_start": 158,
+      "print_end": 161
+    },
+    {
+      "id": "KB-2.6.3-03",
+      "title": "端点与不可导点的检查",
+      "type": "性质",
+      "section_id": "2.6.3",
+      "section_title": "函数的最大最小值",
+      "print_start": 158,
+      "print_end": 161
+    },
+    {
+      "id": "KB-2.6.4-01",
+      "title": "凹函数与凸函数",
+      "type": "概念",
+      "section_id": "2.6.4",
+      "section_title": "函数图像的凹凸性与拐点",
+      "print_start": 161,
+      "print_end": 165
+    },
+    {
+      "id": "KB-2.6.4-02",
+      "title": "拐点",
+      "type": "概念",
+      "section_id": "2.6.4",
+      "section_title": "函数图像的凹凸性与拐点",
+      "print_start": 161,
+      "print_end": 165
+    },
+    {
+      "id": "KB-2.6.4-03",
+      "title": "二阶导数与凹凸性",
+      "type": "定理",
+      "section_id": "2.6.4",
+      "section_title": "函数图像的凹凸性与拐点",
+      "print_start": 161,
+      "print_end": 165
+    },
+    {
+      "id": "KB-2.6.4-04",
+      "title": "拐点判定",
+      "type": "方法",
+      "section_id": "2.6.4",
+      "section_title": "函数图像的凹凸性与拐点",
+      "print_start": 161,
+      "print_end": 165
+    },
+    {
+      "id": "KB-2.6.4-05",
+      "title": "渐近线",
+      "type": "概念",
+      "section_id": "2.6.4",
+      "section_title": "函数图像的凹凸性与拐点",
+      "print_start": 161,
+      "print_end": 165
+    },
+    {
+      "id": "KB-2.6.4-06",
+      "title": "函数图像描绘",
+      "type": "方法",
+      "section_id": "2.6.4",
+      "section_title": "函数图像的凹凸性与拐点",
+      "print_start": 161,
+      "print_end": 165
+    },
+    {
+      "id": "KB-3.1.1-01",
+      "title": "曲边梯形面积建模",
+      "type": "方法",
+      "section_id": "3.1.1",
+      "section_title": "定积分问题举例",
+      "print_start": 172,
+      "print_end": 175
+    },
+    {
+      "id": "KB-3.1.1-02",
+      "title": "变速运动路程建模",
+      "type": "方法",
+      "section_id": "3.1.1",
+      "section_title": "定积分问题举例",
+      "print_start": 172,
+      "print_end": 175
+    },
+    {
+      "id": "KB-3.1.1-03",
+      "title": "分割近似求和取极限",
+      "type": "方法",
+      "section_id": "3.1.1",
+      "section_title": "定积分问题举例",
+      "print_start": 172,
+      "print_end": 175
+    },
+    {
+      "id": "KB-3.1.2-01",
+      "title": "区间分割",
+      "type": "概念",
+      "section_id": "3.1.2",
+      "section_title": "定积分的定义",
+      "print_start": 175,
+      "print_end": 178
+    },
+    {
+      "id": "KB-3.1.2-02",
+      "title": "分割细度",
+      "type": "概念",
+      "section_id": "3.1.2",
+      "section_title": "定积分的定义",
+      "print_start": 175,
+      "print_end": 178
+    },
+    {
+      "id": "KB-3.1.2-03",
+      "title": "取样点",
+      "type": "概念",
+      "section_id": "3.1.2",
+      "section_title": "定积分的定义",
+      "print_start": 175,
+      "print_end": 178
+    },
+    {
+      "id": "KB-3.1.2-04",
+      "title": "Riemann和",
+      "type": "概念",
+      "section_id": "3.1.2",
+      "section_title": "定积分的定义",
+      "print_start": 175,
+      "print_end": 178
+    },
+    {
+      "id": "KB-3.1.2-05",
+      "title": "定积分",
+      "type": "概念",
+      "section_id": "3.1.2",
+      "section_title": "定积分的定义",
+      "print_start": 175,
+      "print_end": 178
+    },
+    {
+      "id": "KB-3.1.2-06",
+      "title": "Riemann可积",
+      "type": "概念",
+      "section_id": "3.1.2",
+      "section_title": "定积分的定义",
+      "print_start": 175,
+      "print_end": 178
+    },
+    {
+      "id": "KB-3.1.3-01",
+      "title": "函数在子区间上的振幅",
+      "type": "概念",
+      "section_id": "3.1.3",
+      "section_title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180
+    },
+    {
+      "id": "KB-3.1.3-02",
+      "title": "Darboux大和与小和",
+      "type": "概念",
+      "section_id": "3.1.3",
+      "section_title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180
+    },
+    {
+      "id": "KB-3.1.3-03",
+      "title": "Riemann可积的充要条件",
+      "type": "定理",
+      "section_id": "3.1.3",
+      "section_title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180
+    },
+    {
+      "id": "KB-3.1.3-04",
+      "title": "连续函数可积",
+      "type": "定理",
+      "section_id": "3.1.3",
+      "section_title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180
+    },
+    {
+      "id": "KB-3.1.3-05",
+      "title": "有界且有限个第一类间断点函数可积",
+      "type": "定理",
+      "section_id": "3.1.3",
+      "section_title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180
+    },
+    {
+      "id": "KB-3.1.3-06",
+      "title": "单调函数可积",
+      "type": "定理",
+      "section_id": "3.1.3",
+      "section_title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180
+    },
+    {
+      "id": "KB-3.1.3-07",
+      "title": "可积与连续的关系",
+      "type": "性质",
+      "section_id": "3.1.3",
+      "section_title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180
+    },
+    {
+      "id": "KB-3.1.3-08",
+      "title": "Dirichlet函数不可积",
+      "type": "例子与反例",
+      "section_id": "3.1.3",
+      "section_title": "定积分的存在条件",
+      "print_start": 178,
+      "print_end": 180
+    },
+    {
+      "id": "KB-3.1.4-01",
+      "title": "定积分线性",
+      "type": "性质",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-02",
+      "title": "区间可加性",
+      "type": "性质",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-03",
+      "title": "积分保序性",
+      "type": "性质",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-04",
+      "title": "积分绝对值不等式",
+      "type": "性质",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-05",
+      "title": "可积函数乘积的可积性",
+      "type": "性质",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-06",
+      "title": "广义积分中值定理",
+      "type": "定理",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-07",
+      "title": "积分中值定理",
+      "type": "定理",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-08",
+      "title": "积分均值",
+      "type": "概念",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-09",
+      "title": "积分估值",
+      "type": "性质",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.1.4-10",
+      "title": "积分作为泛函",
+      "type": "概念",
+      "section_id": "3.1.4",
+      "section_title": "定积分的性质",
+      "print_start": 180,
+      "print_end": 184
+    },
+    {
+      "id": "KB-3.2.1-01",
+      "title": "原函数",
+      "type": "概念",
+      "section_id": "3.2.1",
+      "section_title": "微积分基本公式",
+      "print_start": 186,
+      "print_end": 189
+    },
+    {
+      "id": "KB-3.2.1-02",
+      "title": "Newton-Leibniz公式",
+      "type": "公式",
+      "section_id": "3.2.1",
+      "section_title": "微积分基本公式",
+      "print_start": 186,
+      "print_end": 189
+    },
+    {
+      "id": "KB-3.2.1-03",
+      "title": "原函数计算定积分",
+      "type": "方法",
+      "section_id": "3.2.1",
+      "section_title": "微积分基本公式",
+      "print_start": 186,
+      "print_end": 189
+    },
+    {
+      "id": "KB-3.2.2-01",
+      "title": "变上限积分函数",
+      "type": "概念",
+      "section_id": "3.2.2",
+      "section_title": "微积分基本定理",
+      "print_start": 189,
+      "print_end": 192
+    },
+    {
+      "id": "KB-3.2.2-02",
+      "title": "微积分第一基本定理",
+      "type": "定理",
+      "section_id": "3.2.2",
+      "section_title": "微积分基本定理",
+      "print_start": 189,
+      "print_end": 192
+    },
+    {
+      "id": "KB-3.2.2-03",
+      "title": "微积分第二基本定理",
+      "type": "定理",
+      "section_id": "3.2.2",
+      "section_title": "微积分基本定理",
+      "print_start": 189,
+      "print_end": 192
+    },
+    {
+      "id": "KB-3.2.2-04",
+      "title": "连续函数存在原函数",
+      "type": "性质",
+      "section_id": "3.2.2",
+      "section_title": "微积分基本定理",
+      "print_start": 189,
+      "print_end": 192
+    },
+    {
+      "id": "KB-3.2.2-05",
+      "title": "变限积分求导",
+      "type": "方法",
+      "section_id": "3.2.2",
+      "section_title": "微积分基本定理",
+      "print_start": 189,
+      "print_end": 192
+    },
+    {
+      "id": "KB-3.2.3-01",
+      "title": "不定积分",
+      "type": "概念",
+      "section_id": "3.2.3",
+      "section_title": "不定积分",
+      "print_start": 192,
+      "print_end": 194
+    },
+    {
+      "id": "KB-3.2.3-02",
+      "title": "积分常数",
+      "type": "概念",
+      "section_id": "3.2.3",
+      "section_title": "不定积分",
+      "print_start": 192,
+      "print_end": 194
+    },
+    {
+      "id": "KB-3.2.3-03",
+      "title": "原函数族",
+      "type": "性质",
+      "section_id": "3.2.3",
+      "section_title": "不定积分",
+      "print_start": 192,
+      "print_end": 194
+    },
+    {
+      "id": "KB-3.2.3-04",
+      "title": "基本积分表",
+      "type": "公式",
+      "section_id": "3.2.3",
+      "section_title": "不定积分",
+      "print_start": 192,
+      "print_end": 194
+    },
+    {
+      "id": "KB-3.2.3-05",
+      "title": "直接积分法",
+      "type": "方法",
+      "section_id": "3.2.3",
+      "section_title": "不定积分",
+      "print_start": 192,
+      "print_end": 194
+    },
+    {
+      "id": "KB-3.3.1-01",
+      "title": "第一换元积分法",
+      "type": "定理",
+      "section_id": "3.3.1",
+      "section_title": "换元积分法",
+      "print_start": 197,
+      "print_end": 208
+    },
+    {
+      "id": "KB-3.3.1-02",
+      "title": "第二换元积分法",
+      "type": "定理",
+      "section_id": "3.3.1",
+      "section_title": "换元积分法",
+      "print_start": 197,
+      "print_end": 208
+    },
+    {
+      "id": "KB-3.3.1-03",
+      "title": "定积分换元与上下限变换",
+      "type": "方法",
+      "section_id": "3.3.1",
+      "section_title": "换元积分法",
+      "print_start": 197,
+      "print_end": 208
+    },
+    {
+      "id": "KB-3.3.1-04",
+      "title": "三角代换",
+      "type": "方法",
+      "section_id": "3.3.1",
+      "section_title": "换元积分法",
+      "print_start": 197,
+      "print_end": 208
+    },
+    {
+      "id": "KB-3.3.1-05",
+      "title": "根式代换",
+      "type": "方法",
+      "section_id": "3.3.1",
+      "section_title": "换元积分法",
+      "print_start": 197,
+      "print_end": 208
+    },
+    {
+      "id": "KB-3.3.1-06",
+      "title": "对称性简化积分",
+      "type": "方法",
+      "section_id": "3.3.1",
+      "section_title": "换元积分法",
+      "print_start": 197,
+      "print_end": 208
+    },
+    {
+      "id": "KB-3.3.2-01",
+      "title": "不定积分分部公式",
+      "type": "公式",
+      "section_id": "3.3.2",
+      "section_title": "分部积分法",
+      "print_start": 208,
+      "print_end": 213
+    },
+    {
+      "id": "KB-3.3.2-02",
+      "title": "定积分分部公式",
+      "type": "公式",
+      "section_id": "3.3.2",
+      "section_title": "分部积分法",
+      "print_start": 208,
+      "print_end": 213
+    },
+    {
+      "id": "KB-3.3.2-03",
+      "title": "分部积分选取",
+      "type": "方法",
+      "section_id": "3.3.2",
+      "section_title": "分部积分法",
+      "print_start": 208,
+      "print_end": 213
+    },
+    {
+      "id": "KB-3.3.2-04",
+      "title": "递推积分",
+      "type": "方法",
+      "section_id": "3.3.2",
+      "section_title": "分部积分法",
+      "print_start": 208,
+      "print_end": 213
+    },
+    {
+      "id": "KB-3.3.3-01",
+      "title": "有理函数积分",
+      "type": "概念",
+      "section_id": "3.3.3",
+      "section_title": "初等函数的积分问题",
+      "print_start": 213,
+      "print_end": 216
+    },
+    {
+      "id": "KB-3.3.3-02",
+      "title": "部分分式分解",
+      "type": "方法",
+      "section_id": "3.3.3",
+      "section_title": "初等函数的积分问题",
+      "print_start": 213,
+      "print_end": 216
+    },
+    {
+      "id": "KB-3.3.3-03",
+      "title": "非初等原函数",
+      "type": "概念",
+      "section_id": "3.3.3",
+      "section_title": "初等函数的积分问题",
+      "print_start": 213,
+      "print_end": 216
+    },
+    {
+      "id": "KB-3.4.1-01",
+      "title": "微元法",
+      "type": "方法",
+      "section_id": "3.4.1",
+      "section_title": "建立积分表达式的微元法",
+      "print_start": 217,
+      "print_end": 218
+    },
+    {
+      "id": "KB-3.4.1-02",
+      "title": "积分变量与积分范围选择",
+      "type": "方法",
+      "section_id": "3.4.1",
+      "section_title": "建立积分表达式的微元法",
+      "print_start": 217,
+      "print_end": 218
+    },
+    {
+      "id": "KB-3.4.2-01",
+      "title": "平面图形面积",
+      "type": "公式",
+      "section_id": "3.4.2",
+      "section_title": "定积分在几何中的应用举例",
+      "print_start": 218,
+      "print_end": 222
+    },
+    {
+      "id": "KB-3.4.2-02",
+      "title": "旋转体体积",
+      "type": "公式",
+      "section_id": "3.4.2",
+      "section_title": "定积分在几何中的应用举例",
+      "print_start": 218,
+      "print_end": 222
+    },
+    {
+      "id": "KB-3.4.2-03",
+      "title": "平面曲线弧长",
+      "type": "公式",
+      "section_id": "3.4.2",
+      "section_title": "定积分在几何中的应用举例",
+      "print_start": 218,
+      "print_end": 222
+    },
+    {
+      "id": "KB-3.4.2-04",
+      "title": "截面法",
+      "type": "方法",
+      "section_id": "3.4.2",
+      "section_title": "定积分在几何中的应用举例",
+      "print_start": 218,
+      "print_end": 222
+    },
+    {
+      "id": "KB-3.4.3-01",
+      "title": "变力做功",
+      "type": "方法",
+      "section_id": "3.4.3",
+      "section_title": "定积分在物理中的应用举例",
+      "print_start": 222,
+      "print_end": 225
+    },
+    {
+      "id": "KB-3.4.3-02",
+      "title": "液体压力",
+      "type": "方法",
+      "section_id": "3.4.3",
+      "section_title": "定积分在物理中的应用举例",
+      "print_start": 222,
+      "print_end": 225
+    },
+    {
+      "id": "KB-3.4.3-03",
+      "title": "非均匀分布量累积",
+      "type": "方法",
+      "section_id": "3.4.3",
+      "section_title": "定积分在物理中的应用举例",
+      "print_start": 222,
+      "print_end": 225
+    },
+    {
+      "id": "KB-3.5.1-01",
+      "title": "无穷限反常积分",
+      "type": "概念",
+      "section_id": "3.5.1",
+      "section_title": "无穷区间上的积分",
+      "print_start": 227,
+      "print_end": 230
+    },
+    {
+      "id": "KB-3.5.1-02",
+      "title": "反常积分收敛与发散",
+      "type": "概念",
+      "section_id": "3.5.1",
+      "section_title": "无穷区间上的积分",
+      "print_start": 227,
+      "print_end": 230
+    },
+    {
+      "id": "KB-3.5.1-03",
+      "title": "p型无穷限积分",
+      "type": "公式",
+      "section_id": "3.5.1",
+      "section_title": "无穷区间上的积分",
+      "print_start": 227,
+      "print_end": 230
+    },
+    {
+      "id": "KB-3.5.1-04",
+      "title": "两端无穷积分分开判敛",
+      "type": "性质",
+      "section_id": "3.5.1",
+      "section_title": "无穷区间上的积分",
+      "print_start": 227,
+      "print_end": 230
+    },
+    {
+      "id": "KB-3.5.2-01",
+      "title": "瑕点",
+      "type": "概念",
+      "section_id": "3.5.2",
+      "section_title": "无界函数的积分",
+      "print_start": 230,
+      "print_end": 233
+    },
+    {
+      "id": "KB-3.5.2-02",
+      "title": "无界函数反常积分",
+      "type": "概念",
+      "section_id": "3.5.2",
+      "section_title": "无界函数的积分",
+      "print_start": 230,
+      "print_end": 233
+    },
+    {
+      "id": "KB-3.5.2-03",
+      "title": "p型瑕积分",
+      "type": "公式",
+      "section_id": "3.5.2",
+      "section_title": "无界函数的积分",
+      "print_start": 230,
+      "print_end": 233
+    },
+    {
+      "id": "KB-3.5.2-04",
+      "title": "内部瑕点拆分",
+      "type": "性质",
+      "section_id": "3.5.2",
+      "section_title": "无界函数的积分",
+      "print_start": 230,
+      "print_end": 233
+    },
+    {
+      "id": "KB-3.5.3-01",
+      "title": "无穷限积分比较判别法",
+      "type": "定理",
+      "section_id": "3.5.3",
+      "section_title": "无穷区间上积分的审敛准则",
+      "print_start": 233,
+      "print_end": 236
+    },
+    {
+      "id": "KB-3.5.3-02",
+      "title": "无穷限积分极限比较判别法",
+      "type": "定理",
+      "section_id": "3.5.3",
+      "section_title": "无穷区间上积分的审敛准则",
+      "print_start": 233,
+      "print_end": 236
+    },
+    {
+      "id": "KB-3.5.3-03",
+      "title": "绝对收敛",
+      "type": "概念",
+      "section_id": "3.5.3",
+      "section_title": "无穷区间上积分的审敛准则",
+      "print_start": 233,
+      "print_end": 236
+    },
+    {
+      "id": "KB-3.5.3-04",
+      "title": "条件收敛",
+      "type": "概念",
+      "section_id": "3.5.3",
+      "section_title": "无穷区间上积分的审敛准则",
+      "print_start": 233,
+      "print_end": 236
+    },
+    {
+      "id": "KB-3.5.3-05",
+      "title": "绝对收敛蕴含收敛",
+      "type": "定理",
+      "section_id": "3.5.3",
+      "section_title": "无穷区间上积分的审敛准则",
+      "print_start": 233,
+      "print_end": 236
+    },
+    {
+      "id": "KB-3.5.4-01",
+      "title": "瑕积分比较判别法",
+      "type": "定理",
+      "section_id": "3.5.4",
+      "section_title": "无界函数积分的审敛准则",
+      "print_start": 236,
+      "print_end": 238
+    },
+    {
+      "id": "KB-3.5.4-02",
+      "title": "瑕积分极限比较判别法",
+      "type": "定理",
+      "section_id": "3.5.4",
+      "section_title": "无界函数积分的审敛准则",
+      "print_start": 236,
+      "print_end": 238
+    },
+    {
+      "id": "KB-3.5.4-03",
+      "title": "瑕点附近主导阶比较",
+      "type": "方法",
+      "section_id": "3.5.4",
+      "section_title": "无界函数积分的审敛准则",
+      "print_start": 236,
+      "print_end": 238
+    },
+    {
+      "id": "KB-3.5.5-01",
+      "title": "Gamma函数",
+      "type": "概念",
+      "section_id": "3.5.5",
+      "section_title": "Γ函数",
+      "print_start": 238,
+      "print_end": 239
+    },
+    {
+      "id": "KB-3.5.5-02",
+      "title": "Gamma函数递推关系",
+      "type": "性质",
+      "section_id": "3.5.5",
+      "section_title": "Γ函数",
+      "print_start": 238,
+      "print_end": 239
+    },
+    {
+      "id": "KB-3.5.5-03",
+      "title": "Gamma函数与阶乘",
+      "type": "性质",
+      "section_id": "3.5.5",
+      "section_title": "Γ函数",
+      "print_start": 238,
+      "print_end": 239
+    },
+    {
+      "id": "KB-3.5.5-04",
+      "title": "Gamma积分收敛性",
+      "type": "性质",
+      "section_id": "3.5.5",
+      "section_title": "Γ函数",
+      "print_start": 238,
+      "print_end": 239
+    },
+    {
+      "id": "KB-4.1.1-01",
+      "title": "微分方程",
+      "type": "概念",
+      "section_id": "4.1.1",
+      "section_title": "几个基本概念",
+      "print_start": 246,
+      "print_end": 249
+    },
+    {
+      "id": "KB-4.1.1-02",
+      "title": "微分方程的阶",
+      "type": "概念",
+      "section_id": "4.1.1",
+      "section_title": "几个基本概念",
+      "print_start": 246,
+      "print_end": 249
+    },
+    {
+      "id": "KB-4.1.1-03",
+      "title": "解与解曲线",
+      "type": "概念",
+      "section_id": "4.1.1",
+      "section_title": "几个基本概念",
+      "print_start": 246,
+      "print_end": 249
+    },
+    {
+      "id": "KB-4.1.1-04",
+      "title": "通解与特解",
+      "type": "概念",
+      "section_id": "4.1.1",
+      "section_title": "几个基本概念",
+      "print_start": 246,
+      "print_end": 249
+    },
+    {
+      "id": "KB-4.1.1-05",
+      "title": "初始条件与初值问题",
+      "type": "概念",
+      "section_id": "4.1.1",
+      "section_title": "几个基本概念",
+      "print_start": 246,
+      "print_end": 249
+    },
+    {
+      "id": "KB-4.1.1-06",
+      "title": "线素与方向场",
+      "type": "概念",
+      "section_id": "4.1.1",
+      "section_title": "几个基本概念",
+      "print_start": 246,
+      "print_end": 249
+    },
+    {
+      "id": "KB-4.1.1-07",
+      "title": "积分曲线族",
+      "type": "概念",
+      "section_id": "4.1.1",
+      "section_title": "几个基本概念",
+      "print_start": 246,
+      "print_end": 249
+    },
+    {
+      "id": "KB-4.1.2-01",
+      "title": "可分离变量方程",
+      "type": "概念",
+      "section_id": "4.1.2",
+      "section_title": "可分离变量的一阶微分方程",
+      "print_start": 249,
+      "print_end": 250
+    },
+    {
+      "id": "KB-4.1.2-02",
+      "title": "分离变量法",
+      "type": "方法",
+      "section_id": "4.1.2",
+      "section_title": "可分离变量的一阶微分方程",
+      "print_start": 249,
+      "print_end": 250
+    },
+    {
+      "id": "KB-4.1.2-03",
+      "title": "分离变量时遗漏的常数解",
+      "type": "性质",
+      "section_id": "4.1.2",
+      "section_title": "可分离变量的一阶微分方程",
+      "print_start": 249,
+      "print_end": 250
+    },
+    {
+      "id": "KB-4.1.3-01",
+      "title": "一阶线性方程",
+      "type": "概念",
+      "section_id": "4.1.3",
+      "section_title": "一阶线性微分方程",
+      "print_start": 250,
+      "print_end": 253
+    },
+    {
+      "id": "KB-4.1.3-02",
+      "title": "常数变易法",
+      "type": "方法",
+      "section_id": "4.1.3",
+      "section_title": "一阶线性微分方程",
+      "print_start": 250,
+      "print_end": 253
+    },
+    {
+      "id": "KB-4.1.3-03",
+      "title": "积分因子法",
+      "type": "方法",
+      "section_id": "4.1.3",
+      "section_title": "一阶线性微分方程",
+      "print_start": 250,
+      "print_end": 253
+    },
+    {
+      "id": "KB-4.1.3-04",
+      "title": "一阶线性方程通解公式",
+      "type": "公式",
+      "section_id": "4.1.3",
+      "section_title": "一阶线性微分方程",
+      "print_start": 250,
+      "print_end": 253
+    },
+    {
+      "id": "KB-4.1.4-01",
+      "title": "一阶齐次方程",
+      "type": "概念",
+      "section_id": "4.1.4",
+      "section_title": "可用变量代换法求解的一阶微分方程",
+      "print_start": 253,
+      "print_end": 257
+    },
+    {
+      "id": "KB-4.1.4-02",
+      "title": "Bernoulli方程",
+      "type": "概念",
+      "section_id": "4.1.4",
+      "section_title": "可用变量代换法求解的一阶微分方程",
+      "print_start": 253,
+      "print_end": 257
+    },
+    {
+      "id": "KB-4.1.4-03",
+      "title": "y/x代换",
+      "type": "方法",
+      "section_id": "4.1.4",
+      "section_title": "可用变量代换法求解的一阶微分方程",
+      "print_start": 253,
+      "print_end": 257
+    },
+    {
+      "id": "KB-4.1.4-04",
+      "title": "Bernoulli变量代换",
+      "type": "方法",
+      "section_id": "4.1.4",
+      "section_title": "可用变量代换法求解的一阶微分方程",
+      "print_start": 253,
+      "print_end": 257
+    },
+    {
+      "id": "KB-4.1.5-01",
+      "title": "不显含y的降阶",
+      "type": "方法",
+      "section_id": "4.1.5",
+      "section_title": "可降阶的高阶微分方程",
+      "print_start": 257,
+      "print_end": 260
+    },
+    {
+      "id": "KB-4.1.5-02",
+      "title": "不显含x的降阶",
+      "type": "方法",
+      "section_id": "4.1.5",
+      "section_title": "可降阶的高阶微分方程",
+      "print_start": 257,
+      "print_end": 260
+    },
+    {
+      "id": "KB-4.1.5-03",
+      "title": "逐次积分降阶",
+      "type": "方法",
+      "section_id": "4.1.5",
+      "section_title": "可降阶的高阶微分方程",
+      "print_start": 257,
+      "print_end": 260
+    },
+    {
+      "id": "KB-4.1.6-01",
+      "title": "微分方程建模",
+      "type": "方法",
+      "section_id": "4.1.6",
+      "section_title": "微分方程应用举例",
+      "print_start": 260,
+      "print_end": 265
+    },
+    {
+      "id": "KB-4.1.6-02",
+      "title": "增长衰减模型",
+      "type": "方法",
+      "section_id": "4.1.6",
+      "section_title": "微分方程应用举例",
+      "print_start": 260,
+      "print_end": 265
+    },
+    {
+      "id": "KB-4.1.6-03",
+      "title": "冷却模型",
+      "type": "方法",
+      "section_id": "4.1.6",
+      "section_title": "微分方程应用举例",
+      "print_start": 260,
+      "print_end": 265
+    },
+    {
+      "id": "KB-4.1.6-04",
+      "title": "混合与运动模型",
+      "type": "方法",
+      "section_id": "4.1.6",
+      "section_title": "微分方程应用举例",
+      "print_start": 260,
+      "print_end": 265
+    },
+    {
+      "id": "KB-4.2.1-01",
+      "title": "高阶线性方程",
+      "type": "概念",
+      "section_id": "4.2.1",
+      "section_title": "高阶线性微分方程举例",
+      "print_start": 267,
+      "print_end": 270
+    },
+    {
+      "id": "KB-4.2.1-02",
+      "title": "齐次与非齐次方程",
+      "type": "概念",
+      "section_id": "4.2.1",
+      "section_title": "高阶线性微分方程举例",
+      "print_start": 267,
+      "print_end": 270
+    },
+    {
+      "id": "KB-4.2.1-03",
+      "title": "振动方程建模",
+      "type": "方法",
+      "section_id": "4.2.1",
+      "section_title": "高阶线性微分方程举例",
+      "print_start": 267,
+      "print_end": 270
+    },
+    {
+      "id": "KB-4.2.2-01",
+      "title": "线性相关与线性无关",
+      "type": "概念",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-02",
+      "title": "基本解组",
+      "type": "概念",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-03",
+      "title": "平凡解与非平凡解",
+      "type": "概念",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-04",
+      "title": "线性微分算子",
+      "type": "概念",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-05",
+      "title": "Wronski行列式",
+      "type": "概念",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-06",
+      "title": "Wronski行列式的解组线性无关判别",
+      "type": "定理",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-07",
+      "title": "齐次方程解的叠加原理",
+      "type": "定理",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-08",
+      "title": "非齐次方程通解结构",
+      "type": "定理",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-09",
+      "title": "非齐次方程特解叠合原理",
+      "type": "定理",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.2-10",
+      "title": "线性方程初值解存在唯一性",
+      "type": "定理",
+      "section_id": "4.2.2",
+      "section_title": "线性微分方程解的结构",
+      "print_start": 270,
+      "print_end": 277
+    },
+    {
+      "id": "KB-4.2.3-01",
+      "title": "特征方程",
+      "type": "概念",
+      "section_id": "4.2.3",
+      "section_title": "高阶常系数线性齐次微分方程的解法",
+      "print_start": 277,
+      "print_end": 282
+    },
+    {
+      "id": "KB-4.2.3-02",
+      "title": "单实根对应解",
+      "type": "方法",
+      "section_id": "4.2.3",
+      "section_title": "高阶常系数线性齐次微分方程的解法",
+      "print_start": 277,
+      "print_end": 282
+    },
+    {
+      "id": "KB-4.2.3-03",
+      "title": "重实根对应解",
+      "type": "方法",
+      "section_id": "4.2.3",
+      "section_title": "高阶常系数线性齐次微分方程的解法",
+      "print_start": 277,
+      "print_end": 282
+    },
+    {
+      "id": "KB-4.2.3-04",
+      "title": "共轭复根对应解",
+      "type": "方法",
+      "section_id": "4.2.3",
+      "section_title": "高阶常系数线性齐次微分方程的解法",
+      "print_start": 277,
+      "print_end": 282
+    },
+    {
+      "id": "KB-4.2.4-01",
+      "title": "待定系数法",
+      "type": "方法",
+      "section_id": "4.2.4",
+      "section_title": "高阶常系数线性非齐次微分方程的解法",
+      "print_start": 282,
+      "print_end": 290
+    },
+    {
+      "id": "KB-4.2.4-02",
+      "title": "共振时特解乘x",
+      "type": "方法",
+      "section_id": "4.2.4",
+      "section_title": "高阶常系数线性非齐次微分方程的解法",
+      "print_start": 282,
+      "print_end": 290
+    },
+    {
+      "id": "KB-4.2.4-03",
+      "title": "常数变易法求特解",
+      "type": "方法",
+      "section_id": "4.2.4",
+      "section_title": "高阶常系数线性非齐次微分方程的解法",
+      "print_start": 282,
+      "print_end": 290
+    },
+    {
+      "id": "KB-4.2.5-01",
+      "title": "Euler方程",
+      "type": "概念",
+      "section_id": "4.2.5",
+      "section_title": "高阶变系数线性微分方程的求解问题",
+      "print_start": 290,
+      "print_end": 291
+    },
+    {
+      "id": "KB-4.2.5-02",
+      "title": "Euler方程变量代换",
+      "type": "方法",
+      "section_id": "4.2.5",
+      "section_title": "高阶变系数线性微分方程的求解问题",
+      "print_start": 290,
+      "print_end": 291
+    },
+    {
+      "id": "KB-4.3.1-01",
+      "title": "一阶线性微分方程组",
+      "type": "概念",
+      "section_id": "4.3.1",
+      "section_title": "线性微分方程组的基本概念",
+      "print_start": 293,
+      "print_end": 295
+    },
+    {
+      "id": "KB-4.3.1-02",
+      "title": "解向量",
+      "type": "概念",
+      "section_id": "4.3.1",
+      "section_title": "线性微分方程组的基本概念",
+      "print_start": 293,
+      "print_end": 295
+    },
+    {
+      "id": "KB-4.3.1-03",
+      "title": "初值条件",
+      "type": "概念",
+      "section_id": "4.3.1",
+      "section_title": "线性微分方程组的基本概念",
+      "print_start": 293,
+      "print_end": 295
+    },
+    {
+      "id": "KB-4.3.1-04",
+      "title": "矩阵函数的连续可导与可积",
+      "type": "概念",
+      "section_id": "4.3.1",
+      "section_title": "线性微分方程组的基本概念",
+      "print_start": 293,
+      "print_end": 295
+    },
+    {
+      "id": "KB-4.3.1-05",
+      "title": "矩阵函数求导与积分运算",
+      "type": "公式",
+      "section_id": "4.3.1",
+      "section_title": "线性微分方程组的基本概念",
+      "print_start": 293,
+      "print_end": 295
+    },
+    {
+      "id": "KB-4.3.1-06",
+      "title": "高阶方程化一阶方程组",
+      "type": "方法",
+      "section_id": "4.3.1",
+      "section_title": "线性微分方程组的基本概念",
+      "print_start": 293,
+      "print_end": 295
+    },
+    {
+      "id": "KB-4.3.2-01",
+      "title": "向量值函数的线性相关与无关",
+      "type": "概念",
+      "section_id": "4.3.2",
+      "section_title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302
+    },
+    {
+      "id": "KB-4.3.2-02",
+      "title": "解空间",
+      "type": "概念",
+      "section_id": "4.3.2",
+      "section_title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302
+    },
+    {
+      "id": "KB-4.3.2-03",
+      "title": "基本解组与基解矩阵",
+      "type": "概念",
+      "section_id": "4.3.2",
+      "section_title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302
+    },
+    {
+      "id": "KB-4.3.2-04",
+      "title": "向量值函数组的Wronski行列式",
+      "type": "概念",
+      "section_id": "4.3.2",
+      "section_title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302
+    },
+    {
+      "id": "KB-4.3.2-05",
+      "title": "方程组解的叠合性",
+      "type": "定理",
+      "section_id": "4.3.2",
+      "section_title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302
+    },
+    {
+      "id": "KB-4.3.2-06",
+      "title": "齐次方程组通解结构",
+      "type": "定理",
+      "section_id": "4.3.2",
+      "section_title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302
+    },
+    {
+      "id": "KB-4.3.2-07",
+      "title": "方程组解的线性无关判别",
+      "type": "定理",
+      "section_id": "4.3.2",
+      "section_title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302
+    },
+    {
+      "id": "KB-4.3.2-08",
+      "title": "非齐次方程组通解结构",
+      "type": "定理",
+      "section_id": "4.3.2",
+      "section_title": "线性微分方程组解的结构",
+      "print_start": 295,
+      "print_end": 302
+    },
+    {
+      "id": "KB-4.3.3-01",
+      "title": "消元法",
+      "type": "方法",
+      "section_id": "4.3.3",
+      "section_title": "常系数线性齐次微分方程组的求解方法",
+      "print_start": 302,
+      "print_end": 312
+    },
+    {
+      "id": "KB-4.3.3-02",
+      "title": "特征值特征向量法",
+      "type": "方法",
+      "section_id": "4.3.3",
+      "section_title": "常系数线性齐次微分方程组的求解方法",
+      "print_start": 302,
+      "print_end": 312
+    },
+    {
+      "id": "KB-4.3.3-03",
+      "title": "重特征值处理",
+      "type": "方法",
+      "section_id": "4.3.3",
+      "section_title": "常系数线性齐次微分方程组的求解方法",
+      "print_start": 302,
+      "print_end": 312
+    },
+    {
+      "id": "KB-4.3.4-01",
+      "title": "方程组常数变易法",
+      "type": "方法",
+      "section_id": "4.3.4",
+      "section_title": "常系数线性非齐次微分方程组的求解",
+      "print_start": 312,
+      "print_end": 313
+    },
+    {
+      "id": "KB-4.3.4-02",
+      "title": "方程组待定系数法",
+      "type": "方法",
+      "section_id": "4.3.4",
+      "section_title": "常系数线性非齐次微分方程组的求解",
+      "print_start": 312,
+      "print_end": 313
+    },
+    {
+      "id": "KB-4.3.4-03",
+      "title": "标准基解矩阵",
+      "type": "概念",
+      "section_id": "4.3.4",
+      "section_title": "常系数线性非齐次微分方程组的求解",
+      "print_start": 312,
+      "print_end": 313
+    },
+    {
+      "id": "KB-4.3.5-01",
+      "title": "耦合系统建模",
+      "type": "方法",
+      "section_id": "4.3.5",
+      "section_title": "微分方程组应用举例",
+      "print_start": 313,
+      "print_end": 318
+    },
+    {
+      "id": "KB-4.3.5-02",
+      "title": "解轨迹解释",
+      "type": "方法",
+      "section_id": "4.3.5",
+      "section_title": "微分方程组应用举例",
+      "print_start": 313,
+      "print_end": 318
+    },
+    {
+      "id": "KB-A.1-01",
+      "title": "参数曲线",
+      "type": "概念",
+      "section_id": "A.1",
+      "section_title": "函数的参数表示与极坐标表示",
+      "print_start": 323,
+      "print_end": 327
+    },
+    {
+      "id": "KB-A.1-02",
+      "title": "极坐标",
+      "type": "概念",
+      "section_id": "A.1",
+      "section_title": "函数的参数表示与极坐标表示",
+      "print_start": 323,
+      "print_end": 327
+    },
+    {
+      "id": "KB-A.1-03",
+      "title": "极坐标与直角坐标转换",
+      "type": "公式",
+      "section_id": "A.1",
+      "section_title": "函数的参数表示与极坐标表示",
+      "print_start": 323,
+      "print_end": 327
+    },
+    {
+      "id": "KB-A.1-04",
+      "title": "极坐标方程",
+      "type": "概念",
+      "section_id": "A.1",
+      "section_title": "函数的参数表示与极坐标表示",
+      "print_start": 323,
+      "print_end": 327
+    },
+    {
+      "id": "KB-A.1-05",
+      "title": "极坐标曲线描绘",
+      "type": "方法",
+      "section_id": "A.1",
+      "section_title": "函数的参数表示与极坐标表示",
+      "print_start": 323,
+      "print_end": 327
+    },
+    {
+      "id": "KB-A.2-01",
+      "title": "幂指数对数及三角函数图像",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-02",
+      "title": "半立方抛物线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-03",
+      "title": "箕舌线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-04",
+      "title": "概率曲线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-05",
+      "title": "悬链线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-06",
+      "title": "摆线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-07",
+      "title": "蔓叶线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-08",
+      "title": "星形线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-09",
+      "title": "心形线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-10",
+      "title": "笛卡儿叶形线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-11",
+      "title": "抛物线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-12",
+      "title": "阿基米德螺线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-13",
+      "title": "对数螺线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-14",
+      "title": "双曲螺线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-15",
+      "title": "双纽线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-16",
+      "title": "三叶与四叶玫瑰线",
+      "type": "概念",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.2-17",
+      "title": "曲线参数表示",
+      "type": "方法",
+      "section_id": "A.2",
+      "section_title": "常见曲线及其方程",
+      "print_start": 327,
+      "print_end": 334
+    },
+    {
+      "id": "KB-A.3-01",
+      "title": "和差公式",
+      "type": "公式",
+      "section_id": "A.3",
+      "section_title": "常用的三角函数公式",
+      "print_start": 334,
+      "print_end": 335
+    },
+    {
+      "id": "KB-A.3-02",
+      "title": "倍角与半角公式",
+      "type": "公式",
+      "section_id": "A.3",
+      "section_title": "常用的三角函数公式",
+      "print_start": 334,
+      "print_end": 335
+    },
+    {
+      "id": "KB-A.3-03",
+      "title": "积化和差与和差化积",
+      "type": "公式",
+      "section_id": "A.3",
+      "section_title": "常用的三角函数公式",
+      "print_start": 334,
+      "print_end": 335
+    },
+    {
+      "id": "KB-A.4-01",
+      "title": "反正弦主值",
+      "type": "概念",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-02",
+      "title": "反余弦主值",
+      "type": "概念",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-03",
+      "title": "反正切主值",
+      "type": "概念",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-04",
+      "title": "反余切主值",
+      "type": "概念",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-05",
+      "title": "反正割与反余割",
+      "type": "概念",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-06",
+      "title": "反三角函数的定义域与值域",
+      "type": "性质",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-07",
+      "title": "反三角函数互余关系",
+      "type": "公式",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-08",
+      "title": "反三角函数奇偶关系",
+      "type": "公式",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-09",
+      "title": "反三角函数倒数关系",
+      "type": "公式",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.4-10",
+      "title": "反三角函数转化关系",
+      "type": "公式",
+      "section_id": "A.4",
+      "section_title": "反三角函数定义及其图形",
+      "print_start": 335,
+      "print_end": 338
+    },
+    {
+      "id": "KB-A.5-01",
+      "title": "虚数单位",
+      "type": "概念",
+      "section_id": "A.5",
+      "section_title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340
+    },
+    {
+      "id": "KB-A.5-02",
+      "title": "复数的实部与虚部",
+      "type": "概念",
+      "section_id": "A.5",
+      "section_title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340
+    },
+    {
+      "id": "KB-A.5-03",
+      "title": "纯虚数",
+      "type": "概念",
+      "section_id": "A.5",
+      "section_title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340
+    },
+    {
+      "id": "KB-A.5-04",
+      "title": "复数相等",
+      "type": "概念",
+      "section_id": "A.5",
+      "section_title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340
+    },
+    {
+      "id": "KB-A.5-05",
+      "title": "共轭复数",
+      "type": "概念",
+      "section_id": "A.5",
+      "section_title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340
+    },
+    {
+      "id": "KB-A.5-06",
+      "title": "复数加减乘除",
+      "type": "公式",
+      "section_id": "A.5",
+      "section_title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340
+    },
+    {
+      "id": "KB-A.5-07",
+      "title": "复数运算律",
+      "type": "性质",
+      "section_id": "A.5",
+      "section_title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340
+    },
+    {
+      "id": "KB-A.5-08",
+      "title": "共轭运算性质",
+      "type": "性质",
+      "section_id": "A.5",
+      "section_title": "复数及其运算",
+      "print_start": 338,
+      "print_end": 340
+    },
+    {
+      "id": "KB-A.6-01",
+      "title": "常用积分公式分类",
+      "type": "公式",
+      "section_id": "A.6",
+      "section_title": "简明积分表",
+      "print_start": 340,
+      "print_end": 346
+    },
+    {
+      "id": "KB-A.6-02",
+      "title": "按结构检索积分表",
+      "type": "方法",
+      "section_id": "A.6",
+      "section_title": "简明积分表",
+      "print_start": 340,
+      "print_end": 346
+    },
+    {
+      "id": "KB-A.6-03",
+      "title": "求导验证原函数",
+      "type": "方法",
+      "section_id": "A.6",
+      "section_title": "简明积分表",
+      "print_start": 340,
+      "print_end": 346
+    }
+  ],
+  "visuals": [
+    {
+      "title": "从离散近似走向连续变化",
+      "section_id": "0"
+    },
+    {
+      "title": "集合运算实验台",
+      "section_id": "1.1.1"
+    },
+    {
+      "title": "区间与邻域数轴",
+      "section_id": "1.2.1"
+    },
+    {
+      "title": "绝对值与三角不等式",
+      "section_id": "1.1.1"
+    },
+    {
+      "title": "上界与上确界挑战",
+      "section_id": "1.1.2"
+    },
+    {
+      "title": "有理数缺口与实数完备性",
+      "section_id": "1.1.2"
+    },
+    {
+      "title": "映射箭头编辑器",
+      "section_id": "1.1.3"
+    },
+    {
+      "title": "函数输入输出与图像",
+      "section_id": "1.1.3"
+    },
+    {
+      "title": "Dirichlet函数的可视化边界",
+      "section_id": "1.1.3"
+    },
+    {
+      "title": "线性与非线性变化率实验",
+      "section_id": "1.1.4"
+    },
+    {
+      "title": "复合映射流水线",
+      "section_id": "1.1.5"
+    },
+    {
+      "title": "反函数镜像与水平线检验",
+      "section_id": "1.1.6"
+    },
+    {
+      "title": "基本初等函数与双曲函数图谱",
+      "section_id": "1.1.7"
+    },
+    {
+      "title": "ε-N数列极限实验",
+      "section_id": "1.2.1"
+    },
+    {
+      "title": "ε-N反例挑战",
+      "section_id": "1.2.1"
+    },
+    {
+      "title": "子列抽取器",
+      "section_id": "1.2.1"
+    },
+    {
+      "title": "收敛数列性质与逆命题",
+      "section_id": "1.2.2"
+    },
+    {
+      "title": "夹逼准则三数列",
+      "section_id": "1.2.3"
+    },
+    {
+      "title": "单调有界与递推收敛",
+      "section_id": "1.2.3"
+    },
+    {
+      "title": "闭区间套与子列构造",
+      "section_id": "1.2.3"
+    },
+    {
+      "title": "Cauchy尾项距离矩阵",
+      "section_id": "1.2.3"
+    },
+    {
+      "title": "ε-δ函数极限实验",
+      "section_id": "1.3.1"
+    },
+    {
+      "title": "左右极限与点值分离",
+      "section_id": "1.3.1"
+    },
+    {
+      "title": "趋于无穷与水平渐近",
+      "section_id": "1.3.1"
+    },
+    {
+      "title": "函数极限运算实验",
+      "section_id": "1.3.2"
+    },
+    {
+      "title": "sin(x)/x几何夹逼",
+      "section_id": "1.3.3"
+    },
+    {
+      "title": "指数型重要极限",
+      "section_id": "1.3.3"
+    },
+    {
+      "title": "Heine归结与路径挑战",
+      "section_id": "1.3.4"
+    },
+    {
+      "title": "无穷小与有界振荡的乘积",
+      "section_id": "1.4.1"
+    },
+    {
+      "title": "无穷小比阶实验",
+      "section_id": "1.4.2"
+    },
+    {
+      "title": "等价替换与相消陷阱",
+      "section_id": "1.4.3"
+    },
+    {
+      "title": "无界与无穷大的区别",
+      "section_id": "1.4.4"
+    },
+    {
+      "title": "连续与三类间断点",
+      "section_id": "1.5.1"
+    },
+    {
+      "title": "连续函数运算与定义域",
+      "section_id": "1.5.2"
+    },
+    {
+      "title": "最值与闭区间条件",
+      "section_id": "1.5.3"
+    },
+    {
+      "title": "介值零点与二分法",
+      "section_id": "1.5.3"
+    },
+    {
+      "title": "连续与一致连续双点实验",
+      "section_id": "1.5.4"
+    },
+    {
+      "title": "压缩映射蛛网与误差界",
+      "section_id": "1.5.5"
+    },
+    {
+      "title": "割线趋于切线",
+      "section_id": "2.1.1"
+    },
+    {
+      "title": "左右导数与尖点",
+      "section_id": "2.1.1"
+    },
+    {
+      "title": "切线法线绘制台",
+      "section_id": "2.1.2"
+    },
+    {
+      "title": "放大镜下的可导性",
+      "section_id": "2.1.3"
+    },
+    {
+      "title": "位置速度加速度联动",
+      "section_id": "2.1.4"
+    },
+    {
+      "title": "乘积求导面积分解",
+      "section_id": "2.2.1"
+    },
+    {
+      "title": "链式法则传动台",
+      "section_id": "2.2.2"
+    },
+    {
+      "title": "反函数斜率互倒",
+      "section_id": "2.2.3"
+    },
+    {
+      "title": "求导表达式结构树",
+      "section_id": "2.2.4"
+    },
+    {
+      "title": "函数及多阶导数联动",
+      "section_id": "2.2.5"
+    },
+    {
+      "title": "隐函数曲线与切线",
+      "section_id": "2.2.6"
+    },
+    {
+      "title": "参数曲线运动与导数",
+      "section_id": "2.2.7"
+    },
+    {
+      "title": "相关变化率场景",
+      "section_id": "2.2.8"
+    },
+    {
+      "title": "增量与微分误差分解",
+      "section_id": "2.3.1"
+    },
+    {
+      "title": "微分形式不变性变量替换",
+      "section_id": "2.3.2"
+    },
+    {
+      "title": "高阶微分的变量依赖",
+      "section_id": "2.3.3"
+    },
+    {
+      "title": "线性近似与误差传播",
+      "section_id": "2.3.4"
+    },
+    {
+      "title": "驻点极值与反例",
+      "section_id": "2.4.1"
+    },
+    {
+      "title": "Rolle定理条件开关",
+      "section_id": "2.4.2"
+    },
+    {
+      "title": "Lagrange中值定理平行切线",
+      "section_id": "2.4.2"
+    },
+    {
+      "title": "Cauchy中值定理参数曲线",
+      "section_id": "2.4.2"
+    },
+    {
+      "title": "辅助函数构造与中值证明",
+      "section_id": "2.4.2"
+    },
+    {
+      "title": "L'Hospital适用性判别",
+      "section_id": "2.4.3"
+    },
+    {
+      "title": "Taylor多项式逐阶逼近",
+      "section_id": "2.5.1"
+    },
+    {
+      "title": "Taylor余项与误差上界",
+      "section_id": "2.5.1"
+    },
+    {
+      "title": "Maclaurin常用公式图谱",
+      "section_id": "2.5.2"
+    },
+    {
+      "title": "相消极限的逐阶展开",
+      "section_id": "2.5.3"
+    },
+    {
+      "title": "导数符号与单调区间",
+      "section_id": "2.6.1"
+    },
+    {
+      "title": "极值一阶与二阶判别",
+      "section_id": "2.6.2"
+    },
+    {
+      "title": "最优化约束实验",
+      "section_id": "2.6.3"
+    },
+    {
+      "title": "凹凸拐点与切线位置",
+      "section_id": "2.6.4"
+    },
+    {
+      "title": "函数描图与渐近线",
+      "section_id": "2.6.4"
+    },
+    {
+      "title": "曲边面积与运动累积",
+      "section_id": "3.1.1"
+    },
+    {
+      "title": "Riemann和自由分割",
+      "section_id": "3.1.2"
+    },
+    {
+      "title": "有向面积与积分符号",
+      "section_id": "3.1.2"
+    },
+    {
+      "title": "可积性与Darboux上下和探索",
+      "section_id": "3.1.3"
+    },
+    {
+      "title": "积分性质拼接实验",
+      "section_id": "3.1.4"
+    },
+    {
+      "title": "积分中值定理等面积矩形",
+      "section_id": "3.1.4"
+    },
+    {
+      "title": "原函数差与面积",
+      "section_id": "3.2.1"
+    },
+    {
+      "title": "变上限积分的增长率",
+      "section_id": "3.2.2"
+    },
+    {
+      "title": "原函数族竖直平移",
+      "section_id": "3.2.3"
+    },
+    {
+      "title": "换元积分的区间变形",
+      "section_id": "3.3.1"
+    },
+    {
+      "title": "积分奇偶与区间对称",
+      "section_id": "3.3.1"
+    },
+    {
+      "title": "分部积分的乘积拆分",
+      "section_id": "3.3.2"
+    },
+    {
+      "title": "积分方法结构分类",
+      "section_id": "3.3.3"
+    },
+    {
+      "title": "微元法建模工作台",
+      "section_id": "3.4.1"
+    },
+    {
+      "title": "平面面积与截面体积",
+      "section_id": "3.4.2"
+    },
+    {
+      "title": "弧长的折线逼近",
+      "section_id": "3.4.2"
+    },
+    {
+      "title": "变力做功与液体压力",
+      "section_id": "3.4.3"
+    },
+    {
+      "title": "无穷限积分截断实验",
+      "section_id": "3.5.1"
+    },
+    {
+      "title": "双侧无穷积分与主值区别",
+      "section_id": "3.5.1"
+    },
+    {
+      "title": "瑕积分与内部奇点",
+      "section_id": "3.5.2"
+    },
+    {
+      "title": "比较判别与尾部主导项",
+      "section_id": "3.5.3"
+    },
+    {
+      "title": "绝对收敛与振荡抵消",
+      "section_id": "3.5.3"
+    },
+    {
+      "title": "瑕点阶数比较",
+      "section_id": "3.5.4"
+    },
+    {
+      "title": "Gamma函数积分与递推",
+      "section_id": "3.5.5"
+    },
+    {
+      "title": "方向场与初值解曲线",
+      "section_id": "4.1.1"
+    },
+    {
+      "title": "分离变量与遗漏常数解",
+      "section_id": "4.1.2"
+    },
+    {
+      "title": "一阶线性方程解族",
+      "section_id": "4.1.3"
+    },
+    {
+      "title": "变量代换化简器",
+      "section_id": "4.1.4"
+    },
+    {
+      "title": "降阶方程状态转换",
+      "section_id": "4.1.5"
+    },
+    {
+      "title": "增长冷却与混合模型",
+      "section_id": "4.1.6"
+    },
+    {
+      "title": "质量弹簧阻尼振动",
+      "section_id": "4.2.1"
+    },
+    {
+      "title": "线性解空间叠加实验",
+      "section_id": "4.2.2"
+    },
+    {
+      "title": "Wronski行列式与基本解组",
+      "section_id": "4.2.2"
+    },
+    {
+      "title": "特征根与解曲线形态",
+      "section_id": "4.2.3"
+    },
+    {
+      "title": "受迫振动与共振",
+      "section_id": "4.2.4"
+    },
+    {
+      "title": "待定系数与乘x规则",
+      "section_id": "4.2.4"
+    },
+    {
+      "title": "Euler方程的坐标变换",
+      "section_id": "4.2.5"
+    },
+    {
+      "title": "高阶方程到一阶系统",
+      "section_id": "4.3.1"
+    },
+    {
+      "title": "基本解矩阵与线性组合",
+      "section_id": "4.3.2"
+    },
+    {
+      "title": "二维线性系统相轨迹",
+      "section_id": "4.3.3"
+    },
+    {
+      "title": "非齐次系统的外力响应",
+      "section_id": "4.3.4"
+    },
+    {
+      "title": "耦合系统动态演示",
+      "section_id": "4.3.5"
+    },
+    {
+      "title": "参数与极坐标联动",
+      "section_id": "A.1"
+    },
+    {
+      "title": "常见曲线生成器",
+      "section_id": "A.2"
+    },
+    {
+      "title": "三角公式单位圆演示",
+      "section_id": "A.3"
+    },
+    {
+      "title": "反三角主值与限制定义域",
+      "section_id": "A.4"
+    },
+    {
+      "title": "复数运算的几何辅助视图",
+      "section_id": "A.5"
+    },
+    {
+      "title": "积分公式验证器",
+      "section_id": "A.6"
+    },
+    {
+      "title": "抛物镜反射聚光",
+      "section_id": "2.1.2"
+    },
+    {
+      "title": "漏斗与水桶的相关变化率",
+      "section_id": "2.2.8"
+    },
+    {
+      "title": "最短运输路径与折射模型",
+      "section_id": "2.6.3"
+    },
+    {
+      "title": "Dirichlet函数的取样任意性",
+      "section_id": "3.1.3"
+    },
+    {
+      "title": "带权积分中值演示",
+      "section_id": "3.1.4"
+    }
+  ]
+}
