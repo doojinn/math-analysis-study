@@ -10,8 +10,32 @@ for file in (root / 'web').iterdir():
     shutil.copyfile(file, dist / file.name)
 source = root / 'output' / 'textbook_scan'
 catalog = json.loads((root / 'catalog.json').read_text(encoding='utf-8'))
+catalog['sourceQuestions'] = [] if args.public else [
+    ['3.5.3','下列反常积分收敛的是哪一个？',
+     ['∫₀^∞ dx/√(x²+1)','∫₁^∞ (ln x)/x² dx','∫₀¹ dx/x','∫₀^∞ x/(1+x²) dx'],
+     1,'第二项分部积分后收敛。第一、四项在无穷远处与 1/x 同阶，第三项在 0 处发散。',
+     'practice','冯建轩《考研数学66000》· PDF 第 2039 页 · 原题 1201'],
+    ['3.5.4','下列广义积分发散的是哪一个？',
+     ['∫₀¹ x^(−0.5) dx','∫₁^∞ x^(−1.5) dx','∫₀¹ dx/x','∫₁^∞ x^(−1.1) dx'],
+     2,'第三项的截断积分是 −ln ε，ε 趋于 0 时趋于正无穷。',
+     'practice','冯建轩《考研数学66000》· PDF 第 2039 页 · 原题 1203'],
+]
 catalog['pages'] = [] if args.public else [
     {'pdf_page': row['pdf_page'], 'text': row['text']}
     for row in map(json.loads, (source/'pages.jsonl').read_text(encoding='utf-8').splitlines())
 ]
 (dist/'data.json').write_text(json.dumps(catalog,ensure_ascii=False),encoding='utf-8')
+if not args.public:
+    import pypdfium2
+    images = dist / 'book'
+    images.mkdir(exist_ok=True)
+    with pypdfium2.PdfDocument(str(root/'数分上教材.pdf')) as book:
+        for index, page in enumerate(book, 1):
+            target = images / f'{index}.jpg'
+            if not target.exists():
+                bitmap = page.render(scale=2)
+                bitmap.to_pil().convert('RGB').save(target, quality=89, optimize=True)
+                bitmap.close()
+            page.close()
+elif (dist/'book').exists():
+    shutil.rmtree(dist/'book')

@@ -5,12 +5,13 @@
 在项目根目录运行：
 
 ```powershell
+python -m pip install pypdfium2 pillow
 python build.py
 python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-浏览器打开 http://127.0.0.1:8765。默认构建从本地 `output/textbook_scan/pages.jsonl` 读取 390 页 OCR 校对稿。正文以网页文字呈现，数学公式仍需逐页校对。
+浏览器打开 http://127.0.0.1:8765。本地构建生成 390 张可放大、翻页的原书页面，并从 `output/textbook_scan/pages.jsonl` 加载可展开的文字校对稿。原书 PDF 更新后请重新生成 `dist/book`。
 
 `python build.py --public` 会生成可发布的静态版本。该版本包含自编练习、交互演示、目录和知识索引，完整教材 OCR 保存在本地。Netlify 配置使用这个构建命令。公开全文前需明确教材授权并完成校对。
 
-本版填空接受数值和分数，单选按标准答案判定。AI 助教入口用于展示后续范围。
+本版练习按章节、知识点和题组筛选。填空接受数值和分数，单选按标准答案判定。来自指定题库的题目附原题号和 PDF 页码。AI 助教入口用于展示后续范围。

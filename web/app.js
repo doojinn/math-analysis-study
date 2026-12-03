@@ -1,3 +1,4 @@
+import {extra} from './questions.js';
 const main=document.querySelector('#main'),side=document.querySelector('#side');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chapters=['绪论','函数、极限、连续','一元函数微分学及其应用','一元函数积分学及其应用','常微分方程','附录'];
@@ -28,6 +29,7 @@ const Q=[
 ['3.1.2','常数函数 f(x)=2 在 [0,3] 上的定积分是多少？',null,'6','矩形面积为 2×3=6。'],
 ['3.1.3','闭区间上的连续函数是否一定黎曼可积？',['是','否'],0,'这是闭区间连续函数的可积性定理。'],
 ['4.1.1','方程 y″+y=0 的阶数是多少？',null,'2','方程中最高阶导数是二阶。']];
+Q.push(...extra);
 const hero=(t,d='')=>`<div class="hero"><span class="tag">工科数学分析基础 · 上册</span><h1>${t}</h1><p>${d}</p></div>`;
 const lab=(i)=>`<article><h2>${labs[i][0]}</h2><p>${labs[i][1]}</p><div data-lab="${i}"></div></article>`;
 const num=(name,min,max,value,step=1)=>`<label>${name} <input type="range" min="${min}" max="${max}" value="${value}" step="${step}"></label>`;
@@ -60,7 +62,8 @@ function initLab(box){
 function parseNumber(s){const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*\/\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?$/.exec(s.trim().replaceAll('−','-'));return m?Number(m[1])/Number(m[2]??1):NaN;}
 try {
 const response=await fetch('data.json');if(!response.ok)throw Error();
-const {sections,knowledge,visuals,pages}=await response.json();
+const {sections,knowledge,visuals,pages,sourceQuestions=[]}=await response.json();
+Q.push(...sourceQuestions);
 side.innerHTML='<h2>教材目录</h2>'+chapters.map((name,i)=>`<details><summary>${esc(name)}</summary>${sections.filter(s=>s.id.split('.')[0]===(i===5?'A':String(i))).map(s=>`<a href="#text/${s.id}">${esc(s.title)}</a>`).join('')}</details>`).join('');
 function show(){
  const [view,id]=location.hash.slice(1).split('/');
@@ -73,19 +76,34 @@ function show(){
   const filter=()=>{const found=knowledge.filter(k=>(!section||section.id===k.section_id)&&(!type.value||k.type===type.value)&&[k.title,k.section_title,k.id,notes[k.title]].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()));main.querySelector('#count').textContent=found.length+' 项';main.querySelector('#cards').innerHTML=found.map(k=>`<div class="card"><div class="tag">${esc(k.type)}</div><h3>${esc(k.title)}</h3>${Object.hasOwn(notes,k.title)?'<p>'+esc(notes[k.title])+'</p>':''}<p>印刷页 ${k.print_start}–${k.print_end}</p><a href="#text/${k.section_id}">查看教材</a></div>`).join('');};
   query.oninput=type.onchange=filter;filter();
  }else if(tab==='quiz'){
-  main.innerHTML=hero('练习题库','从基础填空与单选开始。以下为首版自编题。')+`<label>知识点 <select id="topic"><option value="">全部</option>${[...new Set(Q.map(q=>q[0]))].map(s=>`<option value="${s}">${esc(sections.find(x=>x.id===s)?.title||s)}</option>`).join('')}</select></label><div id="questions"></div>`;
-  const topic=main.querySelector('#topic');topic.value=Q.some(q=>q[0]===id)?id:'';
-  function drawQuestions(){main.querySelector('#questions').innerHTML=Q.map(([s,stem,choices],j)=>topic.value&&topic.value!==s?'':`<article><form data-q="${j}"><h3>${esc(stem)}</h3>${choices?choices.map((c,k)=>`<label><input type="radio" name="answer" value="${k}" required> ${esc(c)}</label><br>`).join(''):'<label>答案 <input name="answer" required inputmode="decimal" placeholder="数字或分数"></label>'}<p><button>提交答案</button> <button type="reset">重答</button></p><p class="result" aria-live="polite"></p></form></article>`).join('');
-   main.querySelectorAll('form').forEach(form=>{form.onsubmit=e=>{e.preventDefault();const q=Q[Number(form.dataset.q)],v=new FormData(form).get('answer');const value=q[2]?Number(v):parseNumber(v);form.querySelector('.result').textContent=!Number.isFinite(value)?'请输入有效的数字或分数。':(value===Number(q[3])?'正确。':'答案有误。')+q[4];};form.onreset=()=>form.querySelector('.result').textContent='';});}
-  topic.onchange=drawQuestions;drawQuestions();
+  main.innerHTML=hero('练习题库','按章节或知识点练习。题目采用统一编号。')+`<div class="controls"><label>题组 <select id="mode"><option value="practice">章节练习</option><option value="test">章节测试</option><option value="unit">单元综合</option></select></label><label>章节 <select id="chapter">${chapters.slice(1,5).map((s,i)=>`<option value="${i+1}">${s}</option>`).join('')}</select></label><label>知识点 <select id="topic"></select></label></div><p id="quizCount" aria-live="polite"></p><div id="questions"></div>`;
+  const topic=main.querySelector('#topic'),chapter=main.querySelector('#chapter'),mode=main.querySelector('#mode');
+  chapter.value=/^[1-4]\./.test(id??'')?id[0]:'1';
+  function updateTopics(preferred=''){const ids=[...new Set(Q.map(q=>q[0]))].filter(s=>s.startsWith(chapter.value+'.'));topic.innerHTML='<option value="">全章</option>'+ids.map(s=>`<option value="${s}">${esc(sections.find(x=>x.id===s)?.title||s)}</option>`).join('');topic.value=ids.includes(preferred)?preferred:'';drawQuestions();}
+  function drawQuestions(){
+   const selected=Q.map((q,j)=>({q,j})).filter(({q:[s,,,,,kind='practice']})=>s.startsWith(chapter.value+'.')&&(!topic.value||topic.value===s)&&kind===mode.value);
+   main.querySelector('#quizCount').textContent=selected.length?`本组 ${selected.length} 题`:'此范围暂无题目，请切换知识点或题组。';
+   main.querySelector('#questions').innerHTML=selected.map(({q:[,stem,choices],j})=>`<article><form data-q="${j}"><span class="tag">第 ${String(j+1).padStart(3,'0')} 题 · ${choices?'单选':'填空'}</span><h3>${esc(stem)}</h3>${choices?choices.map((c,k)=>`<label><input type="radio" name="answer" value="${k}" required> ${'ABCD'[k]}. ${esc(c)}</label><br>`).join(''):'<label>答案 <input name="answer" required inputmode="decimal" placeholder="数字或分数"></label>'}<p><button>提交答案</button> <button type="reset">重答</button></p><p class="result" aria-live="polite"></p></form></article>`).join('');
+   main.querySelectorAll('form').forEach(form=>{
+    const q=Q[Number(form.dataset.q)];
+    if(q[6]){const source=document.createElement('p');source.className='note';source.textContent=q[6];form.append(source);}
+    form.onsubmit=e=>{e.preventDefault();const v=new FormData(form).get('answer');const value=q[2]?Number(v):parseNumber(v), correct=q[2]?value===q[3]:Math.abs(value-Number(q[3]))<=1e-9;form.querySelector('.result').textContent=!Number.isFinite(value)?'请输入有效的数字或分数。':(correct?'正确。':'答案有误。')+q[4];};
+    form.onreset=()=>form.querySelector('.result').textContent='';
+   });
+  }
+  chapter.onchange=()=>updateTopics();topic.onchange=mode.onchange=drawQuestions;updateTopics(id);
  }else if(tab==='ai'){main.innerHTML=hero('AI 助教','后续接入讲解、提示、出题与批改。')+'<article>当前可通过教材、交互演示和练习解析学习。</article>';}
  else if(!section){main.innerHTML=hero('把数学分析动起来','沿教材目录阅读，用参数、图形和反例探索抽象概念。')+'<div class="grid">'+labs.map((l,i)=>`<div class="card"><h3>${l[0]}</h3><p>${l[1]}</p><a href="#text/${l[2]}">开始探索</a></div>`).join('')+'</div>';}
  else{
   const local=pages.filter(p=>p.pdf_page>=section.pdf_start&&p.pdf_page<=section.pdf_end);
   const proposals=visuals.filter(v=>v.section_id===id);
   main.innerHTML=hero(esc(section.title),`印刷页 ${section.print_start}–${section.print_end} · 教材小节 ${section.id}`)+`<p><a href="#kb/${id}">查看相关知识</a> ${Q.some(q=>q[0]===id)?` · <a href="#quiz/${id}">做相关练习</a>`:''} · <a href="#read/${id}">按 PDF 页码读全书</a></p>`+labs.map((l,i)=>l[2]===id?lab(i):'').join('')+(proposals.length?`<article><details><summary>本节交互设计清单</summary><ul>${proposals.map(v=>'<li>'+esc(v.title)+'</li>').join('')}</ul></details></article>`:'')+
-  (view==='read'&&pages.length?`<article><label>PDF 页码 <input id="page" type="number" min="1" max="${pages.length}" value="${section.pdf_start}"></label> <button id="prev">上一页</button> <button id="next">下一页</button><div id="pageText" class="ocr"></div></article>`:`<article><h2>教材正文</h2><p class="note">${local.length?'本地 OCR 校对稿。公式、上下标和跨页顺序仍需核对。':'正文可在本地完整扫描预览中查看。'}</p>${local.map(p=>`<details ${p===local[0]?'open':''}><summary>PDF 第 ${p.pdf_page} 页</summary><p class="ocr">${esc(p.text)}</p></details>`).join('')}</article>`);
-  const p=main.querySelector('#page');if(p){const display=()=>{const record=pages.find(x=>x.pdf_page===Number(p.value));main.querySelector('#pageText').textContent=record?.text??'请输入有效页码。';};p.oninput=display;main.querySelector('#prev').onclick=()=>{p.value=Math.max(1,Number(p.value)-1);display();};main.querySelector('#next').onclick=()=>{p.value=Math.min(pages.length,Number(p.value)+1);display();};display();}
+  (local.length?`<article class="reader"><h2>教材阅读</h2><div class="controls"><button id="prev">上一页</button><label>PDF 页码 <input id="page" type="number" min="${view==='read'?1:section.pdf_start}" max="${view==='read'?pages.length:section.pdf_end}" value="${section.pdf_start}"></label><button id="next">下一页</button><label><input id="large" type="checkbox"> 放大原页</label></div><div class="book-paper" id="pageImage"></div><details><summary>查看可复制文字和 OCR 校对提示</summary><p class="note">文字识别可能错读符号或打乱行序。公式和插图以原书页为准。</p><div id="pageText" class="ocr"></div></details></article>`:'<article>教材原页可在本地阅读。</article>');
+  const p=main.querySelector('#page');if(p){
+   const low=Number(p.min),high=Number(p.max),paper=main.querySelector('#pageImage');
+   const display=()=>{const n=Number(p.value),record=Number.isInteger(n)&&n>=low&&n<=high?pages[n-1]:null;paper.innerHTML=record?`<img src="book/${n}.jpg" alt="教材原书 PDF 第 ${n} 页，含原始图文和公式">`:'<p role="status">请输入当前阅读范围内的页码。</p>';main.querySelector('#pageText').textContent=record?.text??'';main.querySelector('#prev').disabled=n<=low;main.querySelector('#next').disabled=n>=high;};
+   p.oninput=display;main.querySelector('#prev').onclick=()=>{p.value=Math.max(low,(Number(p.value)||low)-1);display();};main.querySelector('#next').onclick=()=>{p.value=Math.min(high,(Number(p.value)||low)+1);display();};main.querySelector('#large').onchange=e=>paper.classList.toggle('large',e.target.checked);display();
+  }
  }
  main.querySelectorAll('[data-lab]').forEach(initLab);
  window.scrollTo(0,0);
