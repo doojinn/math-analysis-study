@@ -9,12 +9,16 @@ with sync_playwright() as p:
  L=page.locator
  L('.portal a[href="#kb"]').click()
  L('.atlas').wait_for()
- assert L('[data-node]').count()==528
- assert L('.atlas line').count()==582
+ assert L('[data-node]').count()==431
+ assert L('.atlas line').count()==640
  assert page.evaluate("""async()=>{const {excerpt}=await import('./network.js');return (await (await fetch('data.json')).json()).sections.every(s=>excerpt(s.id).textContent.trim())}""")
- L('[data-node=c2] circle').click()
- L('[data-node="2.5.1"] circle').click()
- L('[data-node^="KB-2.5.1-"] circle').first.click()
+ L('.atlas text').first.click()
+ L('.path').click()
+ L('.network input').fill('泰勒')
+ L('.matches button').first.click()
+ assert '最短关联路径' in L('.info').inner_text()
+ L('.info button').last.click()
+ L('.info summary').first.click()
  assert L('.info .lesson').inner_text()
  L('.network input').fill('泰勒')
  L('.matches button').last.click()

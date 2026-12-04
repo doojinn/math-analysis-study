@@ -150,7 +150,7 @@ export function tutor(root,section,k,sections,knowledge){
    ready=config.ready;code.hidden=!config.locked;code.required=!!config.locked
    model.textContent=ready?(config.model||config.provider||'已配置')+' ↻':'重新检查配置'
    model.title=(config.provider||'')+' · 重新检查配置'
-   if(!ready)status.textContent=config.error||'助教尚未配置'
+   if(!ready)status.textContent=config.locked?'线上助教尚未启用，请联系站点管理员配置模型服务和访问码。':config.error||'助教尚未配置'
   }catch{
    ready=false;model.textContent='重新检查配置';status.textContent='无法连接助教服务。'
    if(['localhost','127.0.0.1'].includes(location.hostname)){

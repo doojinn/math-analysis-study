@@ -120,3 +120,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:1100px){.atlas{grid-template-columns:1fr}.info{height:280px}}
 
 .network:fullscreen{overflow:auto}.network:fullscreen .atlas>svg,.network:fullscreen .info{height:80vh}
+.atlas{grid-template-columns:minmax(0,1fr) minmax(260px,30%)}.atlas line{stroke:#9aafc5;stroke-width:1}.atlas .linked{stroke:#2671b4;stroke-width:2}.atlas .faint{opacity:.14}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 14px 0;font-size:13px}
+.info small{display:block;color:#576f85;font-size:12px}.info .path{background:#eaf3fc}.info details,.info p{font-size:14px}
+.card button[data-locate]{background:white;color:#003d85;font-size:14px;padding:4px 8px}
+.atlas text{stroke-width:4px;cursor:pointer}.atlas text:hover{fill:#005fbe}
+@media(max-width:1100px){.atlas{grid-template-columns:1fr}.network:fullscreen .info{height:30vh}.network:fullscreen .atlas>svg{height:48vh}}
+
