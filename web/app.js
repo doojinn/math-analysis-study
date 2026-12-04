@@ -1,5 +1,5 @@
 import {network} from './network.js';
-import {tutor} from './tutor.js';
+import {tutor,leaveTutor} from './tutor.js';
 import {home,scoreQuestions} from './portal.js';
 import {mountMotion} from './motion.js';
 import {mountExperiment} from './experiments.js';
@@ -174,10 +174,12 @@ function directory(tab,id){
  });
 }
 function show(){
+ leaveTutor();
  const [view,id]=location.hash.slice(1).split('/');
  const tab=!view||view==='home'?'home':['kb','quiz','ai'].includes(view)?view:'text';
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const section=sections.find(s=>s.id===id);
+ document.body.classList.toggle('chat-page',tab==='ai');
  document.body.classList.toggle('landing',tab==='home');
  if(tab==='home'){home(main);window.scrollTo(0,0);return}
  directory(tab,id);
@@ -207,7 +209,7 @@ function show(){
   mode.onchange=()=>{quizMode=mode.value;drawQuestions()};updateTopics(id);
   }else if(tab==='ai'){
  main.innerHTML=hero('AI 助教',scope||'从左侧选择小节，或直接提出数学分析问题。');
- tutor(main,section,knowledge.find(k=>k.section_id===id&&k.id===location.hash.split('/')[2]));
+ tutor(main,section,knowledge.find(k=>k.section_id===id&&k.id===location.hash.split('/')[2]),sections,knowledge);
  }
  else if(!section){
   const curve=f=>Array.from({length:201},(_,i)=>[i*2,100-60*f((i-100)*.035)].join(',')).join(' ');

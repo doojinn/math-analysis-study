@@ -22,10 +22,10 @@ with sync_playwright() as p:
  page.route(url,lambda r:r.fulfill(json={'ready':True,'locked':False} if r.request.method=='GET' else {'reply':'模拟答复'}))
  L('.info a[href^="#ai"]').click()
  for mode in ['讲解','引导','出题','批改']:
-  L('.tutor select').select_option(mode)
+  L('.tutor select').first.select_option(mode)
   L('textarea').fill('求导')
   L('.tutor form button').first.click()
-  page.wait_for_function("document.querySelector('textarea').value===''")
+  page.wait_for_function("!document.querySelector('textarea').readOnly")
  assert L('.assistant').count()==4
  assert not errors,errors
  print('graph and simulated chat OK')
