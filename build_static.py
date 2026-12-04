@@ -48,19 +48,13 @@ function paintFigures(parent){
 paintFigures(document.querySelector('.brand'));
 """+app
     write('app.js',"import course from './data.json';\n"+app)
-    # Static hosting has no model endpoint. Keep the learning context and avoid sending student data.
-    write('tutor.js',"""export function leaveTutor(){}
-export function tutor(root,section,k){
- document.body.classList.remove('chat-page');
- const panel=document.createElement('article');
- const title=document.createElement('h2');title.textContent='在线助教暂未启用';
- const msg=document.createElement('p');msg.textContent='当前站点没有连接模型服务。你可以先查看相关知识点、阅读教材或完成练习。';
- panel.append(title,msg);
- for(const [path,label] of [['kb','知识网络'],['text','教材学习'],['quiz','练习题库']]){
-  const a=document.createElement('a');a.href='#'+path+(section?'/'+section.id:'')+(path==='kb'&&k?'/'+k.id:'');a.textContent=label;panel.append(a,'　');
- }
- root.append(panel);
-}""")
+    shutil.copy(root/'netlify/functions/tutor.mjs',dist/'gateway.mjs')
+    shutil.copy(root/'personal.js',dist/'personal.js')
+    tutor=read('tutor.js').replace("const response=await fetch(url,", "const response=await ask(url,")
+    tutor=tutor.replace(" model.onclick()"," const ask=personal(shell,status,model,value=>{ready=value;sync()})")
+    tutor=tutor.replace("displayMode,trust:false","displayMode,output:'mathml',trust:false")
+    tutor=re.sub(r"  const link=document.createElement\('link'\).*", "", tutor)
+    write('tutor.js',"import {personal} from './personal.js';\n"+tutor)
     subprocess.run([shutil.which('esbuild'),'app.js','--bundle','--format=esm','--minify','--charset=utf8','--outfile=bundle.js'],cwd=dist,check=True)
     html=re.sub(r'<link rel="stylesheet"[^>]*>|<script type="module"[^>]*></script>','',read('index.html'))
     icon=base64.b64encode((dist/'favicon.ico').read_bytes()).decode()
@@ -68,7 +62,9 @@ export function tutor(root,section,k){
     html=re.sub(r'<link rel="icon"[^>]*>',icon_script,html)
     css=read('style.css').replace('.brand img','.brand canvas').replace('.original-figure img','.original-figure canvas')
     html=html.replace('<img src="bupt.png" alt="北京邮电大学">','<canvas data-art="logo" width="800" height="240" role="img" aria-label="北京邮电大学"></canvas>').replace('<body>','<style>'+css+'</style><body>')
-    js=read('bundle.js').replace('讲解、引导、出题与批改','在线服务暂未启用').replace('从左侧选择小节，或直接提出数学分析问题。','选择小节，查看对应的学习资源。')
+    html=html.replace('</style>',read('chat.css')+'</style>',1)
+    js=read('bundle.js')
+    html=html.replace('</body>','<!--'+read('KaTeX-LICENSE.txt')+'--></body>')
     assert '</script' not in js.lower()
     html=html.replace('</body>','<script type="module">'+js+'</script></body>')
     out.mkdir(parents=True,exist_ok=True)

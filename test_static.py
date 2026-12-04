@@ -22,6 +22,6 @@ with sync_playwright() as p:
     f.locator('button').first.click()
     assert float(L('#score strong').inner_text())>0
     L('nav a[href="#ai"]').click()
-    q.get_by_text('在线助教暂未启用',exact=True).wait_for()
+    L('.personal input').wait_for()
     assert not errors,errors
     print('Static release OK',q.url)
