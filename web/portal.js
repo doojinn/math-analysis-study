@@ -2,7 +2,7 @@ const modules=[
  ['text','教材学习','按章节阅读正文，观看动态演示','M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20'],
  ['kb','知识库','检索概念、定理与解题方法','M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17'],
  ['quiz','练习题库','在线作答，查看解析与得分','M14 3H4V21H20V12 M8 9H12 M8 14L11 17L22 5'],
- ['ai','AI 助教','讲解与答疑功能筹备中','M3 4H21V17H11L6 21V17H3Z M8 9H16 M8 13H13']
+ ['ai','AI 助教','讲解、引导、出题与批改','M3 4H21V17H11L6 21V17H3Z M8 9H16 M8 13H13']
 ]
 export function home(root){
  root.innerHTML=`<section class="front"><canvas aria-hidden="true"></canvas><div><span>MATHEMATICAL ANALYSIS</span><h1>数分研习室</h1><p>工科数学分析基础　·　第三版上册</p></div><button class="wave-toggle"></button></section>

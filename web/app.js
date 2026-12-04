@@ -1,3 +1,5 @@
+import {network} from './network.js';
+import {tutor} from './tutor.js';
 import {home,scoreQuestions} from './portal.js';
 import {mountMotion} from './motion.js';
 import {mountExperiment} from './experiments.js';
@@ -163,8 +165,8 @@ const members=i=>sections.filter(s=>s.id.split('.')[0]===code(i));
 let quizMode='practice';
 side.innerHTML='<h2>教材目录</h2>'+chapters.map((name,i)=>`<details><summary><small>${i===5?'A':'0'+i}</small>${esc(name)}</summary>${members(i).map(s=>`<a data-id="${s.id}"><small>${s.id}</small>${esc(s.title)}</a>`).join('')}</details>`).join('');
 function directory(tab,id){
- const module=['kb','quiz'].includes(tab)?tab:'text';
- side.querySelector('h2').textContent={text:'教材目录',kb:'知识库目录',quiz:'练习题库目录'}[module];
+ const module=['kb','quiz','ai'].includes(tab)?tab:'text';
+ side.querySelector('h2').textContent={ai:'助教课程范围',text:'教材目录',kb:'知识库目录',quiz:'练习题库目录'}[module];
  side.querySelectorAll('a').forEach(link=>{
   link.href='#'+module+'/'+link.dataset.id;
   if(link.dataset.id===id){link.setAttribute('aria-current','location');link.closest('details').open=true;}
@@ -184,6 +186,7 @@ function show(){
  if(pages.length&&(view==='draft'||view==='full')){openDraft(section??sections[0],view==='full');return;}
  if(tab==='kb'){
   main.innerHTML=hero('知识库',scope||'按名称查找概念、定理、公式与解题方法。')+'<label>搜索 <input type="search" id="query" placeholder="例如 中值定理"></label> <label>类型 <select id="type"><option value="">全部</option>'+[...new Set(knowledge.map(k=>k.type))].map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label><p id="count"></p><div class="grid" id="cards"></div>';
+  network(main,knowledge,chapters,members,notes,section,esc);
   const query=main.querySelector('#query'),type=main.querySelector('#type');
   const filter=()=>{const found=knowledge.filter(k=>(!section||section.id===k.section_id)&&(!type.value||k.type===type.value)&&[k.title,k.section_title,k.id,notes[k.title]].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()));main.querySelector('#count').textContent=found.length?found.length+' 项':'此范围暂无匹配的知识点。';main.querySelector('#cards').innerHTML=found.map(k=>`<div class="card"><div class="tag">${esc(k.type)}</div><h3>${esc(k.title)}</h3>${Object.hasOwn(notes,k.title)?'<p>'+esc(notes[k.title])+'</p>':''}<p>印刷页 ${k.print_start}–${k.print_end}</p><a href="#text/${k.section_id}">查看教材</a></div>`).join('');};
   query.oninput=type.onchange=filter;filter();
@@ -202,7 +205,10 @@ function show(){
   chapter.onchange=()=>{location.hash='quiz/ch'+chapter.value};
   topic.onchange=()=>{location.hash='quiz/'+(topic.value||'ch'+chapter.value)};
   mode.onchange=()=>{quizMode=mode.value;drawQuestions()};updateTopics(id);
- }else if(tab==='ai'){main.innerHTML=hero('AI 助教','后续接入讲解、提示、出题与批改。')+'<article>当前可通过教材、交互演示和练习解析学习。</article>';}
+  }else if(tab==='ai'){
+ main.innerHTML=hero('AI 助教',scope||'从左侧选择小节，或直接提出数学分析问题。');
+ tutor(main,section,knowledge.find(k=>k.section_id===id&&k.id===location.hash.split('/')[2]));
+ }
  else if(!section){
   const curve=f=>Array.from({length:201},(_,i)=>[i*2,100-60*f((i-100)*.035)].join(',')).join(' ');
   main.innerHTML=`<div class="cover"><div><span>教材学习　/　第三版 · 上册</span><h1>工科数学分析基础</h1><a href="#text/0">从绪论开始 →</a></div>

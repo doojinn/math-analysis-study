@@ -2,3 +2,7 @@ dist/
 output/
 *.pdf
 __pycache__/
+
+.env
+.env.*
+.netlify/
