@@ -264,7 +264,7 @@ export function mountMotion(root,id,visuals){
   slider.value=Math.round(t*1000);play.textContent=on?'暂停':'播放'
  }
  topic.onchange=()=>{
-  scene=scenes[topic.value];variant.replaceChildren();scene.options.forEach((s,i)=>variant.add(new Option(s,i)));variant.hidden=!variant.length
+  scene=scenes[topic.value];variant.replaceChildren();scene.options.forEach((s,i)=>variant.add(new Option(s,i)));variant.hidden=!variant.length;if(+topic.value===61)variant.value="1"
   canvas.setAttribute('aria-label',topic.selectedOptions[0].text);t=0;render()
  }
  variant.onchange=render

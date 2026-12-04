@@ -157,30 +157,41 @@ function openDraft(section, whole=false){
  main.querySelector('#draftNext').onclick=()=>{input.value=Math.min(high,(Number(input.value)||low)+1);render();};render();
 }
 Q.push(...sourceQuestions);
-side.innerHTML='<h2>教材目录</h2>'+chapters.map((name,i)=>`<details><summary>${esc(name)}</summary>${sections.filter(s=>s.id.split('.')[0]===(i===5?'A':String(i))).map(s=>`<a href="#text/${s.id}">${esc(s.title)}</a>`).join('')}</details>`).join('');
+const code=i=>i===5?'A':String(i);
+const members=i=>sections.filter(s=>s.id.split('.')[0]===code(i));
+let quizMode='practice';
+side.innerHTML='<h2>教材目录</h2>'+chapters.map((name,i)=>`<details><summary><small>${i===5?'A':'0'+i}</small>${esc(name)}</summary>${members(i).map(s=>`<a data-id="${s.id}"><small>${s.id}</small>${esc(s.title)}</a>`).join('')}</details>`).join('')+'<div class="credits"><b>设计者</b>雍皓宇　楚晓阳　张轩</div>';
+function directory(tab,id){
+ const module=['kb','quiz'].includes(tab)?tab:'text';
+ side.querySelector('h2').textContent={text:'教材目录',kb:'知识库目录',quiz:'练习题库目录'}[module];
+ side.querySelectorAll('a').forEach(link=>{
+  link.href='#'+module+'/'+link.dataset.id;
+  if(link.dataset.id===id){link.setAttribute('aria-current','location');link.closest('details').open=true;}
+  else link.removeAttribute('aria-current');
+ });
+}
 function show(){
  const [view,id]=location.hash.slice(1).split('/');
  const tab=['kb','quiz','ai'].includes(view)?view:'text';
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const section=sections.find(s=>s.id===id);
+ directory(tab,id);
+ window.scrollTo(0,0);
+ const scope=section?esc(id+'　'+section.title):'';
  if(pages.length&&(view==='draft'||view==='full')){openDraft(section??sections[0],view==='full');return;}
- side.querySelectorAll('a').forEach(link=>{
-  const selected=!!section&&link.hash==='#text/'+section.id;
-  if(selected){link.setAttribute('aria-current','location');link.closest('details').open=true;}
-  else link.removeAttribute('aria-current');
- });
  if(tab==='kb'){
-  main.innerHTML=hero('知识库','按名称查找概念、定理、公式与解题方法。')+'<label>搜索 <input type="search" id="query" placeholder="例如 中值定理"></label> <label>类型 <select id="type"><option value="">全部</option>'+[...new Set(knowledge.map(k=>k.type))].map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label><p id="count"></p><div class="grid" id="cards"></div>';
+  main.innerHTML=hero('知识库',scope||'按名称查找概念、定理、公式与解题方法。')+'<label>搜索 <input type="search" id="query" placeholder="例如 中值定理"></label> <label>类型 <select id="type"><option value="">全部</option>'+[...new Set(knowledge.map(k=>k.type))].map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label><p id="count"></p><div class="grid" id="cards"></div>';
   const query=main.querySelector('#query'),type=main.querySelector('#type');
-  const filter=()=>{const found=knowledge.filter(k=>(!section||section.id===k.section_id)&&(!type.value||k.type===type.value)&&[k.title,k.section_title,k.id,notes[k.title]].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()));main.querySelector('#count').textContent=found.length+' 项';main.querySelector('#cards').innerHTML=found.map(k=>`<div class="card"><div class="tag">${esc(k.type)}</div><h3>${esc(k.title)}</h3>${Object.hasOwn(notes,k.title)?'<p>'+esc(notes[k.title])+'</p>':''}<p>印刷页 ${k.print_start}–${k.print_end}</p><a href="#text/${k.section_id}">查看教材</a></div>`).join('');};
+  const filter=()=>{const found=knowledge.filter(k=>(!section||section.id===k.section_id)&&(!type.value||k.type===type.value)&&[k.title,k.section_title,k.id,notes[k.title]].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()));main.querySelector('#count').textContent=found.length?found.length+' 项':'此范围暂无匹配的知识点。';main.querySelector('#cards').innerHTML=found.map(k=>`<div class="card"><div class="tag">${esc(k.type)}</div><h3>${esc(k.title)}</h3>${Object.hasOwn(notes,k.title)?'<p>'+esc(notes[k.title])+'</p>':''}<p>印刷页 ${k.print_start}–${k.print_end}</p><a href="#text/${k.section_id}">查看教材</a></div>`).join('');};
   query.oninput=type.onchange=filter;filter();
  }else if(tab==='quiz'){
-  main.innerHTML=hero('练习题库','按章节或知识点练习。题目采用统一编号。')+`<div class="controls"><label>题组 <select id="mode"><option value="practice">章节练习</option><option value="test">章节测试</option><option value="unit">单元综合</option></select></label><label>章节 <select id="chapter">${chapters.slice(1,5).map((s,i)=>`<option value="${i+1}">${s}</option>`).join('')}</select></label><label>知识点 <select id="topic"></select></label></div><p id="quizCount" aria-live="polite"></p><div id="questions"></div>`;
+  main.innerHTML=hero('练习题库',scope||'按章节或知识点练习。题目采用统一编号。')+`<div class="controls"><label>题组 <select id="mode"><option value="practice">章节练习</option><option value="test">章节测试</option><option value="unit">单元综合</option></select></label><label>章节 <select id="chapter">${chapters.map((s,i)=>`<option value="${code(i)}">${s}</option>`).join('')}</select></label><label>知识点 <select id="topic"></select></label></div><p id="quizCount" aria-live="polite"></p><div id="questions"></div>`;
   const topic=main.querySelector('#topic'),chapter=main.querySelector('#chapter'),mode=main.querySelector('#mode');
-  chapter.value=/^[1-4]\./.test(id??'')?id[0]:'1';
-  function updateTopics(preferred=''){const ids=[...new Set(Q.map(q=>q[0]))].filter(s=>s.startsWith(chapter.value+'.'));topic.innerHTML='<option value="">全章</option>'+ids.map(s=>`<option value="${s}">${esc(sections.find(x=>x.id===s)?.title||s)}</option>`).join('');topic.value=ids.includes(preferred)?preferred:'';drawQuestions();}
+  mode.value=quizMode;
+  chapter.value=section?id.split('.')[0]:chapters.some((_,i)=>id==='ch'+code(i))?id.slice(2):'1';
+  function updateTopics(preferred=''){const ids=sections.map(s=>s.id).filter(s=>s.split('.')[0]===chapter.value);topic.innerHTML='<option value="">全章</option>'+ids.map(s=>`<option value="${s}">${esc(sections.find(x=>x.id===s)?.title||s)}</option>`).join('');topic.value=ids.includes(preferred)?preferred:'';drawQuestions();}
   function drawQuestions(){
-   const selected=Q.map((q,j)=>({q,j})).filter(({q:[s,,,,,kind='practice']})=>s.startsWith(chapter.value+'.')&&(!topic.value||topic.value===s)&&kind===mode.value);
+   const selected=Q.map((q,j)=>({q,j})).filter(({q:[s,,,,,kind='practice']})=>s.split('.')[0]===chapter.value&&(!topic.value||topic.value===s)&&kind===mode.value);
    main.querySelector('#quizCount').textContent=selected.length?`本组 ${selected.length} 题`:'此范围暂无题目，请切换知识点或题组。';
    main.querySelector('#questions').innerHTML=selected.map(({q:[,stem,choices],j})=>`<article><form data-q="${j}"><span class="tag">第 ${String(j+1).padStart(3,'0')} 题 · ${choices?'单选':'填空'}</span><h3>${esc(stem)}</h3>${choices?choices.map((c,k)=>`<label><input type="radio" name="answer" value="${k}" required> ${'ABCD'[k]}. ${esc(c)}</label><br>`).join(''):'<label>答案 <input name="answer" required inputmode="decimal" placeholder="数字或分数"></label>'}<p><button>提交答案</button> <button type="reset">重答</button></p><p class="result" aria-live="polite"></p></form></article>`).join('');
    main.querySelectorAll('form').forEach(form=>{
@@ -190,9 +201,17 @@ function show(){
     form.onreset=()=>form.querySelector('.result').textContent='';
    });
   }
-  chapter.onchange=()=>updateTopics();topic.onchange=mode.onchange=drawQuestions;updateTopics(id);
+  chapter.onchange=()=>{location.hash='quiz/ch'+chapter.value};
+  topic.onchange=()=>{location.hash='quiz/'+(topic.value||'ch'+chapter.value)};
+  mode.onchange=()=>{quizMode=mode.value;drawQuestions()};updateTopics(id);
  }else if(tab==='ai'){main.innerHTML=hero('AI 助教','后续接入讲解、提示、出题与批改。')+'<article>当前可通过教材、交互演示和练习解析学习。</article>';}
- else if(!section){main.innerHTML=hero('把数学分析动起来','沿教材目录阅读，用参数、图形和反例探索抽象概念。')+'<article><a href="#text/'+visuals[61].section_id+'/61">播放泰勒展开</a><details><summary>全部动态演示 · '+visuals.length+' 项</summary>'+visuals.map((v,i)=>'<div><a href="#text/'+v.section_id+'/'+i+'">'+v.section_id+' · '+esc(v.title)+'</a></div>').join('')+'</details></article><div class="grid"><div class="card"><h3>闭区间上连续函数的性质</h3><p>阅读定理和证明，拖动目标值查看介值定理。</p><a href="#text/1.5.3">阅读教材</a></div>'+labs.map((l,i)=>`<div class="card"><h3>${l[0]}</h3><p>${l[1]}</p><a href="#text/${l[2]}">开始探索</a></div>`).join('')+'</div>';}
+ else if(!section){
+  const curve=f=>Array.from({length:201},(_,i)=>[i*2,100-60*f((i-100)*.035)].join(',')).join(' ');
+  main.innerHTML=`<div class="cover"><div><span>教材学习　/　第三版 · 上册</span><h1>工科数学分析基础</h1><a href="#text/0">从绪论开始 →</a></div>
+  <a class="illustration" href="#text/${visuals[61].section_id}/61"><svg viewBox="0 0 400 200" aria-hidden="true"><path d="M0 100H400 M200 10V190" stroke="#779cc8"/><polyline points="${curve(Math.sin)}" fill="none" stroke="white" stroke-width="3"/><polyline points="${curve(x=>x-x**3/6+x**5/120)}" fill="none" stroke="#ffcd84" stroke-width="2.5" stroke-dasharray="6 4"/></svg><span>sin x 与五阶泰勒多项式　▷ 播放演示</span></a></div>
+  <h2 class="index-title">章节导读 <small>${sections.length} 个小节</small></h2><div class="chapter-list">${chapters.map((name,i)=>`<a href="#text/${members(i)[0].id}"><b>${i===5?'A':'0'+i}</b><span>${esc(name)}<small>${members(i).length} 个小节</small></span>→</a>`).join('')}</div>
+  <details class="demo-index"><summary>全部动态演示 · ${visuals.length} 项</summary>${visuals.map((v,i)=>`<div><a href="#text/${v.section_id}/${i}">${v.section_id} · ${esc(v.title)}</a></div>`).join('')}</details>`;
+ }
  else{
   const local=pages.filter(p=>p.pdf_page>=section.pdf_start&&p.pdf_page<=section.pdf_end);
   const formatted=Object.hasOwn(lessons,id), read=view==='read';
