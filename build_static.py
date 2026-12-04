@@ -63,6 +63,9 @@ export function tutor(root,section,k){
 }""")
     subprocess.run([shutil.which('esbuild'),'app.js','--bundle','--format=esm','--minify','--charset=utf8','--outfile=bundle.js'],cwd=dist,check=True)
     html=re.sub(r'<link rel="stylesheet"[^>]*>|<script type="module"[^>]*></script>','',read('index.html'))
+    icon=base64.b64encode((dist/'favicon.ico').read_bytes()).decode()
+    icon_script="<script>{const icon=document.createElement('link');icon.rel='icon';icon.type='image/x-icon';icon.href=URL.createObjectURL(new Blob([Uint8Array.from(atob('"+icon+"'),c=>c.charCodeAt(0))],{type:icon.type}));document.head.append(icon)}</script>"
+    html=re.sub(r'<link rel="icon"[^>]*>',icon_script,html)
     css=read('style.css').replace('.brand img','.brand canvas').replace('.original-figure img','.original-figure canvas')
     html=html.replace('<img src="bupt.png" alt="北京邮电大学">','<canvas data-art="logo" width="800" height="240" role="img" aria-label="北京邮电大学"></canvas>').replace('<body>','<style>'+css+'</style><body>')
     js=read('bundle.js').replace('讲解、引导、出题与批改','在线服务暂未启用').replace('从左侧选择小节，或直接提出数学分析问题。','选择小节，查看对应的学习资源。')
