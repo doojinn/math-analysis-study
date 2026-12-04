@@ -3,7 +3,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(channel="msedge")
  page=b.new_page()
  page.on('pageerror',lambda e:print(e,flush=True))
- page.goto('http://localhost:8765/',wait_until='domcontentloaded')
+ page.goto('http://localhost:8765/#text',wait_until='domcontentloaded')
  page.wait_for_selector('a[href$="/61"]',state='attached')
  print(page.evaluate("""async()=>{
  const {visuals}=await (await fetch('data.json')).json()

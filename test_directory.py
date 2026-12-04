@@ -4,7 +4,7 @@ with sync_playwright() as p:
  page=browser.new_page(viewport={'width':1366,'height':890})
  errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto('http://localhost:8765/',wait_until='domcontentloaded')
+ page.goto('http://localhost:8765/#text',wait_until='domcontentloaded')
  page.wait_for_selector('.cover')
  assert page.locator('.brand img').evaluate('im=>im.naturalWidth>0')
  for tab in ['kb','quiz','text']:

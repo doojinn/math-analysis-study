@@ -1,3 +1,4 @@
+import {home,scoreQuestions} from './portal.js';
 import {mountMotion} from './motion.js';
 import {mountExperiment} from './experiments.js';
 import {extra} from './questions.js';
@@ -160,7 +161,7 @@ Q.push(...sourceQuestions);
 const code=i=>i===5?'A':String(i);
 const members=i=>sections.filter(s=>s.id.split('.')[0]===code(i));
 let quizMode='practice';
-side.innerHTML='<h2>教材目录</h2>'+chapters.map((name,i)=>`<details><summary><small>${i===5?'A':'0'+i}</small>${esc(name)}</summary>${members(i).map(s=>`<a data-id="${s.id}"><small>${s.id}</small>${esc(s.title)}</a>`).join('')}</details>`).join('')+'<div class="credits"><b>设计者</b>雍皓宇　楚晓阳　张轩</div>';
+side.innerHTML='<h2>教材目录</h2>'+chapters.map((name,i)=>`<details><summary><small>${i===5?'A':'0'+i}</small>${esc(name)}</summary>${members(i).map(s=>`<a data-id="${s.id}"><small>${s.id}</small>${esc(s.title)}</a>`).join('')}</details>`).join('');
 function directory(tab,id){
  const module=['kb','quiz'].includes(tab)?tab:'text';
  side.querySelector('h2').textContent={text:'教材目录',kb:'知识库目录',quiz:'练习题库目录'}[module];
@@ -172,9 +173,11 @@ function directory(tab,id){
 }
 function show(){
  const [view,id]=location.hash.slice(1).split('/');
- const tab=['kb','quiz','ai'].includes(view)?view:'text';
+ const tab=!view||view==='home'?'home':['kb','quiz','ai'].includes(view)?view:'text';
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const section=sections.find(s=>s.id===id);
+ document.body.classList.toggle('landing',tab==='home');
+ if(tab==='home'){home(main);window.scrollTo(0,0);return}
  directory(tab,id);
  window.scrollTo(0,0);
  const scope=section?esc(id+'　'+section.title):'';
@@ -185,21 +188,16 @@ function show(){
   const filter=()=>{const found=knowledge.filter(k=>(!section||section.id===k.section_id)&&(!type.value||k.type===type.value)&&[k.title,k.section_title,k.id,notes[k.title]].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()));main.querySelector('#count').textContent=found.length?found.length+' 项':'此范围暂无匹配的知识点。';main.querySelector('#cards').innerHTML=found.map(k=>`<div class="card"><div class="tag">${esc(k.type)}</div><h3>${esc(k.title)}</h3>${Object.hasOwn(notes,k.title)?'<p>'+esc(notes[k.title])+'</p>':''}<p>印刷页 ${k.print_start}–${k.print_end}</p><a href="#text/${k.section_id}">查看教材</a></div>`).join('');};
   query.oninput=type.onchange=filter;filter();
  }else if(tab==='quiz'){
-  main.innerHTML=hero('练习题库',scope||'按章节或知识点练习。题目采用统一编号。')+`<div class="controls"><label>题组 <select id="mode"><option value="practice">章节练习</option><option value="test">章节测试</option><option value="unit">单元综合</option></select></label><label>章节 <select id="chapter">${chapters.map((s,i)=>`<option value="${code(i)}">${s}</option>`).join('')}</select></label><label>知识点 <select id="topic"></select></label></div><p id="quizCount" aria-live="polite"></p><div id="questions"></div>`;
+  main.innerHTML=hero('练习题库',scope||'按章节或知识点练习。题目采用统一编号。')+`<div class="controls"><label>题组 <select id="mode"><option value="practice">章节练习</option><option value="test">章节测试</option><option value="unit">单元综合</option></select></label><label>章节 <select id="chapter">${chapters.map((s,i)=>`<option value="${code(i)}">${s}</option>`).join('')}</select></label><label>知识点 <select id="topic"></select></label></div><p id="quizCount" aria-live="polite"></p><section id="score" aria-label="本组成绩"></section><div id="questions"></div>`;
   const topic=main.querySelector('#topic'),chapter=main.querySelector('#chapter'),mode=main.querySelector('#mode');
   mode.value=quizMode;
   chapter.value=section?id.split('.')[0]:chapters.some((_,i)=>id==='ch'+code(i))?id.slice(2):'1';
   function updateTopics(preferred=''){const ids=sections.map(s=>s.id).filter(s=>s.split('.')[0]===chapter.value);topic.innerHTML='<option value="">全章</option>'+ids.map(s=>`<option value="${s}">${esc(sections.find(x=>x.id===s)?.title||s)}</option>`).join('');topic.value=ids.includes(preferred)?preferred:'';drawQuestions();}
   function drawQuestions(){
    const selected=Q.map((q,j)=>({q,j})).filter(({q:[s,,,,,kind='practice']})=>s.split('.')[0]===chapter.value&&(!topic.value||topic.value===s)&&kind===mode.value);
-   main.querySelector('#quizCount').textContent=selected.length?`本组 ${selected.length} 题`:'此范围暂无题目，请切换知识点或题组。';
+   main.querySelector('#quizCount').textContent=selected.length?`共 ${selected.length} 题，每题等分。得分 = 正确题数 ÷ 总题数 × 100。修改后需重新提交，刷新页面清空记录。`:'此范围暂无题目，请切换知识点或题组。';
    main.querySelector('#questions').innerHTML=selected.map(({q:[,stem,choices],j})=>`<article><form data-q="${j}"><span class="tag">第 ${String(j+1).padStart(3,'0')} 题 · ${choices?'单选':'填空'}</span><h3>${esc(stem)}</h3>${choices?choices.map((c,k)=>`<label><input type="radio" name="answer" value="${k}" required> ${'ABCD'[k]}. ${esc(c)}</label><br>`).join(''):'<label>答案 <input name="answer" required inputmode="decimal" placeholder="数字或分数"></label>'}<p><button>提交答案</button> <button type="reset">重答</button></p><p class="result" aria-live="polite"></p></form></article>`).join('');
-   main.querySelectorAll('form').forEach(form=>{
-    const q=Q[Number(form.dataset.q)];
-    if(q[6]){const source=document.createElement('p');source.className='note';source.textContent=q[6];form.append(source);}
-    form.onsubmit=e=>{e.preventDefault();const v=new FormData(form).get('answer');const value=q[2]?Number(v):parseNumber(v), correct=q[2]?value===q[3]:Math.abs(value-Number(q[3]))<=1e-9;form.querySelector('.result').textContent=!Number.isFinite(value)?'请输入有效的数字或分数。':(correct?'正确。':'答案有误。')+q[4];};
-    form.onreset=()=>form.querySelector('.result').textContent='';
-   });
+   scoreQuestions(main,selected,parseNumber);
   }
   chapter.onchange=()=>{location.hash='quiz/ch'+chapter.value};
   topic.onchange=()=>{location.hash='quiz/'+(topic.value||'ch'+chapter.value)};
