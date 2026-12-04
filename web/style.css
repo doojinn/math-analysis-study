@@ -24,3 +24,11 @@
 .active-term{color:#ffc281}
 .experiment{border-radius:12px;padding:1rem}
 .experiment input[type=range]{accent-color:#459bbb}
+.motion{background:#101d2d;color:#eff6ff;border:1px solid #385573;border-radius:16px;padding:18px;margin:20px 0 32px;font:16px/1.55 system-ui;box-shadow:0 12px 30px #00152b20}
+.motion .bar,.motion .metrics{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.motion .bar b{color:#81edbf}.motion select,.motion button{background:#213750;color:white;border:1px solid #476380;border-radius:9px;padding:7px 12px;font:inherit;max-width:100%;cursor:pointer}.motion button:first-child{background:#81edbf;color:#102537}
+.motion input{flex:1;min-width:90px;accent-color:#81edbf;cursor:pointer}
+.motion canvas{display:block;width:100%;height:clamp(220px,34vh,380px)}
+.motion .insight{margin-top:14px;font-weight:600}.motion .metrics{font-variant-numeric:tabular-nums;margin-bottom:14px;min-height:32px}.motion .metrics span{background:#192c42;padding:3px 10px;border-radius:7px}.motion [hidden]{display:none}
+
+.motion .insight{white-space:pre-line}.motion .insight:first-line{color:#ffd296}

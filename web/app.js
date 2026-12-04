@@ -1,3 +1,4 @@
+import {mountMotion} from './motion.js';
 import {mountExperiment} from './experiments.js';
 import {extra} from './questions.js';
 import {lessons} from './lessons.js';
@@ -191,7 +192,7 @@ function show(){
   }
   chapter.onchange=()=>updateTopics();topic.onchange=mode.onchange=drawQuestions;updateTopics(id);
  }else if(tab==='ai'){main.innerHTML=hero('AI 助教','后续接入讲解、提示、出题与批改。')+'<article>当前可通过教材、交互演示和练习解析学习。</article>';}
- else if(!section){main.innerHTML=hero('把数学分析动起来','沿教材目录阅读，用参数、图形和反例探索抽象概念。')+'<div class="grid"><div class="card"><h3>闭区间上连续函数的性质</h3><p>阅读定理和证明，拖动目标值查看介值定理。</p><a href="#text/1.5.3">阅读教材</a></div>'+labs.map((l,i)=>`<div class="card"><h3>${l[0]}</h3><p>${l[1]}</p><a href="#text/${l[2]}">开始探索</a></div>`).join('')+'</div>';}
+ else if(!section){main.innerHTML=hero('把数学分析动起来','沿教材目录阅读，用参数、图形和反例探索抽象概念。')+'<article><a href="#text/'+visuals[61].section_id+'/61">播放泰勒展开</a><details><summary>全部动态演示 · '+visuals.length+' 项</summary>'+visuals.map((v,i)=>'<div><a href="#text/'+v.section_id+'/'+i+'">'+v.section_id+' · '+esc(v.title)+'</a></div>').join('')+'</details></article><div class="grid"><div class="card"><h3>闭区间上连续函数的性质</h3><p>阅读定理和证明，拖动目标值查看介值定理。</p><a href="#text/1.5.3">阅读教材</a></div>'+labs.map((l,i)=>`<div class="card"><h3>${l[0]}</h3><p>${l[1]}</p><a href="#text/${l[2]}">开始探索</a></div>`).join('')+'</div>';}
  else{
   const local=pages.filter(p=>p.pdf_page>=section.pdf_start&&p.pdf_page<=section.pdf_end);
   const formatted=Object.hasOwn(lessons,id), read=view==='read';
@@ -201,6 +202,7 @@ function show(){
    if(local.length){const link=document.createElement('a');link.href='#draft/'+id;link.textContent='查看本节扫描初稿';main.querySelector('.lesson-links').append(' · ',link);}
    else main.querySelectorAll('[data-original-figure]').forEach(figure=>figure.remove());
    mountExperiment(main.querySelector('.lesson'),id);
+   mountMotion(main,id,visuals);
    main.querySelectorAll('[data-lab]').forEach(initLab);
    const intermediate=main.querySelector('[data-intermediate]');if(intermediate)initIntermediate(intermediate);
    const delta=main.querySelector('[data-delta]');if(delta)initDelta(delta);
@@ -220,6 +222,7 @@ function show(){
   const proposals=visuals.filter(v=>v.section_id===id);
   main.innerHTML=hero(esc(section.title),`印刷页 ${section.print_start}–${section.print_end} · 教材小节 ${section.id}`)+`<p><a href="#kb/${id}">查看相关知识</a> ${Q.some(q=>q[0]===id)?` · <a href="#quiz/${id}">做相关练习</a>`:''} · <a href="#read/${id}">按 PDF 页码读全书</a></p>`+labs.map((l,i)=>l[2]===id?lab(i):'').join('')+(proposals.length?`<article><details><summary>本节交互设计清单</summary><ul>${proposals.map(v=>'<li>'+esc(v.title)+'</li>').join('')}</ul></details></article>`:'')+
   (local.length?`<article class="reader"><h2>教材阅读</h2><div class="controls"><button id="prev">上一页</button><label>PDF 页码 <input id="page" type="number" min="${view==='read'?1:section.pdf_start}" max="${view==='read'?pages.length:section.pdf_end}" value="${section.pdf_start}"></label><button id="next">下一页</button><label><input id="large" type="checkbox"> 放大原页</label></div><div class="book-paper" id="pageImage"></div><details><summary>查看可复制文字和 OCR 校对提示</summary><p class="note">文字识别可能错读符号或打乱行序。公式和插图以原书页为准。</p><div id="pageText" class="ocr"></div></details></article>`:'<article>教材原页可在本地阅读。</article>');
+  if(!read)mountMotion(main,id,visuals);
   if(formatted&&read){const link=document.createElement('a');link.href='#text/'+id;link.textContent='返回网页正文';main.querySelector('.hero').after(link);}
   const p=main.querySelector('#page');if(p){
    const low=Number(p.min),high=Number(p.max),paper=main.querySelector('#pageImage');
