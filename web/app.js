@@ -1,3 +1,4 @@
+import {mountExperiment} from './experiments.js';
 import {extra} from './questions.js';
 import {lessons} from './lessons.js';
 const main=document.querySelector('#main'),side=document.querySelector('#side');
@@ -199,6 +200,7 @@ function show(){
    main.innerHTML=`<article class="lesson"><div class="tag">教材学习 · ${esc(id)}</div><h1>${esc(section.title)}</h1><p class="note">教材印刷页 ${section.print_start}–${section.print_end} · 网页校订节选</p><div class="lesson-links"><a href="#kb/${id}">知识库</a> · <a href="#quiz/${id}">相关练习</a>${local.length?` · <a href="#read/${id}">对照原书</a>`:''}</div>${lessons[id](lab,`<section class="experiment" data-intermediate><h3>实验 · 在连续图像上寻找介值</h3><p>固定 f(x)=x² 和区间 [0,1]，移动目标高度。</p>${num('目标高度 μ',.01,.99,.45,.01)}<div class="plot"></div><output aria-live="polite"></output></section>`)}</article>`;
    if(local.length){const link=document.createElement('a');link.href='#draft/'+id;link.textContent='查看本节扫描初稿';main.querySelector('.lesson-links').append(' · ',link);}
    else main.querySelectorAll('[data-original-figure]').forEach(figure=>figure.remove());
+   mountExperiment(main.querySelector('.lesson'),id);
    main.querySelectorAll('[data-lab]').forEach(initLab);
    const intermediate=main.querySelector('[data-intermediate]');if(intermediate)initIntermediate(intermediate);
    const delta=main.querySelector('[data-delta]');if(delta)initDelta(delta);
