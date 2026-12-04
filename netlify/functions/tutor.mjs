@@ -11,11 +11,13 @@ export async function respond(req,local=false,env=process.env){
  const bupt=base==='https://myai.bupt.edu.cn/llm-gw/v1'
  const provider=bupt?'北邮网关':'OpenAI'
  const model=env.OPENAI_MODEL?.trim()||(bupt?'':'gpt-4.1-mini')
- const problem=!key?'未读取到 OPENAI_API_KEY。请在项目 .env 填入密钥并按 Ctrl+S 保存。':
+ const embedding=id=>['bge-large-zh-v1.5','bge-m3'].includes(id.toLowerCase().split('/').pop())
+ let problem=!key?'未读取到 OPENAI_API_KEY。请在项目 .env 填入密钥并按 Ctrl+S 保存。':
  /^https?:/i.test(key)?'OPENAI_API_KEY 填成了网址。请把网址移到 OPENAI_BASE_URL，并单独填写平台签发的密钥。':
  /[^!-~]/.test(key)?'密钥包含空格或非英文字符，请检查配置。':
  !bupt&&base!=='https://api.openai.com/v1'?'不支持此网关地址，请核对 OPENAI_BASE_URL。':
  !local&&!token?'服务端尚未配置 TUTOR_ACCESS_CODE。':
+ embedding(model)?'当前模型仅用于文本向量检索，请选择支持对话的模型。':
  !model?'请在 .env 配置 OPENAI_MODEL，填写北邮平台提供的模型 ID。':''
  const ready=!problem
  const headers={Authorization:'Bearer '+key,'Content-Type':'application/json'}
@@ -24,7 +26,11 @@ export async function respond(req,local=false,env=process.env){
   if(local&&bupt&&problem.startsWith('请在 .env 配置 OPENAI_MODEL')){
    try{
     const r=await fetch(base+'/models',{headers,redirect:'error',signal:AbortSignal.timeout(8000)})
-    if(r.ok)hint=' 网关返回的模型 ID：'+(await r.json()).data.map(m=>m.id).slice(0,40).join('、')
+    if(r.ok){
+     const ids=(await r.json()).data.map(m=>m.id)
+     if(ids.length&&ids.every(embedding))problem='密钥已通过模型列表验证，但网关只列出文本向量模型，无法生成回答。请在北邮平台开通对话模型，或换用有对话权限的密钥。'
+     hint=' 网关返回的模型 ID：'+ids.slice(0,40).join('、')
+    }
     else hint=' 模型列表请求失败，HTTP '+r.status
    }catch{hint=' 暂时无法读取模型列表。'}
   }
