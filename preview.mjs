@@ -1,5 +1,6 @@
+import {parseEnv} from 'node:util'
 import {createServer} from 'node:http'
-import {createReadStream,existsSync,statSync} from 'node:fs'
+import {readFileSync,createReadStream,existsSync,statSync} from 'node:fs'
 import {resolve,sep,extname} from 'node:path'
 import {respond} from './netlify/functions/tutor.mjs'
 const root=resolve('dist'),origin='http://127.0.0.1:8766'
@@ -9,8 +10,8 @@ createServer(async(req,res)=>{
   const path=decodeURIComponent(new URL(req.url,origin).pathname)
   if(path==='/.netlify/functions/tutor'){
    if(req.method==='POST'&&req.headers.origin!==origin){res.writeHead(403).end();return}
-   if(existsSync('.env'))process.loadEnvFile('.env')
-   const r=await respond(new Request(origin+path,{method:req.method,...(req.method==='POST'?{body:req,duplex:'half'}:{})}),true)
+   const config={...process.env,...(existsSync('.env')?parseEnv(readFileSync('.env','utf8').replace(/^\uFEFF/,'')):{})}
+   const r=await respond(new Request(origin+path,{method:req.method,...(req.method==='POST'?{body:req,duplex:'half'}:{})}),true,config)
    res.writeHead(r.status,Object.fromEntries(r.headers)).end(await r.text());return
   }
   const file=resolve(root,'.'+(path==='/'?'/index.html':path))

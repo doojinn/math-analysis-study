@@ -17,3 +17,13 @@ for(const m of ['讲解','引导','出题','批改']){
  assert.deepEqual(await (await respond(req(m,'test-code'))).json(),{reply:'模拟'})
 }
 console.log('mock service OK')
+const env={OPENAI_BASE_URL:'https://myai.bupt.edu.cn/llm-gw/v1',OPENAI_API_KEY:'test-only',OPENAI_MODEL:'test-model'}
+const check=new Request('http://localhost/')
+assert.equal((await (await respond(check,true,{...env,OPENAI_API_KEY:env.OPENAI_BASE_URL})).json()).ready,false)
+global.fetch=async(url,options)=>{
+ assert.equal(url,env.OPENAI_BASE_URL+'/chat/completions')
+ assert.equal(JSON.parse(options.body).messages[0].role,'system')
+ return Response.json({choices:[{message:{content:'模拟'}}]})
+}
+assert.equal((await (await respond(req('讲解'),true,env)).json()).reply,'模拟')
+console.log('BUPT adapter OK')
