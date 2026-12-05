@@ -4,7 +4,7 @@ const modes={
  '出题':'出一道与当前主题相关的题，先不给答案，等待作答。',
  '批改':'检查题干和学生解答，指出第一处错误并解释。信息不足先追问。'
 }
-export async function respond(req,local=false,env=process.env){
+export async function respond(req,local=false,env=process.env,streamClient=false){
  const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}})
  const key=env.OPENAI_API_KEY?.trim(),token=env.TUTOR_ACCESS_CODE
  const base=(env.OPENAI_BASE_URL||'https://api.openai.com/v1').trim().replace(/\/+$/,'')
@@ -49,12 +49,13 @@ export async function respond(req,local=false,env=process.env){
     input:[{role:'user',content:'课程参考资料：'+context.slice(0,3500)},...history.slice(-9).map(({role,content})=>({role,content:content.slice(0,3000)}))]}
   const res=await fetch(base+(bupt?'/chat/completions':'/responses'),{
    method:'POST',headers,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([req.signal,AbortSignal.timeout(local?90000:50000)]),
-   body:JSON.stringify(bupt?{model,stream:false,max_tokens:3000,messages:[{role:'system',content:payload.instructions},...payload.input]}:payload)
+  body:JSON.stringify(bupt?{model,stream:streamClient,max_tokens:3000,messages:[{role:'system',content:payload.instructions},...payload.input]}:payload)
   })
   if(!res.ok){
    const reason={401:'密钥无效或已过期',403:'请检查模型权限和网络访问限制',404:'请核对模型 ID 与接口路径',400:'请核对模型 ID 和请求参数',429:'额度不足或请求过快'}
    return json({error:provider+' HTTP '+res.status+'，'+(reason[res.status]||'服务请求失败')},502)
   }
+  if(streamClient)return res
   const data=await res.json(),reply=bupt?data.choices?.[0]?.message?.content?.trim():data.output?.flatMap(m=>m.content||[]).map(c=>c.text||c.refusal||'').join('').trim()
   if(!reply)return json({error:'模型未返回正文，请检查模型类型或缩短问题。'},502)
   return json({reply:reply+(data.status==='incomplete'||data.choices?.[0]?.finish_reason==='length'?'\n（回复已截断）':'')})

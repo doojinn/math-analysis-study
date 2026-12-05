@@ -25,5 +25,5 @@ export function personal(box,status,button,setReady){
  update()
  return (_,opts)=>respond(new Request('https://myai.bupt.edu.cn/llm-gw/v1/chat/completions',opts),true,{
   OPENAI_API_KEY:secret,OPENAI_BASE_URL:'https://myai.bupt.edu.cn/llm-gw/v1',OPENAI_MODEL:model
- })
+ },true)
 }

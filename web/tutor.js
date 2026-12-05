@@ -22,7 +22,7 @@ export function tutor(root,section,k,sections,knowledge){
  }
  root.innerHTML='<div class="chat-shell"><section class="rail"><b>AI 助教</b><button class="newchat">＋　新建对话</button><input type="search" placeholder="搜索对话" aria-label="搜索对话"><small>最近对话</small><div class="threads"></div><small class="storage">记录保存在当前浏览器标签页</small></section><section class="tutor"><div class="chat-head"><button class="menu" aria-label="切换会话栏">☰</button><strong class="subject"></strong><button class="fresh" aria-label="新建对话">＋</button><button class="model" title="重新检查配置"></button></div><div class="notice" role="status"></div><div class="feed"><div class="messages"></div></div><div class="dock"><button class="latest" hidden>↓ 最新消息</button><form><textarea rows="2" required maxlength="3000" aria-label="提问" placeholder="输入问题，或粘贴你的解题过程…"></textarea><div class="compose"><select aria-label="助教模式"><option>讲解</option><option>引导</option><option>出题</option><option>批改</option></select><select aria-label="教材范围"><option value="">全书 · 自由提问</option></select><input type="password" hidden placeholder="访问码" autocomplete="off" aria-label="站点访问码"><button class="send" disabled aria-label="发送">↑</button></div></form><div class="hint">Enter 发送 · Shift + Enter 换行　｜　最近对话和所选教材摘录会发送至模型服务，请核对回答。</div></div></section></div>'
  const $=s=>root.querySelector(s),shell=$('.chat-shell'),feed=$('.feed'),messages=$('.messages'),input=$('textarea'),send=$('.send'),form=$('form'),code=$('[type=password]'),search=$('[type=search]'),status=$('.notice'),model=$('.model'),[mode,scope]=form.querySelectorAll('select')
- let current,request,ready=false
+ let current,request,ready=false,liveBody,startedAt=0,waitTimer
  for(const s of sections)scope.add(new Option(s.id+'　'+s.title,s.id))
  const save=()=>{try{sessionStorage.setItem(key,JSON.stringify(chats))}catch{$('.storage').textContent='存储空间不足，刷新可能丢失记录'}}
  const title=c=>c.log[0]?.content||c.draft||'新对话'
@@ -82,6 +82,7 @@ export function tutor(root,section,k,sections,knowledge){
   mode.value=m;mode.onchange();input.value=text;input.oninput();input.focus()
  }
  function paint(){
+  liveBody=null
   messages.replaceChildren()
   messages.classList.toggle('empty',!current.log.length&&!request)
   if(!current.log.length&&!request){
@@ -109,7 +110,10 @@ export function tutor(root,section,k,sections,knowledge){
   })
   if(request){
    if(!request.regen)messages.append(make('div',current.draft,'user pending'))
-   messages.append(make('div','正在解答…','waiting'))
+   const row=make('div','','assistant live-answer')
+   row.append(make('b','∫　数分助教 · '+current.mode,'byline'))
+   liveBody=make('div',current.live||'正在连接模型…','prose waiting')
+   row.append(liveBody);messages.append(row)
   }else if(current.error)messages.append(make('div',current.error,'warning'))
   bottom()
  }
@@ -119,21 +123,42 @@ export function tutor(root,section,k,sections,knowledge){
   const user=regen?c.log.at(-2):{role:'user',content:input.value.trim(),mode:mode.value}
   if(!user.content)return
   const controller=request=new AbortController();controller.regen=regen
+  c.live='';startedAt=Date.now()
   if(!regen)input.value=''
   c.error='';sync();paint()
+  waitTimer=setInterval(()=>{
+   if(request===controller&&!c.live&&liveBody){
+    const seconds=Math.floor((Date.now()-startedAt)/1000)
+    liveBody.textContent=seconds<12?'正在连接模型…':'模型仍在生成，已等待 '+seconds+' 秒。收到内容后会逐步显示。'
+   }
+  },1000)
   try{
    const context=c.sid?[$('.subject').textContent,excerpt(c.sid).textContent].join('\n').slice(0,3500):'工科数学分析基础 上册'
-   const response=await fetch(url,{method:'POST',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(100000)]),headers:{'Content-Type':'application/json','X-Tutor-Code':code.value},body:JSON.stringify({mode:user.mode,context,history:[...prior.slice(-8),user].map(({role,content})=>({role,content:content.slice(0,3000)}))})})
-   const data=await response.json()
+   const response=await ask(url,{method:'POST',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(180000)]),headers:{'Content-Type':'application/json','X-Tutor-Code':code.value},body:JSON.stringify({mode:user.mode,context,history:[...prior.slice(-8),user].map(({role,content})=>({role,content:content.slice(0,3000)}))})})
    if(request!==controller)return
-   if(!response.ok||!data.reply)throw Error(data.error||'未收到回复')
-   c.log=[...prior,user,{role:'assistant',content:data.reply,mode:user.mode}]
+   if(!response.ok){const data=await response.json();throw Error(data.error||'未收到回复')}
+   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',reply=''
+   while(true){
+    const {value,done}=await reader.read();if(done)break
+    buffer+=decoder.decode(value,{stream:true})
+    const events=buffer.split('\n');buffer=events.pop()||''
+    for(const line of events){
+     if(!line.startsWith('data:'))continue
+     const data=line.slice(5).trim();if(!data||data==='[DONE]')continue
+     let chunk;try{chunk=JSON.parse(data)}catch{continue}
+     if(chunk.error)throw Error(chunk.error.message||'模型请求失败')
+     const token=chunk.choices?.[0]?.delta?.content
+     if(typeof token==='string'&&token){reply+=token;c.live=reply;if(liveBody){liveBody.classList.remove('waiting');liveBody.textContent=reply}}
+    }
+   }
+   if(!reply)throw Error('模型没有返回文字，请重试。')
+   c.log=[...prior,user,{role:'assistant',content:reply,mode:user.mode}]
    if(!regen)c.draft=''
    chats.splice(chats.indexOf(c),1);chats.unshift(c)
-  }catch(err){if(request===controller)c.error='请求失败，请重试。'+err.message}
+  }catch(err){if(request===controller)c.error=controller.signal.aborted?'已停止等待。':(err.name==='TimeoutError'?'模型响应超时，请稍后重试。':'请求失败，请重试。'+err.message)}
   finally{
    if(request===controller){
-    request=null;input.value=c.draft;sync();paint();threads();save()
+    request=null;clearInterval(waitTimer);input.value=c.draft;sync();paint();threads();save()
     const answer=messages.lastChild
     if(!c.error&&answer.offsetHeight>feed.clientHeight)feed.scrollTop+=answer.getBoundingClientRect().top-feed.getBoundingClientRect().top-12
     input.focus({preventScroll:true})
